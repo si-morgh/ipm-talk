@@ -1,0 +1,879 @@
+\documentclass[12pt, aspectratio=169]{beamer}
+\mode<presentation>{
+	\usetheme{Singapore}
+	\usecolortheme{dove}
+	%\usefonttheme{structureitalicserif}
+	%\setbeamertemplate{footline} % To remove the footer line in all slides uncomment this line
+	%	\setbeamertemplate{footline}[page number] % To replace the footer line in all slides with a simple slide count uncomment this line
+	\setbeamertemplate{navigation symbols}{} 
+	%\setbeamertemplate{bibliography item}{\insertbiblabel}
+}
+
+
+%%% FONTS
+
+%\usefonttheme[onlymath]{serif}
+
+%\usepackage{calligra}
+%\usepackage{lettrine}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros} % TeX Gyre Heros
+\renewcommand{\familydefault}{\sfdefault}
+%\usepackage{lmodern}
+%\usepackage{fontspec}
+\usepackage{parskip}    % Better paragraph spacing
+%\usepackage{newtxmath} 
+
+
+
+%%% MATH
+
+\usepackage{amsmath, amsthm, amscd, amsfonts}
+\usepackage{mathtools}
+
+
+%%%% BIBLIOGRAPHY
+
+%\usepackage[style=authoryear,backend=biber]{biblatex}
+%\addbibresource[label=main]{Rhmn_library.bib}
+%\addbibresource{your-bibliography-file.bib}\DeclareCiteCommand{\footcitetitleyear}[\mkbibfootnote]{\usebibmacro{prenote}}{\printfield{title}\addspace\printfield{year}}{\multicitedelim}{\usebibmacro{postnote}}\let\origfootcite\footcite\renewcommand{\footcite}[1]{\origfootcite{#1}\footcitetitleyear{#1}}
+
+
+\usepackage{booktabs} % Allows the use of \toprule, \midrule and \bottomrule in tables
+
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{mathrsfs}
+\usepackage{pgfpages}
+\setbeameroption{show notes}
+% Toggle this: 1 = show notes, 0 = hide notes
+\newif\ifshownotes
+\shownotestrue  % or \shownotesfalse
+\newcommand{\mynote}[1]{\ifshownotes\par\small\textit{\color{gray}#1}\par\fi}
+%%%%%TIKZ
+
+\usepackage{graphicx,float}      % Standard image/float handling
+\usepackage{tikz}                % Core TikZ
+\usetikzlibrary{arrows.meta,shapes} % Use modern arrows
+\usetikzlibrary{fit, backgrounds}
+\usetikzlibrary{calc}
+\usepackage{pgfmath}
+\usetikzlibrary{decorations.pathreplacing} 
+\usepackage{tikz-cd}            
+\usetikzlibrary{overlay-beamer-styles}
+\let\clipbox\relax
+\usepackage{adjustbox}
+\usepackage[absolute,overlay]{textpos} 
+\setlength{\TPHorizModule}{1cm} % Set horizontal units to cm
+\setlength{\TPVertModule}{1cm}  % Set vertical units to cm
+
+
+%\usepackage{environ}
+
+
+%%%% templates
+\setbeamertemplate{itemize items}[triangle]
+\newcommand{\customframefont}[1]{
+	\setbeamertemplate{itemize/enumerate body begin}{#1}
+	\setbeamertemplate{itemize/enumerate subbody begin}{#1}
+}
+
+%%%%% Colors
+\usepackage{xcolor}
+\usepackage{color}
+\definecolor{ashgrey}{rgb}{0.7, 0.75, 0.71}
+\definecolor{lightgray}{rgb}{0.83, 0.83, 0.83}
+\definecolor{gray(x11gray)}{rgb}{0.75, 0.75, 0.75}
+\definecolor{celadon}{rgb}{0.67, 0.88, 0.69}
+\definecolor{cambridgeblue}{rgb}{0.64, 0.76, 0.68}
+\definecolor{paleblue}{rgb}{0.69, 0.93, 0.93}
+\definecolor{paleaqua}{rgb}{0.74, 0.83, 0.9}
+\definecolor{magicmint}{rgb}{0.67, 0.94, 0.82}
+\definecolor{persianrose}{rgb}{1.0, 0.16, 0.64}
+\definecolor{light}{rgb}{0.83, 0.83, 0.83}
+\definecolor{babyblueeyes}{rgb}{0.63, 0.79, 0.95}
+\definecolor{persianblue}{rgb}{0.11, 0.22, 0.73}
+\definecolor{persiangreen}{rgb}{0.0, 0.65, 0.58}
+\definecolor{mintgreen}{rgb}{0.6, 1.0, 0.6}
+\definecolor{dollarbill}{rgb}{0.52, 0.73, 0.4}
+\definecolor{mycolor}{rgb}{0.56,0.54,0.00}
+\definecolor{persianpink}{rgb}{0.97, 0.5, 0.75}
+\definecolor{airforceblue}{rgb}{0.36, 0.54, 0.66}
+\definecolor{darkmidnightblue}{rgb}{0.0, 0.2, 0.4}
+\definecolor{etonblue}{rgb}{0.59, 0.78, 0.64}
+\definecolor{selectiveyellow}{rgb}{1.0, 0.73, 0.0}
+\definecolor{pistachio}{rgb}{0.58, 0.77, 0.45}
+\definecolor{babyblueeyes}{rgb}{0.63, 0.79, 0.95}
+
+%%%% theorem-like environment
+\theoremstyle{definition}
+\newtheorem{question}[]{Question}
+\newcommand{\thm}[1]{Theorem (#1)}
+
+
+
+
+
+%%%%% first slide
+\title{A Very Strong Higher Guessing Model Principle}
+\author{Rahman Mohammadpour}
+\institute{IM PAN}
+\date{TU Wien, 06.07.2025}
+\newcommand{\event}[1]{\def\insertevent{#1}}
+\newcommand{\insertevent}{} % default empty
+\event{Logic Colloquium 2025}
+% Custom title page template
+
+
+\setbeamertemplate{title page}{
+	\begin{tikzpicture}[remember picture, overlay]
+		% Title at (5,7) cm from bottom left
+		\node[anchor=west] at ([xshift=.7cm,yshift=7.8cm]current page.south west) {   \usebeamerfont{author}\usebeamercolor[fg]{title}\Large\inserttitle
+		};
+		
+		% Author at (5,5.5) cm from bottom left
+		\node[anchor=west] at ([xshift=.7cm,yshift=6.8cm]current page.south west) {
+			\usebeamerfont{author}\small\insertauthor
+		};
+		%inst6itute
+		\node[anchor=west] at ([xshift=.7cm,yshift=6.4cm]current page.south west) {
+			\usebeamerfont{author}\small\insertinstitute
+		};
+		% Date at (5,4.5) cm from bottom left
+		\node[anchor=west] at ([xshift=12.2cm,yshift=.5cm]current page.south west) {
+			\usebeamerfont{author}\scriptsize\insertdate
+		};
+		\node[anchor=west] at ([xshift=0.7cm,yshift=.5cm]current page.south west) {    \usebeamerfont{author}\scriptsize\insertevent
+		};
+	\end{tikzpicture}
+}
+\setbeamertemplate{title page}{
+	\begin{tikzpicture}[remember picture, overlay]
+		% Title at (5,7) cm from bottom left
+		\node[anchor=west] at ([xshift=.7cm,yshift=7.8cm]current page.south west) {   \usebeamerfont{author}\usebeamercolor[fg]{title}\Large\inserttitle
+		};
+		
+		% Author at (5,5.5) cm from bottom left
+		\node[anchor=west] at ([xshift=.7cm,yshift=6.8cm]current page.south west) {
+			\usebeamerfont{author}\small\insertauthor
+		};
+		%inst6itute
+		\node[anchor=west] at ([xshift=.7cm,yshift=6.4cm]current page.south west) {
+			\usebeamerfont{author}\small\insertinstitute
+		};
+		% Date at (5,4.5) cm from bottom left
+		\node[anchor=west] at ([xshift=12.2cm,yshift=.5cm]current page.south west) {
+			\usebeamerfont{author}\scriptsize\insertdate
+		};
+		\node[anchor=west] at ([xshift=0.7cm,yshift=.5cm]current page.south west) {    \usebeamerfont{author}\scriptsize\insertevent
+		};
+	\end{tikzpicture}
+}
+
+\begin{document}
+	\include{commands}
+	\usebackgroundtemplate{%     declare it
+		\tikz[overlay,remember picture] \node[opacity=.9, at=(current page.center)]{\includegraphics[height=\paperheight,width=\paperwidth]{2}};
+	}
+	\begin{frame}[plain]
+		%\vskip-.2cm
+		\titlepage 
+	\end{frame}
+	
+	%%%%% START
+	\section{Outline}
+	\setbeamertemplate{blocks}[rounded][shadow=false]
+	\usebackgroundtemplate{ }
+	
+	\begin{frame}{}
+		\frametitle{Forcing axioms}
+		
+		\begin{itemize}
+			\item  A class of forcings $\mathscr C$. 
+			\item  An uncountable  cardinal $\kappa\geq\omega_1$.
+		\end{itemize}
+		\pause
+		$\fa(\mathscr C,\kappa)$: For every $\mbb P\in\mathscr C$ and every collection $\mathscr D$ of dense subsets of $\mbb P$ with $|\mathscr D|\leq\kappa$, there is a filter on $\mbb P$ that meets every member of $\mathscr D$.
+		\pause
+		\begin{itemize}
+			\item \emph{Martin's Axiom}: c.c.c. forcings and $\kappa$ arbitrary.
+			% \item    \emph{Proper Forcing Axiom} ($\pfa$): proper forcings and $\kappa=\omega_1$
+			%    \item \emph{Semi Proper Forcing Axiom} ($\spfa$): semiproper forcings and $\kappa=\omega_1$
+			%   \item  \emph{Martin's Maximum} ($\mm$): stationary-set preserving forcings and $\kappa=\omega_1$
+			\pause
+			\item Increasing $\kappa$ or enlarging $\mathscr C$ yields  stronger axioms.
+		\end{itemize}
+		
+		%	\[\phantom{\mm\Leftrightarrow \spfa\Rightarrow \pfa\Rightarrow{}} \ma_{\omega_1}\]
+		\[
+		\mm\Leftrightarrow \spfa\Rightarrow \pfa\Rightarrow \ma_{\omega_1}
+		\]
+	\end{frame}
+	
+	
+	
+	\begin{frame}
+		\frametitle{Old but gold}
+		%	$\mm$ and $\pfa$ give  nice analyses of the structure $(\mcl H(\omega_2),\in)$. 
+		\begin{question}
+			What are some examples of forcing axioms strictly stronger than $\ma_{\omega_2}$?
+			
+		\end{question}
+		\hrule
+		\pause
+		Let $\fa^*\df\fa(\sigma\mbox{-closed}+\omega_2\mbox{-c.c.},\omega_2)$. 
+		\pause
+		\begin{itemize}
+			\item (Shelah)   $\fa^*$   is inconsistent.
+			\pause
+			\item There are some rather technical consistent fragments of $\fa^*$.
+		\end{itemize}
+		\pause
+		
+		
+		\begin{question}
+			Do we have forcing axioms implying certain statements like $|\mbb R|\geq\omega_3$, ${\treeprop}(\omega_3)$, $\sch$, etc.?
+		\end{question}
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Iteration and forcing axioms}
+		\vspace{.5cm}
+		\adjustbox{scale=0.75,center}{
+			\begin{tikzpicture}
+				% Nodes with shapes
+				\node[draw, circle, scale=1.2,fill=gray(x11gray)] (A) at (7,0) {$\pfa$};
+				\node[draw, rectangle] (B) at (4,2) {CS iteration
+					(Shelah)
+				};
+				\node[draw, rectangle, align=center] (C) at (4,-2.5) {FS iteration\\
+					(Neeman)};
+				\node[draw, circle,fill=gray(x11gray)] (A') at (-7,0) {$\spfa$};
+				\node[draw, rectangle, align=center] (B') at (-4,2) {RCS iteration 
+					(Shelah)};
+				\node[draw, rectangle, align=center] (C') at (-4,-2.5) {FS iteration\\(Gitik,Magidor)};
+				\node[draw, circle, align=center, scale=.8, fill=lightgray] (V) at (0,0) {FS iteration  with\\countable virtual models\\(Veličković) };
+				% Connecting nodes with arrows
+				\draw[->] (B) -- (A);
+				\draw[->] (C) -- (A);
+				\draw[->] (B') -- (A');
+				\draw[->] (C') -- (A');
+				\draw[->] (V) -- (A);
+				\draw[->] (V) -- (A');
+			\end{tikzpicture}
+		}
+		\pause
+		\noindent\rule{4cm}{0.4pt}\newline
+		\emph{\footnotesize	 No iteration theorem for stationary-set preserving forcings.}
+		
+	\end{frame}
+	
+	
+	\begin{frame}
+		\frametitle{Every maths talk needs a joke}
+		
+		\begin{question}
+			What is a higher strong forcing axiom? E.g., what is a/the higher $\pfa$?
+		\end{question}
+		\pause
+		Answer: “\emph{A higher strong forcing axiom is a forcing axiom we really want to exist. \pause We expect it to be as nice as $\pfa$ or even $\mm$. \pause It answers all our questions\pause,  like a perfect partner, \pause tolerates our grumbles, \pause	doesn’t drag us shopping, \pause	shares the TV remote without a fight, \pause never hogs the last slice of pizza, \pause
+			doesn’t spend money on garbage, etc. \pause
+			%	actually remembers our birthday. \pause	
+			\newline
+			Basically, it’s the axiom we can trust to have our back.}
+	\end{frame}
+	\begin{frame}{}
+		I will discuss certain consistency results that could be regarded as potential consequences of an imaginary higher forcing axiom.
+	\end{frame}
+	
+	\section{$\gmp$}
+	\begin{frame}
+		\frametitle{Guessing models}
+		\begin{definition}[Viale,~Weiss]
+			$M\prec \mcl H(\theta)$ is a \emph{$\kappa$-guessing model} if for every $x\in\bigcup_{X\in M} \mathcal P(X)$ the following are equivalent.
+			\begin{enumerate}
+				\item $\exists x^*\in M$ so that $x\cap M=x^*\cap M$,
+				\item for every $a\in M$ with $|a|<\kappa$, $a\cap x\in M$.
+			\end{enumerate}
+		\end{definition}
+		\pause
+		
+		\begin{theorem}[Viale,~Weiss]
+			$\pfa$ implies $\gmp$: 
+			$\{M\prec \mcl H(\theta): |M|=\omega_1 \land M \mbox{ is $\omega_1$-guessing } \}$ is stationary for every $\theta\geq\omega_2$.
+		\end{theorem}
+	\end{frame}
+	
+	\begin{frame}{}
+		\frametitle{Consequences}
+		\[
+		\adjustbox{scale=0.70,center}{
+			\begin{tikzcd}[ampersand replacement=\&]
+				\neg\ch	\& \& \& \&\&\\
+				{\wkh}\arrow[u] \&   \neg \square(\omega_2,\lambda)\&  {\treeprop(\omega_2)} \& \sch \&\neg {\appp}(\omega_1) \&  \\
+				%\& \& \& \& \&  \\
+				\& \& \& \&\&\\
+				\& \&  \& \& \&\\
+				\&  \&  {\gmp}
+				\arrow{uuull}[sloped]{\textcolor{black}{Cox,~Krueger}}
+				\arrow{uuul}[sloped]{ Weiss }
+				\arrow[uuu]
+				\arrow{uuur}[sloped]{ Krueger+Viale}
+				\arrow{uuurr}[sloped]{Viale,~Weiss }
+				\&  \& \&\\
+				\& \&  \pfa \arrow[u]  
+				\& \& \& \\
+				\& \&{\mbox{There is a supercompact cardinal} }\arrow[dashed]{u}[sloped]{} \& \& \&
+		\end{tikzcd}	}
+		\]
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{$\gmp\Rightarrow\textsf{TP}$}
+		\begin{minipage}[t]{0.48\textwidth}
+			\vspace{0pt}
+			\raggedright 
+			\begin{itemize}
+				\pause
+				\item Let $T\in M\prec \mcl H(\omega_3)$.
+				\item $T$ is an $\omega_2$-tree .
+				\item $M$ is $\omega_1$-guessing.
+				\pause
+				\item Let $\delta\df M\cap\omega_2$.
+				\item Pick $t\in T_\delta$.
+				\item Note that $T\cap M= T_{<\delta}$. 
+			\end{itemize}
+			
+		\end{minipage}
+		\hfill
+		\pause
+		\begin{minipage}[t]{0.48\textwidth}
+			\vspace{0pt}
+			\raggedright 
+			\begin{tikzpicture}
+				% Define triangle points
+				\coordinate (T) at (0,4.5);
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (-2,4);
+				\coordinate (C) at (2,4);
+				
+				% Draw the triangle
+				\draw (A) -- (B) -- (C) -- cycle;
+				\node at (T) {$T$};
+				% Find points D on AB and E on AC such that DE is parallel to BC
+				% Let's pick D and E at 50% up the legs (you can adjust t between 0 and 1)
+				\coordinate (Ltop) at (-2.5,4);  % slightly left and aligned with B
+				\coordinate (Lbottom) at (-2.5,0); % slightly left and aligned with A
+				\coordinate (Lmidtop) at (-2.3,4);
+				\coordinate (Lmidbottom) at (-2.3,0);
+				\node[left] at (-2.5,2) {$\omega_2$};
+				% Draw the bracket shape with three segments
+				\draw[line width=.5pt]
+				(Lmidtop) --   (Ltop)
+				-- (Lbottom) --  (Lmidbottom);
+				\pause
+				\def\t{0.8}
+				
+				% Parametric points on AB and AC
+				\coordinate (D) at ($(A) ! \t ! (B)$); % D is at fraction t along AB
+				\coordinate (E) at ($(A) ! \t ! (C)$); % E is at fraction t along AC
+				
+				% Draw the parallel line DE
+				\draw[purple, dashed] (D) -- (E);
+				\node[right] at (E) {$T_\delta$};
+				% Draw big left square bracket [
+				% Coordinates for the bracket
+				\pause
+				
+				
+				% Pick a random point P on E--D (parameter s in [0,1])
+				\pgfmathsetseed{1234} % fixed seed for reproducibility
+				\pgfmathsetmacro{\s}{rand}
+				
+				\coordinate (P) at ($(E)! \s ! (D)$);
+				\fill[red] (P) circle(2pt);
+				\node[above left] at (P) {$t$};
+				\pause
+				
+				\def\u{0.56}
+				% Parametric points on AB and AC
+				\coordinate (D') at ($(A) ! \u ! (B)$); % D is at fraction t along AB
+				\coordinate (E') at ($(A) ! \u ! (C)$); % E is at fraction t along AC
+				\coordinate (Q) at ($(E')! \s ! (D')-(0.3,0)$);
+				
+				% Draw a curvy path (Bezier curve) from A to P
+				% Control points chosen to create a nice curve
+				\draw[red] (A) .. controls ($(A) + (-.5,1.56)$) and ($(Q) + (0,-1)$) .. (Q);
+				\draw[red] (Q) .. controls ($(Q) + (0,.6)$) and ($(Q) + (.4,0.5)$) .. (P);
+				\node[left] at (.8,2.9) {$b_t$};
+				% Draw a curvy path (Bezier curve) from A to P
+				% Control points chosen to create a nice curve
+				% \draw[thick, red] (A) .. controls ($(A) + (-1,1.8)$) and ($(P) + (0,-1)$) .. (P);
+				\pause
+				\node at (-0.3,2.7) {$a$};
+				\def\radius{.7}
+				\pgfmathsetseed{42}
+				\foreach \i in {1,...,200} {
+					\pgfmathsetmacro{\r}{\radius * sqrt(abs(rand))}
+					\pgfmathsetmacro{\theta}{360 * rand}
+					\pgfmathsetmacro{\x}{\r * cos(\theta)}
+					\pgfmathsetmacro{\y}{1.8+\r * sin(\theta)}
+					\fill[blue] (\x,\y) circle(0.5pt);
+				}
+				\pause
+				\fill[black] (Q) circle(1.2pt);
+				\node[right] at (Q) {$s$};
+				\pause
+				\draw[line width=3pt, yellow, opacity= 0.4] (A) .. controls ($(A) + (-.5,1.56)$) and ($(Q) + (0,-1)$) .. (Q);
+				\pause
+				\node at (0,-1) {$a\cap b_t=a\cap b_{s}\in M$};
+			\end{tikzpicture}
+		\end{minipage}
+		
+	\end{frame}
+	
+	\begin{frame}{}
+		\frametitle{Approachability}
+		\begin{definition}
+			A sequence 	$\vec{a}\df\langle a_\xi:\xi<\omega_2\rangle$ of bounded subsets of $\omega_2$ is called an \emph{approaching sequence}.
+		\end{definition}
+		\pause
+		\begin{definition}
+			$\delta<\omega_2$ is \emph{approachable by $\vec{a}$} if there is $c\subseteq\delta$ such that
+			\begin{enumerate}
+				\item $\ot{c}<\delta$.
+				\item   $\forall\xi<\delta~\exists \zeta<\delta~ a_\xi\cap c=a_\zeta$.
+			\end{enumerate}
+			
+		\end{definition}
+	\end{frame}
+	\begin{frame}
+		\frametitle{Approachability ideal}
+		The \emph{approachability ideal} $I[\omega_2]$ is generated by $\ns(\omega_2)$ and sets of the form
+		\[
+		B(\vec{a})\df\{\delta<\omega_2: \delta \mbox{ is approachable by }  \vec{a}\}
+		\]
+		\pause
+		\begin{itemize}
+			\item (Shelah) $ S_{\omega_2}^{\omega}\in I[\omega_2]$.
+			\pause
+			\item (Shelah) Is it consistent that $ I[\omega_2]=\ns(\omega_2)$ mod $\Cof{\omega_1}$?
+		\end{itemize}
+		\pause
+		\begin{definition}
+			$\appp(\omega_1)$ states that $\omega_2\in I[\omega_2]$.
+		\end{definition}
+	\end{frame}
+	
+	
+	\begin{frame}\frametitle{$\gmp\Rightarrow\neg \appp(\omega_1)$}
+		
+		Proof. There are stationarily many non-approachable points  of cofinality $\omega_1$. Fix an approaching sequence $\vec{b}=\langle b_\xi:\xi<\omega_2\rangle$. \pause
+		Let $M\prec \mcl H(\theta)$ be an $\omega_1$-guessing model of size $\omega_1$ with $\vec{b}\in M$.   
+		\pause
+		\begin{tikzpicture}
+			% Define points
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (1,0);
+			\coordinate (C) at (6,0);
+			\coordinate (D) at (9,0);
+			
+			
+			% Draw solid line from A to B
+			\draw (A) -- (C);
+			\draw[dotted]  (C) -- (D);
+			\draw  (9,0) -- (10,0);
+			% Label points
+			\node[left] at (A) {$0$};
+			\node[]  at (C) {$)$};
+			\node[below] at (B) {$\omega_1$};
+			\node[below] at (C) {\hspace{2cm}\small$\delta=M\cap\omega_2$};
+			%	\node at (6,-0.65) {~~\rotatebox{90}{$=$}};
+			%	\node at (6,-1) {$~M\cap\omega_2$};
+			\node[below] at (9,0) {$~~~\omega_2$};
+			
+			\foreach \point in {B,D} {
+				\draw (\point) ++(0,-0.10) -- ++(0,0.3);
+				% 0.3 units tall, centered at the point
+			}
+			\pause
+			%\foreach \x in {1.5, 1.8, 2.4, 3.5, 4.1, 5.2} {  \draw[red] ($(\x, 0)$) ++(0,-0.15) -- ++(0,0.3);}
+			\draw[dotted,red]  (5.4,0) -- (C);
+			\node[red] at (4.5,-0.5) {$c$};
+			% Red ticks along dotted line, increasingly dense near C
+			\pgfmathsetmacro\n{200} % number of ticks
+			\pgfmathsetmacro\L{6}   % length from B to C
+			\pgfmathsetseed{1234} 
+			\foreach \i in {1,...,\n} {
+				\pgfmathsetmacro\xraw{5 * (1 - exp(-0.04 * \i))}
+				\pgfmathsetmacro\noise{(rand - 0.5) * 0.05}
+				\pgfmathsetmacro\x{min(\xraw + \noise, 6)} % clip at 6 to stay in bounds
+				\draw[red] ($(B) + (\x, 0)$) ++(0,-0.05) -- ++(0,0.1);}
+			\pause
+			\pgfmathsetseed{1234}  
+			
+			\foreach \i in {1,...,\n} {
+				\pgfmathsetmacro\xraw{3 * (1 - exp(-0.04 * \i))}
+				\pgfmathsetmacro\noise{(rand - 0.57) * 0.07}
+				\pgfmathsetmacro\x{min(\xraw + \noise, 6)} % clip at 6 to stay in bounds
+				% \draw[blue] ($(2,0) + (\x, 0.2)$) ++(0,-0.05) -- ++(0,0.1);
+				\fill[blue] ($(2,0) + (\x, 0)$) circle[radius=0.02];	}
+			\draw[blue,decorate, decoration={brace, amplitude=7pt}] (2,0.23) -- (5.05,0.23) node[midway, yshift=10pt] {\textcolor{blue}{$a$}};
+			%   \node[blue] at (5,.5) {$~~\sup(a)$};
+			%       \node at (5,.63) {~~~~\rotatebox{90}{$=$}};
+			\pause
+			\node[right] at (5,0.65) {\small $\gamma>\sup(a)$};
+			\draw (5.15,0) ++(0,-0.20) -- ++(0,0.7);
+			\pause
+			%  \node[right] at (5,0) {$|$};
+			\node at (5,-1.5) {$c\cap a= c\cap\gamma\cap a  =b_\gamma\cap a\in M$};
+			\pause
+			\node at (6.5,-2.2) {$(\exists c^*\in M,~ c^*\cap M=c)\pause \Rightarrow \delta=c^*(\ot{c})\pause\in M$};
+		\end{tikzpicture}
+	\end{frame}
+	
+	
+	
+	\section{Higher $\gmp$}
+	
+	\begin{frame}{}
+		Let $\textsf{T}\df\zfc$ together with  the statement that  for every $\theta\geq\omega_3$,  the set
+		\[
+		\{M\prec \mcl H(\theta): |M|=\omega_2 \land  M^{\omega}\subseteq M \land M \mbox{ is $\omega_2$-guessing}\}
+		\]
+		is stationary in $\mcl P_{\omega_3}(\mcl H(\theta))$.
+		\pause
+		
+		\begin{theorem}[Trang]
+			\begin{enumerate}
+				\item ${\rm Con}(\zfc+ \exists~\mbox{s.c. cardinal})\Rightarrow {\rm Con}(T)$.
+				\item Assume $\textsf{T}$. There is a transitive model $M\mdls{\ad_{\R}+\Theta \mbox{ is regular}}$ with $\R\subseteq M$.
+			\end{enumerate}
+		\end{theorem}
+		
+	\end{frame}
+	
+	
+	\begin{frame}
+		\frametitle{$\gmp^+$}
+		\begin{definition}
+			$M\prec \mcl H(\theta)$ of size $\omega_2$ is a \emph{strongly} $\omega_1$-guessing model if it is the union of an $\omega_1$-closed $\in$-sequence of $\omega_1$-guessing models of size $\omega_1$.
+		\end{definition}
+		\pause
+		\emph{Fact: Every strongly $\omega_1$-guessing model is an $\omega_1$-guessing model.}
+		\pause
+		\begin{definition}[$\gmp^+$]
+			For every $\theta\geq\omega_3$,
+			there are  stationarily many strongly $\omega_1$-guessing elementary submodels of $\mcl H(\theta)$
+		\end{definition}
+	\end{frame}
+	\begin{frame}
+		\frametitle{$\gmp^+$}
+		{\setbeamercolor{block title}{bg=lightgray, fg=black}
+			\setbeamercolor{block body}{bg=gray!10, fg=black}
+			\begin{block}{M., Veličković}
+				$\gmp^+$ implies   $I[\omega_2]= \ns(\omega_2)$ mod $\Cof{\omega_1}$.
+		\end{block}}
+		\pause
+		Proof: No generator of $I[\omega_2]$  possesses stationarily many approachable points of cofinality $\omega_1$. \pause If $B(\vec{a})$ is a counterexample, then we can find an $\omega_1$-guessing model  $M\prec \mcl H(\omega_3)$ of size $\omega_1$ with $M\cap\omega_2\in B(\vec{a})$ and $\vec{a}\in M$. 
+		\pause		
+		\begin{theorem}[Mitchell]
+			$I[\omega_2]= \ns(\omega_2)$ mod $\Cof{\omega_1}$ is consistent. 
+		\end{theorem}	
+		
+	\end{frame}
+	
+	\begin{frame}\frametitle{$\gmp^+$}
+		\setbeamercolor{block title}{bg=lightgray, fg=black}
+		\setbeamercolor{block body}{bg=gray!10, fg=black}
+		\begin{block}{M., Veličković}
+			${\rm Con}(\zfc+\mbox{ there are two s.c. cardinals})\Rightarrow{\rm Con}({\gmp}^+)$.
+		\end{block}
+		The proof uses forcing with pure side conditions. \pause
+		Let $\kappa<\lambda$ be  supercompact cardinals.
+		The conditions are finite sets of countable and $\kappa$-Magidor virtual models which satisfy certain requirements with respect to $\{\alpha<\lambda:V_\alpha\prec V_\lambda\}$. \pause
+		The forcing is proper for all models involved and forces $\kappa=\omega_2$ and $\lambda=\omega_3$.\\
+		\pause
+		Note that  $I[\omega_2]= \ns(\omega_2)$ mod $\Cof{\omega_1}$  implies 
+		$|\mbb R|\geq\omega_3$ (due to Shelah.)  \pause So 
+		\begin{itemize}
+			\item ${\gmp}^+\Rightarrow |\mbb R|\geq\omega_3$.
+		\end{itemize}
+		
+	\end{frame}
+	
+	\begin{frame}{Generalization}
+		$\gmp(\kappa,\gamma)$  states that for every sufficiently large regular cardinal $\theta$, the set
+		\[
+		\mathcal G_{\kappa,\gamma}(\mcl H(\theta))\df\{M\prec \mcl H(\theta): |M|<\kappa\land M \mbox{ is $\gamma$-guessing}\}
+		\]
+		is stationary in $\mcl P_\kappa(\mcl H(\theta))$.\\
+		\pause
+		$\gmp^+(\kappa,\gamma)$ is defined in the obvious way.
+		\pause
+		So $\gmp\equiv{\gmp}(\omega_2,\omega_1)$
+		and	$\gmp^+\equiv \gmp^+(\omega_3,\omega_1)$.
+		
+		\begin{itemize}
+			\item The appropriate generalizations of the consequences of $\gmp$ or $\gmp^+$ follow from their  corresponding higher principles.
+		\end{itemize}
+	\end{frame}
+	
+	
+	
+	
+	
+	\section{$\igmp$}
+	\begin{frame}\frametitle{$\igmp$}
+		\begin{definition}[Cox,~Krueger]
+			A $\gamma$-guessing model is called \emph{indestructible} if it remains guessing in any outer transitive universe in which $\gamma$ is a  cardinal.
+		\end{definition}
+		\pause
+		\begin{itemize}
+			\item	The principle ${\igmp}$ is defined in the natural way.
+			
+			\pause
+			\item  $\igmp$ follows from $\gmp$ and specialization. 
+		\end{itemize}
+		\pause
+		\begin{theorem}[Cox,~Krueger]	
+			$\pfa\Rightarrow \igmp$.
+			
+		\end{theorem}
+	\end{frame}
+	
+	\begin{frame}\frametitle{$\igmp$}
+		
+		\begin{theorem}[Cox,~Krueger]	
+			$\igmp$ is consistent with arbitrary large continuum.
+		\end{theorem}
+		\pause
+		Idea: Iterate standard specializing forcing up to a supercompact cardinal $\kappa$ using \emph{finite conditions} and then add an arbitrarily large number of reals. The iteration is technical and delicate. \pause The main difficulty is performing a quotient analysis for models of size less than $\kappa$ (the so-called $\kappa$-Magidor models).
+	\end{frame}
+	
+	
+	\begin{frame}
+		\[
+		\adjustbox{scale=0.75,center}{
+			\begin{tikzcd}[ampersand replacement=\&]
+				\neg\ch	\& \& \& \&\&\\
+				{\wkh}\arrow[u]
+				\&\neg \square(\omega_2,\lambda)
+				\&  {\treeprop(\omega_2)} 
+				\& \sch 
+				\&\neg {\appp}(\omega_1) 
+				\& \\
+				\& \&  \& \& \&\\
+				\&  \&  {\gmp} 
+				\arrow{uull}[sloped]{\textcolor{black}{Cox,~Krueger}}
+				\arrow{uul}[sloped]{ Weiss }
+				\arrow[uu]
+				\arrow{uur}[sloped]{ Krueger+Viale}
+				\arrow{uurr}[sloped]{Viale,~Weiss }
+				\arrow[red, "\textbf{/}" marking]{drr}[sloped, near start]{  \textcolor{black}{Cox,~Krueger}} 
+				\arrow[red, "\textbf{/}" marking]{dll}[sloped, near start]{ \textcolor{black}{Cox,~Krueger}}\&  \& \&\\ 
+				{\tmp}(\omega_1)\& \& \&   \&\sh\&  \\
+				\&   \&{\igmp}  \arrow{uu} \arrow{ull}[sloped]{Cox,~Krueger} \arrow{urr}[sloped]{Cox,~Krueger}\&  \& \&\\
+				\&  	\exists {\mbox{ s.c.} }\arrow[dashed]{r}\&	 \pfa \arrow[u]   \&  \& \& 
+		\end{tikzcd}}
+		\]
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{$\tmp$}
+		Todorčević Maximality Principle. 
+		\begin{definition}[$\tmp(\kappa^+)$]
+			Every forcing that adds a new subset of $\kappa^+$ whose initial segments are in the 	ground model  must collapse some cardinal.
+		\end{definition} 
+		\pause
+		\begin{theorem}[Todorčević,  $2^{\aleph_0}< \aleph_{\omega_1}$]
+			Suppose that every tree of size and height $\omega_1$ without cofinal branches is special. Then $ \tmp(\omega_1)$ holds.
+		\end{theorem}
+	\end{frame}
+	\begin{frame}{}		
+		\begin{theorem}[Cox,~Krueger, and $2^{\aleph_0}< \aleph_{\omega_1}$]
+			$\igmp \Rightarrow \tmp(\omega_1)$ 
+		\end{theorem}
+		\pause	
+		\begin{theorem}[Golshani, Shelah]
+			
+			$\tmp(\kappa^+)$  is forceable, assuming suitable large cardinals.
+		\end{theorem}
+	\end{frame}
+	
+	
+	\section{Higher $\igmp$}
+	
+	\begin{frame}{$\igmp^+$}
+		$\igmp^+$  is defined similarly , however, it additionally requires the $\omega_1$-guessing models to be indestructible.\pause
+		\begin{definition}
+			$M\prec \mcl H(\theta)$ of size $\omega_2$ is an \emph{indestructible  strongly  $\omega_1$-guessing model} if it is the union of an $\omega_1$-closed $\in$-sequence of indestructible $\omega_1$-guessing models of size $\omega_1$.
+		\end{definition}
+	\end{frame}
+	
+	\begin{frame}\frametitle{$\igmp^+$}
+		
+		\setbeamercolor{block title}{bg=lightgray, fg=black}
+		\setbeamercolor{block body}{bg=gray!10, fg=black}
+		\begin{block}{M., Veličković}
+			Suppose that $V\subseteq W$ are transitive inner models of $\zfc$. 
+			\begin{itemize}
+				\item $V\mdls{\igmp^{+} + 2^{\omega_1}<\aleph_{\omega_{2}}}$.
+				\item $\mcl P(\omega_2)^V\neq \mcl P(\omega_2)^W$.
+			\end{itemize} 
+			Then either $\mathcal P(\omega_1)^V\neq \mathcal P(\omega_1)^W$ or  some $V$-cardinal  $\leq 2^{\omega_1}$ is no longer a cardinal in $W$.
+		\end{block}
+		
+	\end{frame}
+	
+	\iffalse  %%%%%%% too much
+	\begin{frame}\frametitle{$\igmp^+$}
+		$A\subseteq \omega_2\land A\in W\setminus V$.\\
+		Note that $\chi\df\{A\cap\alpha:\alpha<\omega_2\}\subseteq V$.
+		It is enough to find  a guessing model $M\in V$  with $\chi\subseteq M$ .\\
+		This might not be true but it is still enough to find $E\subseteq\omega_2$ in $V$ such that
+		$\{A\cap\gamma:\gamma\in E\}\subseteq M$. \pause 
+		For which it is enough to show that there is $N\in V$ such that $N\cap \chi$ is of size $\omega_2$.
+		%	Then we can find $M\supseteq N$  and work with that in $W$.
+		
+		\vskip 1cm
+		\pause
+		\begin{tikzpicture}
+			% Define points
+			
+			\coordinate (A) at (5,0);
+			\coordinate (S) at (6.5,0);
+			\coordinate (Q) at (9,0);
+			\draw[thick,gray] (-1,0) -- (Q);
+			% Draw dotted line from B to C
+			
+			% Label points
+			\node[left] at (-1,0) {$0$};
+			\node[right] at (Q) {$\omega_2$};
+			\node[above,red] at (S) {$A$};
+			
+			\pgfmathsetseed{4321} % for reproducibility
+			
+			% Number of dots
+			\def\nDots{90}
+			
+			% First: draw all red dots
+			\foreach \i in {1,...,\nDots} {
+				\pgfmathsetmacro{\t}{rnd}
+				\coordinate (P\i) at ($(0,0)!\t!(Q)$);
+				\fill[red] (P\i) circle(.5pt);
+			}
+			
+			\pause
+			
+			% Then: highlight random ones in yellow
+			\foreach \i in {1,...,\nDots} {
+				\pgfmathsetmacro{\highlightProb}{rnd}
+				\ifdim \highlightProb pt < 0.4pt
+				\fill[yellow,opacity=.5] (P\i) circle(1.2pt);
+				\fi
+			}
+		\end{tikzpicture}
+	\end{frame}
+	
+	\fi %%%%%% 
+	\begin{frame}\frametitle{$\igmp^+$}
+		\setbeamercolor{block title}{bg=lightgray, fg=black}
+		\setbeamercolor{block body}{bg=gray!10, fg=black}
+		
+		\begin{corollary}[ $\igmp^+ + 2^{\omega_0}<\aleph_{\omega_{1}}+2^{\omega_1}<\aleph_{\omega_{2}}$]
+			Let $W\mdls \zfc$  be a transitive extension with  the same cardinals and reals. Then  
+			$\mcl P(\omega_2)^V= \mcl P(\omega_2)^W$.
+		\end{corollary}
+		\pause
+		\begin{corollary}[ $2^{\aleph_0}<\aleph_{\omega_1}+2^{\aleph_1}<\aleph_{\omega_2}$]
+			$\igmp^+ $ implies both $\tmp(\omega_1)$ and $\tmp(\omega_2)$.
+		\end{corollary}
+	\end{frame}
+	
+	\begin{frame}\frametitle{${\rm Con}(\igmp^+)$}
+		\setbeamercolor{block title}{bg=lightgray, fg=black}
+		\setbeamercolor{block body}{bg=gray!10, fg=black}
+		\begin{block}{M., Veličković}
+			${\rm Con}(\zfc+\mbox{ there are two s.c. cardinals})\Rightarrow {\rm Con}({\igmp}^+)$
+		\end{block}
+	\end{frame}
+	
+	\begin{frame}{}
+		\begin{center}
+			
+			\begin{tikzpicture}[scale=.7]
+				% origin
+				\coordinate (origin) at (0,0);
+				
+				
+				\coordinate (1sc) at (-10,0) ;
+				\coordinate (pfa) at (-10,2);
+				\coordinate (igmp) at (-5,3);
+				\coordinate (consequence1) at (-3,6);
+				
+				
+				\node at (1sc) {$\exists~1~s.c.$};
+				\node at (pfa) {$\pfa$};
+				\node at (igmp) {$\igmp(\omega_2,\omega_1)$};
+				
+				\node[draw=gray, thick, rounded corners, fill=gray!10] at (consequence1) {$\gmp(\omega_2,\omega_1)+\tmp(\omega_1)+\treeprop(\omega_2)+\wkh+\sch+\neg\square(\omega_2,\lambda)+\sh$};
+				
+				\coordinate (2sc) at (7,0);
+				\coordinate (?) at (6,2);
+				\coordinate (igmpplus) at (-1,2);
+				\coordinate (A) at (-1,4);
+				\coordinate (consequence2) at (0,8);
+				\node[draw=gray, thick, rounded corners, fill=gray!10] at (consequence2) {$\gmp^+(\omega_3,\omega_1)+\tmp(\omega_2)+\treeprop(\omega_3)+\neg\square(\omega_3,\lambda)+I[\omega_2]\sim\ns(\omega_2)$};
+				\node[draw=gray, thick, rounded corners, fill=gray!10] at (2sc) {$\exists~2~s.c.$};
+				\node[draw=black,rounded corners] at (?) {\phantom{\mbox{Higher~}  $\pfa$ :-)}};
+				\node  at (igmpplus) {$\igmp^+(\omega_3,\omega_1)$};
+				
+				%\draw[->, shorten >=30pt, shorten <=30pt] (2sc) -- (1sc);
+				\draw[->, dashed, shorten >=10pt, shorten <=10pt] (1sc) -- (pfa);
+				\draw[-, dashed, thick, shorten >=-1pt, shorten <=10pt] (2sc) -- (7,2);
+				\draw[->, dashed, thick, shorten >=40pt, shorten <=-16pt] (?) -- (igmpplus);
+				\draw[->, shorten >=40pt, shorten <=10pt] (pfa) -- (-10,3) -- (igmp);
+				\draw[-, thick,shorten >=20pt, shorten <=10pt] (igmpplus) -- (A);
+				\draw[->,thick, shorten >=15pt, shorten <=10pt] (igmpplus) -- (-1,3) -- (A)-- (7,4)-- (7,8);
+				\draw[->,thick, shorten >=40pt, shorten <=8pt] (igmpplus) -- (-1,3) -- (igmp);
+				\draw[->,thick, shorten >=15pt, shorten <=8pt] (igmp) -- (-5,6);
+				\pause
+				\node[draw=black,rounded corners,fill=white] at (?) {\mbox{Higher~}  $\pfa$ :-)};
+				
+			\end{tikzpicture}
+		\end{center}
+	\end{frame}
+	
+	
+\end{document}
+\begin{frame}{}
+	\[
+	\adjustbox{scale=0.41,center}{
+		\begin{tikzcd}[ampersand replacement=\&]
+			\neg \ch\&  \& \&  \& \&2^{\aleph_0}\geq \aleph_3 \\
+			\neg w{\rm KH} \arrow[u]\&   \neg \square(\omega_2,\lambda)\& \treeprop(\omega_2) \& \rm SCH \&\neg {\appp}(\omega_1) \& \rm MP(\omega_2)\arrow[u] \\
+			%\& \& \& \& \&  \\
+			\& \& \& \&\&\\
+			\& \&  \& \&{\gmp}(\omega_3,\omega_2)\&\\
+			\&  \&  {\gmp}(\omega_2,\omega_1)\arrow[uuu]\arrow{uuul}[sloped]{ Weiss } \arrow{uuur}[sloped]{ Krueger+Viale}\arrow{uuurr}[sloped]{Viale,~Weiss }\arrow{uuull}[sloped]{\textcolor{black}{Cox,~Krueger}}
+			\arrow[uuurrr, red, " \textbf{/}" marking] \arrow[red, "\textbf{/}" marking]{drr}[sloped, near start]{  \textcolor{black}{Cox,~Krueger}} \arrow[red, "\textbf{/}" marking]{dll}[sloped, near start]{ \textcolor{black}{Cox,~Krueger}} \&  \& \&\\
+			{\rm TMP}(\omega_1)\& \& \&   \&{\rm SH}\&  \\
+			{\rm TMP}(\omega_2)\&   \&{\igmp}(\omega_2,\omega_1) \arrow{uu} \arrow{ull}[sloped]{Cox,~Krueger} \arrow{urr}[sloped]{Cox,~Krueger}\&  \& \&{\gmp}^+(\omega_3,\omega_1)
+			\arrow{uuuuu}[sloped]{M.-Velickovic} \arrow[uulll, bend right]\arrow[uuul]\\
+			\&\&\&\&\& \\
+			\& \&  {{\igmp}^+(\omega_3,\omega_1)} \arrow[uu] \arrow[uull] \arrow[uurrr]  \& \& \& \\
+			\&\&\&\&\& \\
+			%\&\&\&\&\& \\
+			\&\&\&\&\& \\
+			%\&\&\&\&\& \\
+			\& \&{\exists~{\rm 2~supercompacts} }\arrow[blue,dashed]{uuu}[sloped]{\textcolor{black}{M.-Velickovic}} \& \& \&
+		\end{tikzcd}
+	}
+	\]
+\end{frame}
+
+
+

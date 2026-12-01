@@ -1,0 +1,124 @@
+%%%% commands%%%%%%%%
+
+%%%%%%%% Axioms and Principles
+\newcommand{\ad}{\textsf{AD}} % AD
+\newcommand{\dc}{\textsf{DC}} % ZC
+%\newcommand{\ns}{\textsf{NS}} % nonstationary ideal
+\newcommand{\ac}{\textsf{AC}} % AC axiom of choice
+\newcommand{\zfc}{\textsf{ZFC}} % ZFC
+\newcommand{\zf}{\textsf{ZF}} % ZF
+\newcommand{\z}{\textsf{Z}} % Zermelo
+\newcommand{\zc}{\textsf{ZC}} % ZC
+\newcommand{\cha}{\textsf{CHA}} % %Cumulative Hierarchy Axiom
+\newcommand{\mm}{{\textsf{MM}}} % MM Martin's maximum
+\newcommand{\pfa}{\textsf{PFA}} % PFA
+\newcommand{\sh}{\textsf{SH}} % Suslin Hypothesis
+\newcommand{\spfa}{\textsf{SPFA}} % SPFA
+\newcommand{\sch}{\textsf{SCH}} % Singular Cardinal Hypothesis
+\newcommand{\ma}{\textsf{MA}} % MA Martin's axiom
+\newcommand{\ch}{\textsf{CH}} % CH continuum hypothesis
+\newcommand{\gch}{\textsf{GCH}} % GCH generalised continuum hypothesis
+\newcommand{\mrp}{\textsf{MRP}} % MRP mapping reflection prciniple
+\newcommand{\smrp}{\textsf{SMRP}} % SMRP strong mapping reflection prciniple
+\newcommand{\srp}{\textsf{SRP}} % SRP strong  reflection prciniple
+\newcommand{\rp}{\textsf{RP}} % SRP   reflection prciniple
+\newcommand{\wrp}{\textsf{wRP}} % SRP weak  reflection prciniple
+\newcommand{\rc}{\textrm{RC}} % Rado conjecture
+\newcommand{\rcb}{\textrm{RC}^{\textrm{B}}} % Baire version of  Rado conjecture
+\newcommand{\srcb}{\textrm{sRC}^{\textrm{B}}} % strong Baire version of  Rado conjecture
+\newcommand{\cbp}{\textsf{CBP}} %Feng's Cofinal Branch Principle
+\newcommand{\fa}{\textsf{FA}} % forcing axiom FA()
+\newcommand{\gmp}{\textsf{GMP}} %guessing mmodel principle
+\newcommand{\igmp}{\textsf{IGMP}}  % indestructible guessing mmodel principle
+\newcommand{\treeprop}{\textsf{TP}}  % tree proeprty
+\newcommand{\tmp}{\textsf{TMP}}  % Todorcevic Maximality Prciniple
+\newcommand{\appp}{\textsf{AP}} % approachability 
+
+
+
+%% principles with parameter
+\newcommand{\kh}[1]{\textsf{KH}(#1)} % Kurepa Hypothesis
+\newcommand{\wkh}{w\textsf{KH}} % weak Kurepa Hypothesis
+\newcommand{\tp}[1]{\textsf{TP}(#1)} %tree property
+
+%%%%%%% well-stablished operators %%%%%%
+\newcommand{\tc}[1]{\mathrm{tc}(#1)} % transitive closure
+\newcommand{\ot}[1]{\mathrm{ot}(#1)} % order type
+\newcommand{\cof}[1]{\mathrm{cof}(#1)} % cofinality
+\newcommand{\dom}[1]{\mathrm{dom}(#1)} % domain dom
+\newcommand{\rank}[1]{\mathrm{rank}(#1)}% rank
+\newcommand{\rang}[1]{\mathrm{rang}(#1)} % range 
+\newcommand{\supp}[1]{\mathrm{supp}(#1)} % support
+\newcommand{\pp}[1]{\mathcal{P}(#1)} % powerset
+\newcommand{\hull}[2]{\mathrm{Hull}(#1,#2)} % Hull
+\newcommand{\skhull}[1]{\mathrm{Sk}(#1)} % Skolem Hull
+\newcommand{\htt}[2]{{\mathsf{ht}_{#2}(#1)}} % height in trees
+\newcommand{\ult}[2]{{\mathsf{Ult}(#1,#2)}} % height in trees
+\newcommand{\extult}[2]{{\mathsf{EUlt}(#1,#2)}}  %external ultrapower
+\newcommand{\vecult}[2]{\vec{\mathsf{Ult}}(#1,#2)} %vecult
+
+%%% abbreviation
+\newcommand{\rest}[1]{\restriction{#1}} % restriction
+\newcommand{\godelpair}{\mathrm{gdl}} % godel pairing function
+\newcommand{\partialmap}{\rightharpoonup}
+%%%% Classes, sets , class functions
+\newcommand{\ord}{\mathrm{Ord}} % ordinals
+\newcommand{\Cof}[1]{\mathrm{Cof}(#1)} % Cofinality
+\newcommand{\Card}{\mathrm{Card}} % cardinals
+\newcommand{\gl}{\mathrm{L}} % cardinals
+\newcommand{\hh}[1]{\mathrm{H}(#1)} % H(\theta)
+\newcommand{\R}{\mathbb{R}} % Real numebrs
+\newcommand{\N}[1]{\mathrm{N}} % natural numebrs
+\newcommand{\glx}[1]{\mathrm{L}[#1]} % L[x] Godel
+\newcommand{\glX}[1]{\mathrm{L}(#1)} % L(X)) Godel
+\newcommand{\od}{\mathrm{OD}} % OD ordinal definable
+\newcommand{\hod}{\mathrm{HOD}} % HOD hereditarily ordinal definable
+\newcommand{\hc}{\mathrm{HC}} % HC hereditarily countable
+\newcommand{\ns}{\mathfrak{J}_{\textrm{ns}}}
+\newcommand{\nsplus}{\mathfrak{J}^+_{\mathrm{ns}}}
+\newcommand{\Def}[2]{\Sigma_{#1}\!\mathrm{-Def}(#2)}
+\newcommand{\underlying}[1]{\lfloor#1\rfloor} % underlying set of a model/structure
+
+
+%%% punctuation
+\newcommand{\partialfunc}{\rightharpoonup} % partial function
+\newcommand{\df}{\coloneqq} % definition \colonneq :=
+
+
+
+%%%%%% My operators
+\newcommand{\id}[1]{\textrm{id}_{#1}} % identity function
+\newcommand{\godelcode}[1]{{\ulcorner#1\urcorner}} % godel code of formula
+\newcommand{\mytilde}[1]{\underaccent{\sim}{#1}}
+\newcommand{\1}[1]{\mathbbm{1}_{#1}} % maximal condition
+\newcommand{\0}[1]{\mathbbm{0}_{#1}} % minimal condition
+\newcommand{\ds}[1]{[\![#1]\!]} % double [[]]
+\newcommand{\dr}[1]{(\!(#1)\!)} % double (())
+\newcommand{\ap}[2]{{\mathfrak{a}(#1)_{#2}}} % active point
+\newcommand{\n}[1]{{#1}^{\star}} % next in E
+\newcommand{\nE}[2]{\mathrm{next}_{#2}(#1)} % next in E
+\newcommand{\std}[1]{\mathrm{std}(#1)} % standard part of
+\newcommand{\cp}[1]{\mathrm{cp}(#1)} % critical point
+%%%% Forcing and model theory
+\newcommand{\mdls}[1]{\models\text{``}#1\text{''}}   %% models, satisfies
+\newcommand{\nmodels}{\not\models} % not statisfy
+\newcommand{\forces}[2]{\Vdash_{#1}\text{``}#2\text{''}} % forcing relation
+\newcommand{\add}[2]{\mathbb{A}\mathrm{dd}(#1,#2)} % Cohen forcing
+\newcommand{\col}[2]{\mathbb{C}\mathrm{ol}(#1,#2)} % Collapse
+\newcommand{\levcol}[2]{\mathbb{C}\mathrm{ol}(#1,{<}#2)} % Levy Collapse
+\newcommand{\silvcol}[2]{\mathbb{S}(#1,#2)}
+\newcommand{\lavcol}[2]{\mathbb{L}(#1,#2)}
+%%%% renewcommand
+\newcommand{\mbb}[1]{\mathbb{#1}} % mathbb
+\newcommand{\mcl}[1]{\mathcal{#1}} % mathcal
+\newcommand{\mfk}[1]{\mathfrak{#1}} % mathfrak
+
+%%% elmentary submodels
+\newcommand{\mdlone}[2]{\Sigma^1_{#1}(#2)} %size \omega_1 elementary submodels
+\newcommand{\mdlzero}[2]{\Sigma^0_{#1}(#2)} % countable elementary submodels
+
+
+%%% in-models
+\newcommand{\wfp}[1]{\textrm{wf}(#1)} %% well-founded part
+\newcommand{\hyp}[1]{\textrm{hyp}(#1)} %% hyper sets
+\newcommand{\scp}[1]{\textrm{scp}(#1)} % subcritivsl point
