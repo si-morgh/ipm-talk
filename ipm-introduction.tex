@@ -1,0 +1,662 @@
+% From the project root: latexmk -pdf ipm-introduction.tex
+\documentclass[12pt,aspectratio=169]{beamer}
+\usetheme{Singapore}
+\usecolortheme{dove}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[triangle]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{mathtools,amssymb,mathrsfs}
+\usepackage{parskip,setspace}
+\onehalfspacing
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,overlay-beamer-styles}
+\input{source/LC 2025-Vienna/commands.tex}
+
+\DeclareMathOperator{\acc}{acc}
+\DeclareMathOperator{\RO}{RO}
+\newcommand{\cont}{\mathfrak c}
+\newcommand{\Pmax}{\mathbb P_{\max}}
+\newcommand{\Treg}{\Theta_{\mathrm{reg}}}
+\newcommand{\TIS}{T_{\mathrm{IS}}}
+\newcommand{\Nh}{\mathsf H}
+\newcommand{\NTbase}{\mathsf{NT}_{\mathrm{base}}}
+\newcommand{\Qac}{\mathbb Q^{\mathsf{ac}}}
+\theoremstyle{definition}
+\newtheorem*{question}{Question}
+
+\title{Dense ideals in forcing extensions of Nairian models}
+\author{Rahman Mohammadpour}
+\institute{IM PAN}
+\date{}
+\hypersetup{pdfsubject={IPM Logic Seminar}}
+% The linked attributions and source comments give references for the results.
+\newcommand{\jech}{https://doi.org/10.1007/3-540-44761-X}
+\newcommand{\baumgartner}{https://doi.org/10.1016/B978-0-444-86580-9.50024-0}
+\newcommand{\vialeweiss}{https://arxiv.org/abs/1012.2046}
+\newcommand{\fms}{https://shelah.logic.at/files/95893/240.pdf}
+\newcommand{\woodinmm}{https://paulblarson.github.io/Squares_pt2_LS.pdf}
+\newcommand{\neemanschimmerling}{https://www.math.ucla.edu/~ineeman/pfa-fwd.pdf}
+\newcommand{\nairianone}{https://arxiv.org/abs/2501.18958}
+\newcommand{\nairiantwo}{https://arxiv.org/abs/2602.13077}
+\newcommand{\eskewhayut}{https://arxiv.org/abs/2410.14359}
+\newcommand{\denseideals}{https://arxiv.org/html/2611.28226v1}
+
+\begin{document}
+{
+\usebackgroundtemplate{%
+  \tikz[overlay,remember picture]\node[opacity=.9,at=(current page.center)]
+    {\includegraphics[height=\paperheight,width=\paperwidth]{source/LC 2025-Vienna/2.jpg}};}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay,every node/.style={anchor=west}]
+    \node at ([xshift=.7cm,yshift=7.8cm]current page.south west) {\Large\inserttitle};
+    \node at ([xshift=.7cm,yshift=6.8cm]current page.south west) {\small\insertauthor};
+    \node at ([xshift=.7cm,yshift=6.4cm]current page.south west) {\small\insertinstitute};
+    \node at ([xshift=.7cm,yshift=5.7cm]current page.south west) {\small Joint work with Grigor Sargsyan};
+    \node at ([xshift=.7cm,yshift=.5cm]current page.south west) {\scriptsize IPM Logic Seminar};
+  \end{tikzpicture}
+\end{frame}
+}
+
+\part{Introduction}
+\section{Square}
+
+\begin{frame}{Jensen's square}
+  Work in $\zfc$. Let $\kappa$ be an uncountable cardinal.
+  \begin{definition}[$\square_\kappa$]
+    For each limit $\alpha<\kappa^+$ there is a club $C_\alpha\subseteq\alpha$,
+    and these clubs can be chosen so that
+    \begin{enumerate}
+      \item $\ot{C_\alpha}\leq\kappa$ for every limit $\alpha<\kappa^+$,
+      \item $C_\beta=C_\alpha\cap\beta$ whenever $\beta\in\acc(C_\alpha)$.
+    \end{enumerate}
+  \end{definition}
+  \pause
+  Could a club $D\subseteq\kappa^+$ satisfy
+  $C_\alpha=D\cap\alpha$ for every $\alpha\in\acc(D)$?
+  \pause
+  At its $(\kappa+\omega)$-th point $\alpha$, we would have
+  $\ot{C_\alpha}=\kappa+\omega>\kappa$.
+\end{frame}
+
+\begin{frame}{When does square fail?}
+  \begin{theorem}[\href{\jech}{Jensen}]
+    In $L$, $\square_\kappa$ holds for every uncountable cardinal $\kappa$.
+  \end{theorem}
+  \pause
+  The failure of $\square_{\omega_1}$ is equiconsistent with a Mahlo cardinal.
+  \begin{itemize}
+    \item \emph{(\href{\jech}{Jensen})} If $\square_{\omega_1}$ fails, then $\omega_2^V$ is Mahlo in $L$.
+    \pause
+    \item \emph{(\href{\jech}{Solovay})} If $\lambda$ is Mahlo, then
+      $\levcol{\omega_1}{\lambda}$ forces $\lambda=\omega_2$ and $\neg\square_{\omega_1}$.
+  \end{itemize}
+  \pause
+  \begin{question}
+    What implies the failure of $\square_\kappa$ at \emph{every} uncountable $\kappa$?
+  \end{question}
+  % Jech, Set Theory, Thm. 27.1, the paragraph after its proof, and Ex. 27.2.
+\end{frame}
+
+\begin{frame}{Square and reflection}
+  Let $\theta$ have uncountable cofinality. A \emph{thread} through a coherent club
+  sequence on $\theta$ is a club $D\subseteq\theta$ with
+  $C_\alpha=D\cap\alpha$ for all $\alpha\in\acc(D)$.
+  \pause
+  \begin{definition}[$\square(\theta)$]
+    There is a coherent sequence of clubs of length $\theta$ with no thread.
+  \end{definition}
+  \pause
+  \[
+    \square_\kappa\ \Longrightarrow\ \square(\kappa^+)
+  \]
+  If $\square(\omega_2)$ fails, then $\omega_2^V$ is weakly compact in $L$
+  \href{https://www.math.uni-hamburg.de/home/luecke/publications/ascent_paths.pdf}{(Jensen, Todor\v{c}evi\'c)}.
+  % Larson--Sargsyan, Failures of square in Pmax extensions of Chang models,
+  % Defs. 1.3 and 1.4. For the lower bound see Lambie-Hanson--Luecke,
+  % Squares, ascent paths, and chain conditions, §6.2.
+\end{frame}
+
+\section{Forcing axioms}
+
+\begin{frame}{What kills square?}
+  Fix a regular $\theta\geq\omega_2$.
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+      axiom/.style={inner xsep=4pt,inner ysep=3pt},every path/.style={semithick}]
+      \node[axiom] (mm) at (0,0) {$\mm$};
+      \node[axiom] (pfa) at (2.05,0) {$\pfa$};
+      \node[axiom,visible on=<2->] (mrp) at (5.0,.62)
+        {\href{https://pi.math.cornell.edu/~justin/Ftp/MRP.pdf}{Mapping reflection ($\mrp$)}};
+      \node[axiom,visible on=<2->] (gmp) at (5.0,-.62)
+        {\href{\vialeweiss}{Guessing model principle ($\gmp$)}};
+      \node[axiom,visible on=<3->] (rc) at (5.0,-1.81)
+        {\href{https://www.math.cmu.edu/~jingzhan/RC.pdf}{Rado's Conjecture}};
+      \node[axiom] (nosq) at (9.4,0) {$\neg\square(\theta)$};
+      \draw[->] (mm) -- (pfa);
+      \draw[->,visible on=<2->] (pfa) -- (mrp);
+      \draw[->,visible on=<2->] (pfa) -- (gmp);
+      \draw[->,visible on=<2->] (mrp) -- (nosq);
+      \draw[->,visible on=<2->] (gmp) -- (nosq);
+      \draw[->,visible on=<3->] (rc.east) -| (nosq.south);
+    \end{tikzpicture}
+  \end{center}
+  \uncover<3->{Rado's Conjecture says that every nonspecial tree of height $\omega_1$
+    has a nonspecial subtree of size $\aleph_1$.}
+  \uncover<4->{It is incompatible with $\ma_{\omega_1}$.}
+  % A tree is special iff it is a countable union of antichains.
+  % PFA -> square failure: Todorcevic. MRP: Moore, Set Mapping Reflection,
+  % Thms. 1.1 and 1.4. GMP: Viale--Weiss, Thm. 4.8; Weiss on slender lists;
+  % see also Cox--Krueger, arXiv:1610.00319, Cor. 3.18, even for weak GMP.
+  % RC: Todorcevic, as cited in Zhang, Rado's Conjecture and its Baire Version,
+  % Thm. 1.1(3). The arrows denote implications in ZFC.
+\end{frame}
+
+\begin{frame}{How strong is $\pfa$?}
+  $\pfa$ gives a filter meeting any $\aleph_1$ dense sets in a proper forcing.
+  \pause
+  \begin{theorem}[\href{\baumgartner}{Baumgartner}]
+    From a supercompact $\kappa$, a countable support iteration of proper
+    forcings gives a model of $\pfa$ in which $\kappa=\omega_2$.
+  \end{theorem}
+  \pause
+  \begin{theorem}[\href{https://math.berkeley.edu/~steel/papers/pfa.adlr.jun05.pdf}{Steel}]
+    If $\square_\kappa$ fails at a singular strong limit $\kappa$, then
+    $L(\mathbb R)\models\ad$. In particular, $\pfa$ implies $\ad^{L(\mathbb R)}$.
+  \end{theorem}
+  \pause
+  \begin{question}
+    Is $\pfa$ equiconsistent with a supercompact cardinal? \emph{Open.}
+  \end{question}
+\end{frame}
+
+\begin{frame}{Can we recover the supercompact?}
+  Suppose $\kappa$ is inaccessible and $\mathbb P$ is a standard iteration
+  of length $\kappa$. Assume
+  \[
+    \Vdash_{\mathbb P}\ (\pfa\ \land\ \kappa=\omega_2).
+  \]
+  \pause
+  \begin{theorem}[\href{\vialeweiss}{Viale, Weiss}]
+    \begin{enumerate}
+      \item $\kappa$ is strongly compact in the ground model.
+      \pause
+      \item If $\mathbb P$ is proper, $\kappa$ is supercompact in the ground model.
+    \end{enumerate}
+  \end{theorem}
+  \smallskip
+  {\footnotesize A standard iteration takes a direct limit at $\kappa$ and at
+    stationarily many earlier stages, with $|\mathbb P_\alpha|<\kappa$ for $\alpha<\kappa$.}
+  % Viale--Weiss, Definition 5.1 and Corollaries 6.6 and 6.11.
+\end{frame}
+
+\begin{frame}{Martin's Maximum}
+  $\mm$ extends $\pfa$ to every forcing that preserves stationary subsets of $\omega_1$.
+  \pause
+  \begin{theorem}[\href{\fms}{Foreman, Magidor, Shelah}]
+    From a supercompact $\kappa$ one can force $\mm$ with $\kappa=\omega_2$.
+  \end{theorem}
+  \pause
+  Let $\cont=2^{\aleph_0}$. In $\mm(\cont)$ we keep the $\aleph_1$ dense sets
+  and restrict the forcing to size at most $\cont$.
+  \pause
+  \begin{question}
+    How much strength suffices to force $\mm(\cont)$?
+  \end{question}
+\end{frame}
+
+\begin{frame}{Two ways to force $\mm(\cont)$}
+  Write $\Treg$ for $\zf+\ad_{\mathbb R}+\text{“$\Theta$ is regular”}$.
+  Here $\Theta$ is the least nonzero ordinal onto which $\mathbb R$ does not surject.
+  \pause
+  \begin{theorem}[\href{\woodinmm}{Woodin}]
+    If $V=L(\mathcal P(\mathbb R))\models\Treg$, then
+    \[
+      \Pmax*\add{\omega_3}{1}\quad\text{forces}\quad\zfc+\mm^{++}(\cont).
+    \]
+  \end{theorem}
+  \pause
+  \begin{theorem}[\href{\neemanschimmerling}{Neeman, Schimmerling}]
+    Suppose $\lambda$ is $(\lambda^+,\Sigma^2_1)$-subcompact and
+    $2^{\lambda^+}=\lambda^{++}$. A semiproper iteration of length $\lambda$
+    forces $\mm(\cont)$ with $\lambda=\cont=\aleph_2$.
+  \end{theorem}
+  % Woodin, The Axiom of Determinacy, Forcing Axioms, and the Nonstationary
+  % Ideal, Thm. 9.39; formulation in Larson--Sargsyan, Thm. 1.9.
+  % Pmax gives DC_{aleph_2} and MM++(c); Add(omega_3,1) forces Choice.
+  % In ++, omega_1 names forced to be stationary subsets of omega_1 can
+  % simultaneously be interpreted as stationary by the witnessing filter.
+  % Add(omega_3,1), including its omega_3, is evaluated after Pmax.
+  % Neeman--Schimmerling, Hierarchies of forcing axioms I, Thm. 12 and
+  % Cors. 13, 16: the iteration forces SPFA(c^+-linked), which gives MM(c).
+\end{frame}
+
+\section{Nairian models}
+
+\begin{frame}{Nairian models I}
+  The first construction uses Chang-type models of determinacy. The ground
+  for the forcing is
+  \[
+    N_\lambda^+=\mathrm{HOD}_{I_\lambda},\qquad
+    I_\lambda=\bigcup_{\beta<\lambda}\beta^\omega .
+  \]
+  \pause
+  \begin{theorem}[\href{\nairianone}{Blue, Larson, Sargsyan}]
+    Relative to a Woodin limit of Woodin cardinals, for each finite $n\geq3$
+    one can obtain a forcing extension $W_n$ of such a ground satisfying
+    \[
+      \zfc+\mm^{++}(\cont)+\bigwedge_{2\le i\le n}\neg\square(\omega_i).
+    \]
+  \end{theorem}
+  % BLS I, §1.6 and Thms. 2.7 and 2.9. For m>0 the forcing theorem
+  % assumes ddagger + bowtie_lambda^m in the parent and rules out even
+  % countable-width square at omega_{2+i} for i <= m+1. The ground may vary.
+  % N^+_lambda is HOD_{I_lambda}, with no rank cutoff.
+\end{frame}
+
+\begin{frame}{Nairian models II}
+  Work in $V=L(\mathcal P(\mathbb R))\models\Treg$.
+  Can \emph{one} extension give all the failures?
+  \pause
+  \begin{theorem}[\href{\nairiantwo}{Blue, Larson, Sargsyan}]
+    Let $N$ be a minimal Nairian model. There is a forcing extension
+    $W\models\zfc$ of $N$ in which
+    \[
+      \neg\square(\gamma)\qquad\text{for every ordinal $\gamma$ with }\cof{\gamma}>\omega_1 .
+    \]
+  \end{theorem}
+  \pause
+  Taking $\gamma=\kappa^+$ gives $\neg\square_\kappa$ for every uncountable $\kappa$ in $W$.
+  \pause
+  The consistency strength of the displayed global failure over $\zfc$
+  is strictly below a Woodin limit of Woodin cardinals.
+  % BLS, The failure of square at all uncountable cardinals ...,
+  % Definition 1.1 uses the height-xi model L_xi(H,I_xi).
+  % Thm. 1.2 and Cor. 1.5 (arXiv v1). The theorem uses Pmax followed by
+  % a class iteration of wellorders; all cofinalities in the conclusion are in W.
+\end{frame}
+
+\begin{frame}{Forcing over Choice and over determinacy}
+  \emph{Over a model of $\zfc$.}
+  In the iteration for $\mm$, we start with a supercompact $\kappa$.
+  In the extension, this $\kappa$ is $\omega_2$.
+  \pause
+  \medskip
+
+  \emph{Over a minimal Nairian model.}
+  Assume also Hod Pair Capturing ($\mathsf{HPC}$) in the parent $V$.
+  \href{\nairiantwo}{Blue, Larson and Sargsyan} show that in $N$, every set $X$
+  admits a normal fine countably complete ultrafilter on $\mathcal P_{\omega_1}(X)$.
+  \pause
+  \begin{question}
+    When we force Choice over $N$, can these measures give us
+    \emph{generic} supercompactness embeddings with critical point $\omega_1$?
+  \end{question}
+  % BLS II, Thm. 1.3(13), n. 4, with the hypotheses of Thm. 1.3.
+  % The measures and the countable subsets are computed in N.
+\end{frame}
+
+\section{Dense ideals}
+
+\begin{frame}{Forcing dense ideals}
+  Assume $V=L(\mathcal P(\mathbb R))\models\Treg+\mathsf{HPC}$.
+  In our notation $N_\xi=\mathrm{HOD}_{I_\xi}\cap V_\xi$.
+  \pause
+  \setbeamercolor{block title}{bg=gray!32,fg=black}
+  \setbeamercolor{block body}{bg=gray!10,fg=black}
+  \begin{block}{\href{\denseideals}{M., Sargsyan}}
+    Every minimal Nairian model $N$ has a class forcing extension
+    $W\models\zfc+\gch$ in which every uncountable regular $\kappa$
+    carries a precipitous uniform ideal $\mathcal I_\kappa$ with
+    \[
+      \mathcal P(\kappa)/\mathcal I_\kappa
+      \ \cong\ \RO\bigl(\col{\omega}{\kappa}\bigr).
+    \]
+  \end{block}
+  \pause
+  The positive quotient has a dense subset of size $\kappa$. Our first
+  forcing is $\col{\omega_1}{\mathbb R}$, followed by the class iteration for Choice.
+  % Dense ideals in forcing extensions of Nairian models, Abstract, §5, §7.
+  % Start with Col(omega_1,R), followed by the class forcing Q^AC.
+\end{frame}
+
+\begin{frame}{The generic embedding}
+  Work in the same $W$. Fix a regular $\kappa\ge\omega_1$ and put
+  $Z=\mathcal P_{\omega_1}(\kappa^\omega)$.
+  \pause
+  \begin{theorem}[\href{\denseideals}{M., Sargsyan}]
+    There is a fine, normal, uniform, precipitous $|\kappa^\omega|$-dense ideal
+    $\mathcal J$ on $Z$. Forcing with $(\mathcal P(Z)/\mathcal J)^+$ gives
+    an elementary embedding $j:W\to M$ with
+    \[
+      \mathrm{crit}(j)=\omega_1^W,\qquad j[\kappa]\in M,\qquad
+      M^\omega\subseteq M .
+    \]
+  \end{theorem}
+  Here $M$ is transitive and the closure is computed in the generic extension.
+  In $W$, $\gch$ gives $|\kappa^\omega|=\kappa$.
+  \pause
+  Let $\TIS$ be $\zfc$ plus this ideal assertion for all regular $\kappa\ge\omega_1$.
+  $\TIS+\gch$ has consistency strength strictly below a Woodin limit of Woodin cardinals.
+  % Definitions 1.2--1.3, Theorems 7.2--7.3. The proof of the strict bound
+  % invokes Sargsyan's unpublished result on the consistency of the parent theory.
+\end{frame}
+
+\begin{frame}{Which collapse algebra?}
+  \begin{theorem}[\href{\eskewhayut}{Eskew, Hayut}]
+    Relative to a huge cardinal, it is consistent that for every infinite
+    regular $\mu$ there is a normal ideal $\mathcal J_{\mu^+}$ on $\mu^+$ with
+    \[
+      \mathcal P(\mu^+)/\mathcal J_{\mu^+}\ \cong\
+      \RO\bigl(\col{\mu}{\mu^+}\bigr).
+    \]
+  \end{theorem}
+  \pause
+  At $\kappa=\omega_2$ the two quotients give different collapses.
+  \[
+    \begin{array}{ll}
+      \text{Eskew--Hayut} & \col{\omega_1}{\omega_2}\\[2pt]
+      \text{M.--Sargsyan} & \col{\omega}{\omega_2}
+    \end{array}
+  \]
+  \pause
+  The ground $\omega_2$ has size $\aleph_1$ in the first extension and
+  $\aleph_0$ in the second.
+  % Eskew--Hayut, Dense Ideals, Thm. 56. Our ideals on kappa in this
+  % comparison are uniform and precipitous; normality belongs to the ideal
+  % on P_{omega_1}(kappa^omega) in the preceding frame.
+\end{frame}
+\part{The Nairian ground and its forcing extensions}
+\section{Real determinacy}
+
+\begin{frame}{Games on the reals}
+  Put $\mathbb R=\omega^\omega$. Fix a payoff $A\subseteq\mathbb R^\omega$.
+  At each turn a player chooses a real after seeing all earlier moves.
+  \[
+    \begin{array}{c@{\qquad}cccccc}
+      \mathrm I   &x_0&    &x_2&    &x_4&\cdots\\
+      \mathrm{II} &   &x_1 &   &x_3 &   &\cdots
+    \end{array}
+  \]
+  Player I wins exactly when $\langle x_n:n<\omega\rangle\in A$.
+  \pause
+  \begin{definition}[$\ad_{\mathbb R}$]
+    For every such $A$, one of the two players has a winning strategy.
+  \end{definition}
+  % M.--Sargsyan, §2.3. The moves are reals, and the length is omega.
+\end{frame}
+
+\begin{frame}{The Solovay sequence below $\Theta^V$}
+  Work in $V=L(\mathcal P(\mathbb R))\models\Treg+\mathsf{HPC}$.
+  A cardinal $\theta$ is a \emph{Solovay cardinal} if for every $\beta<\theta$
+  there is no ordinal-definable surjection $\mathcal P(\beta)\twoheadrightarrow\theta$.
+  \pause
+  \begin{theorem}[\href{https://paulblarson.github.io/Cabal_Determinacy.pdf}{Woodin}]
+    The Solovay cardinals and their limits form a continuous sequence cofinal in $\Theta^V$.
+    Its first and successor terms are Woodin cardinals in $\hod^V$.
+  \end{theorem}
+  \pause
+  At a successor Solovay point $\delta$ which is a limit of Woodins in $\hod^V$,
+  \href{https://vimt2024.conf.tuwien.ac.at/wp-content/uploads/2024/06/sargsyan-slides.pdf\#page=55}{Woodin}
+  obtains a model of $\zf$ of height $\delta$ from countable sequences in bounded segments of $\hod^V$.
+  % Larson, A brief history of determinacy, §6.2. In our parent the
+  % Solovay sequence has limit length. It is distinct from the Theta-sequence of N.
+  % Compare Sargsyan's ESI Vienna lecture, June 2024, pp. 53--55, 62.
+\end{frame}
+
+\section{Nairian structure}
+\begin{frame}{How do we build the model?}
+  For $\xi\leq\Theta^V$, take the bounded $\omega$-sequences below $\xi$ and form
+  \[
+    I_\xi=\bigcup_{\beta<\xi}\beta^\omega,\qquad
+    N_\xi=\hod_{I_\xi}^{V}\cap V_\xi .
+  \]
+  We call $N_\xi$ a \emph{Nairian model} if $N_\xi\models\zf$.
+  \pause
+  Such a model $N=N_\xi$ is \emph{minimal} if
+    \begin{enumerate}
+      \item $\Theta^N$ is a Solovay cardinal below $\Theta^V$,
+      \item for the next Solovay cardinal $\delta$, $\hod^V$ sees $\xi$ as a limit
+        of Woodins and of \({<}\delta\)-strong cardinals,
+      \item $N_\gamma\not\models\zf$ whenever $\Theta^N<\gamma<\xi$.
+    \end{enumerate}
+  % M.--Sargsyan, §1. BLS II, Def. 1.1 uses a hod predicate in a
+  % truncated L-construction. We use the joint paper's convention here.
+\end{frame}
+
+% All exponents, surjections and ordinal bounds along the axis are computed in N.
+\begin{frame}{The $\Theta$-sequence}
+  Work in a minimal Nairian model $N$ of height $\xi$.
+  For an infinite set $X$, put $\Theta_X=\sup\{\gamma:X\twoheadrightarrow\gamma\}$.
+  \[
+    \kappa_0=\Theta^N,\qquad \kappa_{\alpha+1}=\Theta_{\kappa_\alpha^\omega},
+    \qquad \kappa_\lambda=\sup_{\alpha<\lambda}\kappa_\alpha
+       \quad(\lambda\text{ a nonzero limit}).
+  \]
+  \begin{center}
+  \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+    \path[use as bounding box] (-.55,-.55) rectangle (12.55,.9);
+    \draw[semithick] (0,0)--(4.0,0) (7.0,0)--(10.0,0);
+    \draw[densely dotted,thick] (4.0,0)--(7.0,0) (10.0,0)--(12,0);
+    \draw[semithick] (12,0)--(12.25,0);
+    \foreach \x/\lab in {0/\kappa_0,1.8/\kappa_1,3.55/\kappa_2,7.15/\kappa_\lambda,9.5/\kappa_{\lambda+1}}{
+       \fill (\x,0) circle (1.7pt);
+       \node[below=2pt] at (\x,0) {$\lab$};
+    }
+    \draw[densely dashed] (12.26,-.13)--(12.26,.42);
+    \node[below=2pt] at (12.22,0) {$\xi$};
+    \node[above=2pt] at (0,0) {$\Theta^N$};
+    \draw[->,thin,visible on=<2->] (7.27,.1) to[bend left=27]
+      node[midway,above=0pt,font=\scriptsize] {$\Theta_{\kappa_\lambda^\omega}$} (9.4,.1);
+  \end{tikzpicture}
+  \end{center}
+  \uncover<2->{\href{\nairiantwo}{Blue, Larson and Sargsyan} identify this sequence
+  with the increasing enumeration of the \({<}\xi\)-strong cardinals of
+  $\mathrm{HOD}^V$ below $\xi$ and their limits.}
+  % Preprint, Theta-sequence definition and BLS, Thm. 19.1 in the version cited there.
+\end{frame}
+
+\section{Harmony and reflection}
+\begin{frame}{The hierarchy in $N$}
+  Work inside $N$. Write $\mathcal H_X$ for the sets $y$ for which
+  $X$ maps onto the transitive closure of $\{y\}$.
+  \pause
+  \[
+  \begin{aligned}
+     \Nh_0&=\mathcal H_{\mathcal P(\omega)},&
+     \Nh_{\alpha+1}&=\mathcal H_{\Nh_\alpha}
+       &&(\alpha=0\text{ or successor}),\\
+     \Nh_\lambda&=\bigcup_{\alpha<\lambda}\Nh_\alpha,&
+     \Nh_{\lambda+1}&=\mathcal H_{\mathcal P(\Nh_\lambda)}
+       &&(\lambda\text{ a nonzero limit}).
+  \end{aligned}
+  \]
+  \pause
+  Write $\eta_\alpha=\ord\cap\Nh_\alpha$. Each $\Nh_\alpha$ is the initial
+  segment $N\mid\eta_\alpha$ of the Nairian construction.
+  The first has height $\eta_0=\kappa_0=\Theta^N$.
+  % M.--Sargsyan, §2.4 and Lemma 2.42.
+\end{frame}
+
+\begin{frame}{The basic Nairian theory}
+  \[
+    \href{\nairiantwo}{\NTbase}
+       =\zf+\text{Harmony}+\text{Reflection}.
+  \]
+  \pause
+  \emph{Harmony.} Write $K=\Nh_\alpha$ and $\eta=K\cap\ord$.
+  \begin{itemize}
+    \item $K$ is closed under products, subsets of its members, and
+      $y\mapsto\tc{\{y\}}$.
+    \item $K$ is the union of a continuous increasing sequence of transitive
+      members of $K$, indexed by $\eta$.
+    \pause
+    \item If $K$ has a maximal cardinality, every $f:Y\to\eta$ with
+      $Y\in K$ has bounded range.
+  \end{itemize}
+  % Full: transitively closed, closed under binary products and under subsets.
+  % Hierarchical: continuous increasing union of a height-indexed sequence
+  % of transitive sets, all of which belong to the level.
+  % M.--Sargsyan §2.4 uses H_0 = H_{P(omega)} throughout.
+\end{frame}
+
+\begin{frame}{What reflects to the next level?}
+  Let $\alpha=0$ or a successor and $Y=\Nh_\alpha$. Fix a maximal cardinality
+  $X\in Y$, so in $Y$ each nonempty member is a surjective image of $X$.
+  Call $W$ \emph{$X$-closed} if
+  $X\cup\{X\}\cup W^X\subseteq W$.
+  \pause
+  \begin{block}{Reflection}
+    Given a transitive $X$-closed structure $W$ with $Y,a\in W$,
+    there are a transitive $X$-closed $\bar W\in\Nh_{\alpha+1}$ and an
+    elementary $\pi:\bar W\to W$ such that
+    \[
+       a\in\operatorname{ran}(\pi),\qquad
+       \pi\!\restriction\!(X\cup Y\cup\{X,Y\})=\mathrm{id}.
+    \]
+  \end{block}
+  \pause
+  The small structure contains the entire old level and a preimage of $a$.
+  % M.--Sargsyan, Definitions 2.28--2.31. All objects are computed in N.
+\end{frame}
+
+\begin{frame}{Where does reflection come from?}
+  Blue, Larson and Sargsyan compare iterates of hod pairs to obtain elementary
+  hulls in $N$. Taking a direct limit of these hulls gives the following instance.
+  \pause
+  \begin{theorem}[\href{https://arxiv.org/html/2602.13077v1\#S18}{Blue, Larson, Sargsyan}]
+    Let $\zeta<\eta<\lambda$ be strong in $\hod^V\restriction\xi$.
+    For every $a\in N\mid\lambda$ there is, in $N$, an elementary
+    $\sigma:U\to N\mid\lambda$ with $U$ transitive and
+    \[
+       a\in\operatorname{ran}(\sigma),\qquad
+       U\in N\mid(\eta^+)^N,\qquad U^{\zeta^\omega}\subseteq U .
+    \]
+  \end{theorem}
+  \pause
+  BLS use reflection to lift Dependent Choice through the forcing iteration.
+  % BLS II, Thms. 13.7 and 18.1, Figure 18.1, §§7, 20.
+\end{frame}
+
+\begin{frame}{Supercompactness in the ground}
+  \begin{theorem}[\href{\nairiantwo}{Blue, Larson, Sargsyan}]
+    In our parent $V$, every minimal Nairian model $N$ satisfies
+    $\NTbase+\ad_{\mathbb R}+\dc$, and $\omega_1$ is supercompact in $N$.
+  \end{theorem}
+  \pause
+  Thus, in $N$, for each $\alpha<\xi$ we may take a fine, normal,
+  countably complete ultrafilter $\mu$ on $\mathcal P_{\omega_1}(\kappa_\alpha^\omega)$.
+  \pause
+  \begin{theorem}[\href{\denseideals}{M., Sargsyan}]
+    For every such $\mu$, the ultrapower map over $N$ satisfies
+    \[
+       i_\mu(\omega_1)=\kappa_{\alpha+1}.
+    \]
+  \end{theorem}
+  % Parent includes HPC. BLS II, Thm. 1.3(13) and Thm. 1.17;
+  % M.--Sargsyan, Thms. 2.41 and 7.1.
+\end{frame}
+
+\section{Forcing Choice}
+\begin{frame}{The first forcing}
+  Blue, Larson and Sargsyan start with $\Pmax$, then force a wellordering
+  level by level. Their final extension satisfies $\zfc$ and the global failure of square.
+  \pause
+  For the dense ideals, we start in the same $N$ and take
+  \[
+     \mathbb P=\col{\omega_1}{\mathbb R}
+       =(\mathbb R^{<\omega_1},\supseteq),\qquad G\subseteq\mathbb P
+       \text{ generic over }N .
+  \]
+  \pause
+  Countable closure and $\dc$ preserve $\omega_1$ and the reals.
+  The union of $G$ maps $\omega_1$ onto $\mathbb R$, so $N[G]\models\ch$.
+  Already $\Nh_0[G]$ satisfies Choice and has largest cardinal $\omega_1$.
+  % BLS II, Thms. 1.2 and 8.7. M.--Sargsyan, §5, esp. Lemma 5.2.
+\end{frame}
+
+% For the Choice iteration take alpha=0. H_beta is an initial-segment filter;
+% sans-serif H_beta is the hierarchy computed in the ground model.
+\begin{frame}{The forcing at an ordinary stage}
+  Let $G\subseteq\mathbb P=\col{\omega_1}{\mathbb R}$ be $N$-generic.
+  Let $H$ be generic for the full-support Choice iteration $\Qac$ over $N[G]$. Put
+  \[
+      H_\beta=H\restriction\beta,\qquad W_\beta=N[G][H_\beta],
+      \qquad \eta_\beta=\Nh_\beta^N\cap\mathrm{Ord}.
+  \]
+  Let $\beta$ be $0$, $1$, or the successor of a successor. For $n<\omega$, $\eta_n=\kappa_n$.
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\normalsize,
+                         world/.style={inner xsep=4pt,inner ysep=3pt}]
+      \path[use as bounding box] (-.5,-.35) rectangle (12.6,.89);
+      \node[world] (base) at (0,0) {$N$};
+      \node[world] (now) at (5.3,0) {$W_\beta$};
+      \node[world,visible on=<2->] (next) at (11.9,0) {$W_{\beta+1}$};
+      \draw[->,semithick] (base)--node[above=2pt,font=\small]
+        {$\mathbb P*\dot{\Qac}_{<\beta}\in\Nh_\beta^N$} (now);
+      \draw[->,semithick,visible on=<2->] (now)--node[above=2pt,font=\small]
+        {$\col{\eta_\beta}{\Nh_\beta^N}^{W_\beta}$} (next);
+    \end{tikzpicture}
+  \end{center}
+  \uncover<2->{In $W_{\beta+1}$, $\Nh_{\beta+1}^N[G][H_{\beta+1}]$
+  satisfies Choice with largest cardinal $\eta_\beta$.}
+  % BLS choice theorem and bounded presentations in the preprint, section 2.4.
+\end{frame}
+
+\begin{frame}{What happens at a limit?}
+  Let $\delta$ be a nonzero limit. Take full support up to $\delta$.
+  Coordinate $\delta$ is trivial, so $W_\delta=W_{\delta+1}$.
+  Put $\upsilon=(\eta_\delta^+)^{W_\delta}$.
+  \pause
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\normalsize,
+                         world/.style={inner xsep=4pt,inner ysep=3pt}]
+      \path[use as bounding box] (-.6,-.6) rectangle (12.5,.9);
+      \node[world] (start) at (0,0) {$W_\delta$};
+      \node[world] (middle) at (5.9,0) {$U$};
+      \node[world] (end) at (11.7,0) {$W_{\delta+2}$};
+      \draw[->,semithick] (start)--node[above=2pt,font=\small]
+         {$\col{\upsilon}{\mathcal P(\Nh_\delta)^N}^{W_\delta}$} (middle);
+      \draw[->,semithick] (middle)--node[above=2pt,font=\small]
+         {$\col{\eta_{\delta+1}}{\Nh_{\delta+1}^N}^{U}$} (end);
+      \node[below=2pt,font=\small] at (middle.south)
+         {$W_\delta[H(\delta+1)_0]$};
+    \end{tikzpicture}
+  \end{center}
+  Both factors belong to coordinate $\delta+1$. The initial forcing through $U$ has a presentation in $\Nh_{\delta+1}^N$.
+  \pause
+  In $U$ we have $2^{\eta_\delta}=\upsilon$ and $\upsilon^+=\eta_{\delta+1}$.
+  % BLS choice theorem, limit factors, bounded presentations and limit-stage results.
+\end{frame}
+\begin{frame}{The first limit in the final extension}
+  Work in $W=N[G][H]\models\zfc+\gch$. Below $\kappa_\omega$, each finite
+  stage gives $\eta_n=\kappa_n=\aleph_{n+2}$. What happens at $\omega$?
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+      \path[use as bounding box] (-.75,-.8) rectangle (12.65,1.3);
+      \draw[semithick] (0,0)--(2.9,0) (5.0,0)--(12.1,0);
+      \draw[densely dotted,thick] (2.9,0)--(5.0,0);
+      \foreach \x/\k/\a in {0/\kappa_0/2,2/\kappa_1/3,5.45/\kappa_\omega/\omega,
+                              11.6/\kappa_{\omega+1}/{\omega+2}}{
+        \fill (\x,0) circle (1.7pt);
+        \node[above=3pt] at (\x,0) {$\k$};
+        \node[below=4pt] at (\x,0) {$\aleph_{\a}$};
+      }
+      \draw[semithick,fill=white] (8.5,0) circle (2pt);
+      \node[above=3pt] at (8.5,0) {$\upsilon$};
+      \node[below=4pt] at (8.5,0) {$\aleph_{\omega+1}$};
+      \draw[thin,visible on=<2->] (8.5,.57)--(8.5,.78)--(11.6,.78)--(11.6,.57);
+      \node[above,visible on=<2->] at (10.05,.78) {coordinate $\omega+1$};
+    \end{tikzpicture}
+  \end{center}
+  \uncover<2->{The first factor enumerates $\mathcal P(\Nh_\omega)^N$ in length
+  $\aleph_{\omega+1}$. The second enumerates $\Nh_{\omega+1}^N$ in length $\aleph_{\omega+2}$.}
+
+  \uncover<3->{For a limit $\delta$ of uncountable cofinality in $N$, the next
+    hierarchy height is $\eta_{\delta+1}=\kappa_{\delta+2}$.}
+  % M.--Sargsyan, Lemma 2.42 and §5, cardinal arithmetic after Lemma 5.3.
+\end{frame}
+\end{document}
