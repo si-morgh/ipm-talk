@@ -4053,9 +4053,7 @@
     \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.}
 \end{frame}
 
-\section{Square and reflection}
-
-\begin{frame}[c]{One could see further if one stood on the shoulders of giants}
+\begin{frame}[c]{One could see further if  stood on the shoulders of giants}
   \pause
   Nairian models have shown to strengthen bridge between  the world of determinacy and the world of forcing axioms.
 
@@ -4064,6 +4062,35 @@
 
   \medskip
   Recent work on Nairian models also witness the removing the blockade one usually faces when forcing over models of ZFC.
+\end{frame}
+
+\section{Square and reflection}
+
+\begin{frame}{From determinacy to dense ideals}
+  \setstretch{1.10}
+  \begin{enumerate}[<+->]
+    \setlength{\itemsep}{.55em}
+    \item \textbf{Determinacy.}
+      By \href{\denseideals\#S7}{Sargsyan}, a Woodin limit of Woodin cardinals
+      suffices for the consistency of a parent $V=L(\pp{\R})$ with $\Treg$
+      and Hod Pair Capturing.
+    \item \textbf{The Nairian ground.}
+      In $V$, \href{\nairianone}{Blue\textendash Larson\textendash Sargsyan}
+      construct and analyze Nairian models. We fix a minimal one, $\nm$.
+    \item \textbf{Forcing Choice.}
+      After $\Pmax$, their \href{\nairiantwo}{class iteration} wellorders
+      successive levels of $\nm$ and yields a $\zfc$ extension.
+    \item \textbf{Failure of square.}
+      In the resulting extension, $\square(\gamma)$ fails whenever
+      $\cof{\gamma}>\omega_1$.
+  \end{enumerate}
+  \note{Sargsyan's unpublished consistency result is stated in the proof of
+    M.--Sargsyan, Theorem 7.3. The parent satisfies $\Treg$, that is,
+    $\zf+\ad_{\R}$ with regular $\Theta$. The minimal ground $\nm$ also
+    satisfies real determinacy. Blue--Larson--Sargsyan II, Theorem 1.2,
+    starts with $\Pmax$ and gives the stated failure of square. Taking
+    $\gamma=\kappa^+$ gives the failure of Jensen's $\square_\kappa$ at
+    every uncountable cardinal $\kappa$.}
 \end{frame}
 
 \begin{frame}{}
@@ -4192,7 +4219,7 @@
 
 \section{Forcing axioms}
 
-\begin{frame}{The large-cardinal strength of $\pfa$}
+\begin{frame}{Forcing over $\zfc$}
   \href{\baumgartner}{Baumgartner} starts with a supercompact $\kappa$ and
   forces $\pfa$ with $\kappa=\omega_2$.
 
@@ -4214,11 +4241,15 @@
   preserving stationary subsets of $\omega_1$, with the same requirement
   of meeting $\omega_1$ dense sets.
 
-  \href{\fms}{Foreman\textendash Magidor\textendash Shelah} start with a supercompact $\kappa$
-  and force $\mm$ with $\kappa=\omega_2$.
+  \href{\fms}{Foreman\textendash Magidor\textendash Shelah (FMSH)} start with a
+  supercompact $\kappa$ and force $\mm$ with $\kappa=\omega_2$.
 
   $\mm(\cont)$ restricts the posets to size at most
   $\cont=2^{\aleph_0}$. This size restriction opens up other consistency proofs.
+
+  \begin{question}
+    What is the large-cardinal strength of $\mm$?
+  \end{question}
   \note{Foreman--Magidor--Shelah, Martin's Maximum, Saturated Ideals, and
     Nonregular Ultrafilters, Part I, Theorem 5. Proper forcings preserve
     stationary subsets of $\omega_1$, giving $\mm\Rightarrow\pfa$.
@@ -4251,34 +4282,7 @@
 
 \section{Nairian models}
 
-\begin{frame}{From determinacy to dense ideals}
-  \setstretch{1.10}
-  \begin{enumerate}[<+->]
-    \setlength{\itemsep}{.55em}
-    \item \textbf{Determinacy.}
-      By \href{\denseideals\#S7}{Sargsyan}, a Woodin limit of Woodin cardinals
-      suffices for the consistency of a parent $V=L(\pp{\R})$ with $\Treg$
-      and Hod Pair Capturing.
-    \item \textbf{The Nairian ground.}
-      In $V$, \href{\nairianone}{Blue\textendash Larson\textendash Sargsyan}
-      construct and analyze Nairian models. We fix a minimal one, $\nm$.
-    \item \textbf{Forcing Choice.}
-      After $\Pmax$, their \href{\nairiantwo}{class iteration} wellorders
-      successive levels of $\nm$ and yields a $\zfc$ extension.
-    \item \textbf{Dense ideals.}
-      We start with $\col{\omega_1}{\R}$ and follow with their iteration.
-      We derive dense ideals from supercompactness measures in $\nm$.
-  \end{enumerate}
-  \note{Sargsyan's unpublished consistency result is stated in the proof of
-    M.--Sargsyan, Theorem 7.3. The parent satisfies $\Treg$, that is,
-    $\zf+\ad_{\R}$ with regular $\Theta$. The minimal ground $\nm$ also
-    satisfies real determinacy. Blue--Larson--Sargsyan II, Theorem 1.2,
-    starts with $\Pmax$. Our proof of Theorem 5.1 uses $\col{\omega_1}{\R}$
-    as the initial forcing and lifts generic embeddings derived from the
-    ground's measures through the wellordering iteration.}
-\end{frame}
-
-\begin{frame}{Nairian models I}
+\begin{frame}{BLS I}
   \href{\nairianone}{Blue\textendash Larson\textendash Sargsyan} move to Chang-type determinacy
   grounds to extend the $\Pmax$ construction through more cardinals.
 
@@ -4297,7 +4301,7 @@
     $\square_\Theta$.}
 \end{frame}
 
-\begin{frame}{Nairian models II}
+\begin{frame}{BLS II}
   \href{\nairiantwo}{Blue\textendash Larson\textendash Sargsyan} start with a minimal Nairian
   ground. After $\Pmax$, they wellorder its levels by a class iteration.
 
