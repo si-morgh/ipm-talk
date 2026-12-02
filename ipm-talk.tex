@@ -189,6 +189,7 @@
 \newcommand{\cont}{\mathfrak c}
 \newcommand{\Pmax}{\mathbb P_{\max}}
 \newcommand{\Treg}{\Theta_{\mathrm{reg}}}
+\newcommand{\hpc}{\mathrm{HPC}} % Hod Pair Capturing
 \newcommand{\TIS}{T_{\mathrm{IS}}}
 \newcommand{\nm}{\mathrm{N}}
 \newcommand{\Nh}{\mathsf H}
@@ -320,15 +321,13 @@
   \setbeamercolor{block body}{fg=black,bg=ipmaccent!5!white}
   \vspace*{-2mm}
   \begin{block}{Main theorem (\denseidealsauthors)}
-    Let $V=L(\pp{\R})$ satisfy $\zf+\ad_{\R}$, regularity of $\Theta$,
-    and Hod Pair Capturing.
-
+    
+    Assume  $V=L(\pp{\R})+\Theta_{\rm reg}+\hpc$. 
     Every minimal Nairian model $\nm$ in $V$ has a class forcing extension
     $W\models\zfc+\gch$ in which, for every regular $\kappa\geq\omega_1$,
     there is a fine, normal, uniform, precipitous, $|\kappa^\omega|$-dense
-    ideal $\mathcal I_\kappa$ on $\mathcal P_{\omega_1}(\kappa^\omega)$.
-
-    Each $\mathcal I_\kappa^+$-generic extension of $W$ has an elementary
+    ideal $\mathcal I_\kappa$ on $\mathcal P_{\omega_1}(\kappa^\omega)$ such that every 
+     $\mathcal I_\kappa^+$-generic extension of $W$ has an elementary
     embedding $j:W\to M$ with $M$ transitive and
     \[
       \crit(j)=\omega_1^W,\qquad j[\kappa]\in M,\qquad M^\omega\subseteq M.
@@ -4019,17 +4018,14 @@
   \definecolor{ringF}{HTML}{295F86}
   \begin{tikzpicture}[remember picture,overlay,inner sep=0pt]
     \begin{scope}[shift={(current page.south west)},x=1cm,y=1cm]
-      \node at (4.38,4.88) {%
-        \only<1-3|handout:0>{%
-          \includegraphics[height=8.00cm,page=\insertoverlaynumber]
-            {output/pdf/zbmath-keyword-frequency-stages.pdf}}%
-        \only<4|handout:0>{%
-          \rlap{\includegraphics[height=8.00cm]{output/pdf/zbmath-keyword-frequency-network.pdf}}%
-          \animategraphics[poster=last,height=8.00cm,
+      \node at (4.38,4.88)
+        {\includegraphics[height=8.00cm]{output/pdf/zbmath-keyword-frequency-network.pdf}};
+      \only<beamer>{%
+        \node[anchor=north] at (4.38,8.88) {%
+          \animategraphics[autoplay,poster=last,height=8.00cm,
+            controls={play},controlsaligned=left+1cm,buttonsize=10pt,
             alttext={Keyword connections appearing on the frequency rings}]{16}
-            {output/pdf/zbmath-keyword-frequency-animation}{}{}}%
-        \only<handout>{%
-          \includegraphics[height=8.00cm]{output/pdf/zbmath-keyword-frequency-network.pdf}}};
+            {output/pdf/zbmath-keyword-frequency-animation}{}{}};}
       \node[anchor=west,font=\fontsize{15}{18}\selectfont]
         at (8.85,7.40) {Co-occurrence of keywords};
       \node[anchor=north west,text width=6.35cm,align=left,
@@ -4041,7 +4037,7 @@
         at (8.85,5.08) {Large cardinals and determinacy\\
           share $32$ records. This is the\\
           largest bundle on the map.};
-      \node<4|handout:1>[anchor=north west,text width=6.35cm,align=left,
+      \node[anchor=north west,text width=6.35cm,align=left,
             font=\fontsize{9}{11}\selectfont,text=black!70]
         at (8.85,2.88) {$78$ keywords\quad $619$ pairs\quad $1{,}252$ curves};
       \node[font=\fontsize{8.5}{10}\selectfont] at (8,.50) {%
@@ -4102,6 +4098,7 @@
     $\gamma=\kappa^+$ gives the failure of Jensen's $\square_\kappa$ at
     every uncountable cardinal $\kappa$.}
 \end{frame}
+\iffalse
 
 \begin{frame}{}
   \setlength{\leftmargini}{1.2em}
@@ -4202,7 +4199,7 @@
     reflection after collapsing a weakly compact to $\omega_2$
     gives the upper bound. See Laberge--Landver, p.~300.}
 \end{frame}
-
+\fi
 \begin{frame}{Reflection gives threads}
   For every regular $\theta\geq\omega_2$, the following implications hold.
   \[
@@ -4393,6 +4390,24 @@
     $\kappa$ and the fine, normal ideal on countable subsets are
     different objects. At $\kappa=\omega_1$ this recovers the dense-ideal
     conclusion of Woodin's construction.}
+\end{frame}
+
+\begin{frame}{The nonstationary ideal on $\omega_1$}
+  Woodin forced $\omega_1$-density of $\mathrm{NS}_{\omega_1}$ with
+  $\mathbb Q_{\max}$ over $L(\mathbb R)\models\ad$.
+
+  \begin{theorem}[\href{https://arxiv.org/abs/2403.09020}{Andreas Lietz}]
+    Suppose $\kappa$ is an inaccessible limit of
+    $<\kappa$-supercompact cardinals. There is a stationary-set-preserving
+    forcing extension in which $\mathrm{NS}_{\omega_1}$ is $\omega_1$-dense.
+  \end{theorem}
+
+  In that extension, the quotient $\pp{\omega_1}/\mathrm{NS}_{\omega_1}$
+  is forcing equivalent to $\col{\omega}{\omega_1}$.
+  \note{Lietz, Theorem 11 and Corollary 6.7. With a supercompact cardinal
+    below $\kappa$, the forcing can be chosen semiproper, answering Woodin's
+    question. The opening of Section~3 gives the dense embedding of the
+    collapse into the positive quotient.}
 \end{frame}
 
 \begin{frame}{Comparison with Eskew\textendash Hayut}
