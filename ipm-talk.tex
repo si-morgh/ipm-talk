@@ -56,6 +56,7 @@
 }
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,overlay-beamer-styles}
+\usepackage{animate}
 %%%% commands%%%%%%%%
 
 %%%%%%%% Axioms and Principles
@@ -4018,8 +4019,17 @@
   \definecolor{ringF}{HTML}{295F86}
   \begin{tikzpicture}[remember picture,overlay,inner sep=0pt]
     \begin{scope}[shift={(current page.south west)},x=1cm,y=1cm]
-      \node at (4.38,4.88)
-        {\includegraphics[height=8.00cm]{output/pdf/zbmath-keyword-frequency-network.pdf}};
+      \node at (4.38,4.88) {%
+        \only<1-3|handout:0>{%
+          \includegraphics[height=8.00cm,page=\insertoverlaynumber]
+            {output/pdf/zbmath-keyword-frequency-stages.pdf}}%
+        \only<4|handout:0>{%
+          \rlap{\includegraphics[height=8.00cm]{output/pdf/zbmath-keyword-frequency-network.pdf}}%
+          \animategraphics[poster=last,height=8.00cm,
+            alttext={Keyword connections appearing on the frequency rings}]{16}
+            {output/pdf/zbmath-keyword-frequency-animation}{}{}}%
+        \only<handout>{%
+          \includegraphics[height=8.00cm]{output/pdf/zbmath-keyword-frequency-network.pdf}}};
       \node[anchor=west,font=\fontsize{15}{18}\selectfont]
         at (8.85,7.40) {Co-occurrence of keywords};
       \node[anchor=north west,text width=6.35cm,align=left,
@@ -4031,7 +4041,7 @@
         at (8.85,5.08) {Large cardinals and determinacy\\
           share $32$ records. This is the\\
           largest bundle on the map.};
-      \node[anchor=north west,text width=6.35cm,align=left,
+      \node<4|handout:1>[anchor=north west,text width=6.35cm,align=left,
             font=\fontsize{9}{11}\selectfont,text=black!70]
         at (8.85,2.88) {$78$ keywords\quad $619$ pairs\quad $1{,}252$ curves};
       \node[font=\fontsize{8.5}{10}\selectfont] at (8,.50) {%
@@ -4494,29 +4504,38 @@
   Theorems 1.3 and 19.1, and Mohammadpour--Sargsyan, Theorems 2.39--2.40.}
 \end{frame}
 
-\begin{frame}{The $\Nh$-hierarchy}
-  In $\nm$, put $\mcl{H}_X=\{y:\exists f\colon X\twoheadrightarrow\tc{\{y\}}\}$.
-
-  {\centering
-  \begin{tikzpicture}[scale=.90,x=1cm,y=1cm,line cap=round,line join=round,
-      level guide/.style={black!38,densely dotted,line width=.45pt},
-      level label/.style={anchor=west,inner sep=0pt}]
+\tikzset{
+  hierarchy picture/.style={x=1cm,y=1cm,scale=.90,line cap=round,line join=round},
+  level guide/.style={black!38,densely dotted,line width=.45pt},
+  level label/.style={anchor=west,inner sep=0pt},
+  active level/.style={draw=ipmaccent,fill=ipmaccent!19,line width=1.35pt}
+}
+% Append the defining formula only on the introductory diagram.
+\newcommand{\drawhierarchylevels}[1]{%
     \coordinate (apex) at (0,0);
-    % Draw the largest region first so the levels are visibly nested.
-    \foreach \levelwidth/\levely/\archrise/\levelcolor/\leveltint/\levelindex/\levelformula in {
-        3.30/4.44/.37/ipmaccent/7/{\omega+1}/{\mcl{H}_{\pp{\Nh_\omega}}},
-        2.32/3.37/.31/ipmclubblue/6/\omega/{\bigcup_{n<\omega}\Nh_n},
-        1.15/1.82/.24/ipmclubblue/11/1/{\mcl{H}_{\mcl{H}_{\R}}},
-        .55/1.02/.17/ipmclubblue/16/0/{\mcl{H}_{\R}}}{
-      \path[draw=\levelcolor,fill=\levelcolor!\leveltint!white,line width=.75pt]
+    \foreach \levelname/\levelwidth/\levely/\archrise/\levelcolor/\leveltint/\levelindex/\levelformula in {
+        postlimit/3.30/4.44/.37/ipmaccent/7/{\omega+1}/{\mcl{H}_{\pp{\Nh_\omega}}},
+        limit/2.32/3.37/.31/ipmclubblue/6/\omega/{\bigcup_{n<\omega}\Nh_n},
+        one/1.15/1.82/.24/ipmclubblue/11/1/{\mcl{H}_{\mcl{H}_{\R}}},
+        zero/.55/1.02/.17/ipmclubblue/16/0/{\mcl{H}_{\R}}}{
+      \path[draw=\levelcolor,fill=\levelcolor!\leveltint!white,line width=.75pt,
+            level \levelname/.try]
         (apex) -- (-\levelwidth,\levely)
         arc[start angle=180,end angle=0,x radius=\levelwidth cm,y radius=\archrise cm]
         -- cycle;
       \draw[level guide] (\levelwidth,\levely) -- (3.62,\levely);
-      \node[level label] at (3.75,\levely) {$\Nh_{\levelindex}=\levelformula$};
+      \node[level label] at (3.75,\levely) {$\Nh_{\levelindex}#1$};
     }
     \node[text=black!57,inner sep=0pt] at (0,2.73) {$\vdots$};
     \node[text=black!57,inner sep=0pt] at (0,5.15) {$\vdots$};
+}
+
+\begin{frame}{The $\Nh$-hierarchy}
+  In $\nm$, put $\mcl{H}_X=\{y:\exists f\colon X\twoheadrightarrow\tc{\{y\}}\}$.
+
+  {\centering
+  \begin{tikzpicture}[hierarchy picture]
+    \drawhierarchylevels{=\levelformula}
   \end{tikzpicture}\par
   \smallskip
   $\Nh_\alpha=\nm\mid\kappa_\alpha\quad(\alpha\leq\omega+1),
@@ -4527,6 +4546,120 @@
   $\cof{\omega}=\omega$ at the first limit. The computation with
   $\kappa_\alpha^\omega$ is used in the proof for the initial forcing
   in Section 5.}
+\end{frame}
+
+\section{Forcing Choice}
+
+\begin{frame}{Forcing Choice along the $\Nh$-hierarchy}
+  Write $\eta_\beta=\Nh_\beta\cap\ord$ for the height of the ground level $\Nh_\beta$.
+
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.46\textwidth}
+      \begin{tikzpicture}[hierarchy picture,scale=.88,
+          level zero/.style={alt=<1-2>{active level}{}},
+          level one/.style={alt=<3>{active level}{}}]
+        \drawhierarchylevels{}
+        \node<1>[inner sep=0pt] at (0,.81) {$\mathbb P$};
+        \node<2>[inner sep=0pt,font=\scriptsize] at (0,1.67)
+          {$\mathbb P*\dot{\mathbb Q}^{\mathsf{ac}}(0)$};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{.52\textwidth}
+      \begin{overlayarea}{\linewidth}{4.8cm}
+      \begin{onlyenv}<1>
+        {\color{ipmaccent}First wellorder the reals.}
+        \[
+          \mathbb P=\col{\omega_1}{\R}\in\Nh_0.
+        \]
+        Its generic union maps $\omega_1$ onto $\R$.
+        In $W_0=\nm[G]$, we have $\ch$ and $\Nh_0[G]$ satisfies Choice.
+      \end{onlyenv}
+      \begin{onlyenv}<2>
+        {\color{ipmaccent}Coordinate $0$.} In $W_0=\nm[G]$, take
+        \[
+          \Qac(0)=\col{\eta_0}{\Nh_0}.
+        \]
+        The generic enumerates $\Nh_0$ in length $\eta_0$.
+        The forcing up to $W_1$ has a ground presentation in $\Nh_1$.
+      \end{onlyenv}
+      \begin{onlyenv}<3>
+        {\color{ipmaccent}Coordinate $1$.} In $W_1$, take
+        \[
+          \Qac(1)=\col{\eta_1}{\Nh_1}.
+        \]
+        The same rule holds at $\beta=0,1$ and at every successor of a successor.
+        In $W_\beta$, take $\Qac(\beta)=\col{\eta_\beta}{\Nh_\beta}$.
+      \end{onlyenv}
+      \end{overlayarea}
+    \end{column}
+  \end{columns}
+
+  \smallskip
+  \only<1>{Conditions in $\col{\rho}{X}$ are sequences in $X$ of length $<\rho$, ordered by end extension.}
+  \only<2->{Over $\nm[G]$, $\Qac$ is a full-support class iteration. At stage $\beta$ we work in
+    $W_\beta=\nm[G][H\restriction\beta]$.}
+  \note{We follow the Blue--Larson--Sargsyan forcing with starting level zero,
+    as in M.--Sargsyan, Section 2.4 and Section 5, Step 1.
+    Countable closure and DC preserve the reals and $\omega_1$ in the preparation.
+    The collapses target ground levels, and their conditions are computed in
+    the current extension. At an ordinary stage, the forcing up to $W_\beta$
+    has a ground presentation in $\Nh_\beta$.
+    The extended level at the end of coordinate zero is $\Nh_1[G][H\restriction1]$.}
+\end{frame}
+
+\begin{frame}{Forcing Choice at a limit}
+  Let $\delta$ be a nonzero limit. The drawing shows $\delta=\omega$.
+
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.46\textwidth}
+      \begin{tikzpicture}[hierarchy picture,scale=.88,
+          level limit/.style={alt=<1>{active level}{}},
+          level postlimit/.style={alt=<3>{active level}{}}]
+        \drawhierarchylevels{}
+        \node<2->[inner sep=0pt,text=ipmaccent]
+          at (0,4.14) {$\mathcal P(\Nh_\omega)^{\nm}$};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{.52\textwidth}
+      \begin{overlayarea}{\linewidth}{4.8cm}
+      \begin{onlyenv}<1>
+        {\color{ipmaccent}At coordinate $\delta$.}
+        \[
+          \Nh_\delta=\bigcup_{\beta<\delta}\Nh_\beta.
+        \]
+        Take the full-support limit of the earlier forcing. The iterand
+        $\Qac(\delta)$ is trivial, so $W_{\delta+1}=W_\delta$.
+      \end{onlyenv}
+      \begin{onlyenv}<2-3>
+        {\color{ipmaccent}At coordinate $\delta+1$.}
+        Put $\upsilon=(\eta_\delta^+)^{W_\delta}$.
+
+        First enumerate the ground subsets of $\Nh_\delta$.
+        \[
+          \col{\upsilon}{\mathcal P(\Nh_\delta)^{\nm}}.
+        \]
+        \uncover<3>{In that extension, enumerate $\Nh_{\delta+1}$.
+          \[
+            \col{\eta_{\delta+1}}{\Nh_{\delta+1}}.
+          \]}
+      \end{onlyenv}
+      \end{overlayarea}
+    \end{column}
+  \end{columns}
+
+  \smallskip
+  \only<1>{In $W_\delta$ the extended limit level already has size $\eta_\delta$.}
+  \only<2>{The next ground level is $\Nh_{\delta+1}=\mcl H_{\mathcal P(\Nh_\delta)^{\nm}}$.}
+  \only<3>{Iterating through $\ord^{\nm}$ gives $W=\nm[G][H]\models\zfc+\gch$.}
+  \note{M.--Sargsyan, Section 5, Step 1 specializes the BLS iteration from
+    Section 2.4. The initial segment at zero is trivial. Successor segments
+    are formed by $\Qac_{<\beta+1}=\Qac_{<\beta}*\dot{\mathbb Q}^{\mathsf{ac}}(\beta)$.
+    At a nonzero limit the extended limit level already has a bijection
+    with $\eta_\delta$. Both collapses shown after the limit belong to the
+    single coordinate $\delta+1$. A ground presentation of the iteration
+    through its first factor lies in $\Nh_{\delta+1}$. The second factor
+    takes us to $W_{\delta+2}$. The specific preparation gives GCH as shown
+    in Section 5, Step 2.}
 \end{frame}
 
 \begin{frame}{The measure reaches the next level}
@@ -4549,29 +4682,9 @@
   Mohammadpour--Sargsyan, Theorem 7.1, for ordinal indices in $\nm$.}
 \end{frame}
 
-\section{Forcing Choice}
-
-\begin{frame}{From $\nm$ to a model of Choice}
-  First force with
-  \[
-     \mathbb P=\col{\omega_1}{\mathbb R}
-        =(\mathbb R^{<\omega_1},\supseteq).
-  \]
-  The generic union enumerates $\mathbb R$ in length $\omega_1$.
-  Countable closure and $\dc$ preserve the reals and $\omega_1$, so $\nm[G]\models\ch$.
-  \medskip
-
-  Over $\nm[G]$, the class iteration $\Qac$ wellorders successive levels
-  of $\nm$. The full extension is $W=\nm[G][H]\models\zfc+\gch$.
-  \note{Blue, Larson and Sargsyan start with $\Pmax$ in their
-  square-failure construction. Here the initial collapse produces CH.
-  Their reflection theorem supplies the Dependent Choice needed at the
-  intermediate stages of the wellordering iteration.}
-\end{frame}
-
-\begin{frame}{Where the first two iterands live}
-  Write $\Nh_n=\nm\mid\kappa_n$ for $n=0,1$. Starting from $W_0=\nm[G]$,
-  let $W_{n+1}$ be the extension by coordinate $n$.
+\begin{frame}{What the first two coordinates enumerate}
+  Recall $S=(\kappa_0^\omega)^{\nm}$. The first two levels are
+  $\Nh_0=\nm\mid\kappa_0$ and $\Nh_1=\nm\mid\kappa_1$.
   \[
     \begin{array}{c@{\qquad}l@{\qquad}l}
      & \text{forcing} & \text{what it adds}\\[4pt]
