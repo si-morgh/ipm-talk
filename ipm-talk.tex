@@ -3965,6 +3965,94 @@
   }
 \end{frame}
 
+% Frequency of the same normalized keywords as in the three preceding maps.
+\begin{frame}[plain,label=keyword-frequency-rings]
+  \definecolor{ringL}{HTML}{864562}
+  \definecolor{ringD}{HTML}{23786E}
+  \definecolor{ringF}{HTML}{295F86}
+  \begin{tikzpicture}[remember picture,overlay,inner sep=0pt]
+    \begin{scope}[shift={(current page.south west)},x=1cm,y=1cm]
+      \node at (4.38,4.88)
+        {\includegraphics[height=8.00cm]{output/pdf/zbmath-keyword-frequency-rings.pdf}};
+      \node[anchor=west,font=\fontsize{15}{18}\selectfont]
+        at (8.85,7.40) {Frequency of keywords};
+      \node[anchor=north west,text width=6.45cm,align=left,
+            font=\fontsize{10.5}{13}\selectfont]
+        at (8.85,6.69) {Each dot is one of $78$ keywords.\\
+          Its area is proportional to the number\\
+          of zbMATH records indexing it.};
+      \node[anchor=north west,font=\fontsize{10}{12}\selectfont]
+        at (8.85,4.46) {%
+          \renewcommand{\arraystretch}{1.16}%
+          \begin{tabular*}{5.96cm}{@{}l@{\extracolsep{\fill}}rr@{}}
+            \textcolor{black!65}{Ring} & \textcolor{black!65}{Records}
+                                       & \textcolor{black!65}{Terms} \\[1pt]
+            \hline
+            Outermost  & $3$\textendash{}$13$  & $66$ \\
+            Second     & $16$\textendash{}$24$ & $8$  \\
+            Third      & $29$\textendash{}$30$ & $2$  \\
+            Innermost  & $54$\textendash{}$69$ & $2$
+          \end{tabular*}};
+      \node[font=\fontsize{8.5}{10}\selectfont] at (8,.50) {%
+        \textcolor{ringL}{\textbullet\enspace Large cardinals}\qquad
+        \textcolor{ringD}{\textbullet\enspace Determinacy}\qquad
+        \textcolor{ringF}{\textbullet\enspace Forcing axioms}};
+    \end{scope}
+  \end{tikzpicture}
+  \note{The same 78 normalized keywords appear in all four maps.
+    The sample comprises 299 distinct records carrying at least two of
+    MSC 03E55, 03E57 and 03E60 on 2 December 2026. Of these, 224 have
+    indexed keywords. Each keyword contributes at most once per record.
+    Ring boundaries fall at missing counts and minimize the sum of squared
+    deviations from the four class means. On each ring, keywords of each
+    color are evenly spaced in their sector. The innermost dots are large
+    cardinals (69 records) and determinacy (54).
+    Data from \href{https://api.zbmath.org/docs}{zbMATH Open},
+    \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.}
+\end{frame}
+
+% The co-indexing network on the frequency rings of the preceding frame.
+\begin{frame}[plain,label=keyword-frequency-network]
+  \definecolor{ringL}{HTML}{864562}
+  \definecolor{ringD}{HTML}{23786E}
+  \definecolor{ringF}{HTML}{295F86}
+  \begin{tikzpicture}[remember picture,overlay,inner sep=0pt]
+    \begin{scope}[shift={(current page.south west)},x=1cm,y=1cm]
+      \node at (4.38,4.88)
+        {\includegraphics[height=8.00cm]{output/pdf/zbmath-keyword-frequency-network.pdf}};
+      \node[anchor=west,font=\fontsize{15}{18}\selectfont]
+        at (8.85,7.40) {Co-occurrence of keywords};
+      \node[anchor=north west,text width=6.35cm,align=left,
+            font=\fontsize{10.5}{13}\selectfont]
+        at (8.85,6.69) {Each curve joins two keywords\\
+          indexed in one zbMATH record.};
+      \node[anchor=north west,text width=6.35cm,align=left,
+            font=\fontsize{10.5}{13}\selectfont]
+        at (8.85,5.08) {Large cardinals and determinacy\\
+          share $32$ records. This is the\\
+          largest bundle on the map.};
+      \node[anchor=north west,text width=6.35cm,align=left,
+            font=\fontsize{9}{11}\selectfont,text=black!70]
+        at (8.85,2.88) {$78$ keywords\quad $619$ pairs\quad $1{,}252$ curves};
+      \node[font=\fontsize{8.5}{10}\selectfont] at (8,.50) {%
+        \textcolor{ringL}{\textbullet\enspace Large cardinals}\qquad
+        \textcolor{ringD}{\textbullet\enspace Determinacy}\qquad
+        \textcolor{ringF}{\textbullet\enspace Forcing axioms}};
+    \end{scope}
+  \end{tikzpicture}
+  \note{Dot areas are proportional to the number of records indexing each
+    keyword. From outside to inside the four rings contain keywords appearing
+    in 3--13, 16--24, 29--30, and 54--69 records, respectively.
+    There are 619 distinct pairs among the 78 keywords. Each record indexing
+    both endpoints contributes one undirected curve to that pair, for a
+    total of 1,252 curves. One record can contribute to several pairs.
+    Of the 69 records indexing large cardinals and the 54 indexing
+    determinacy, 32 index both.
+    The sample comprises 299 distinct records, 224 with indexed keywords.
+    Data from \href{https://api.zbmath.org/docs}{zbMATH Open},
+    \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.}
+\end{frame}
+
 \section{Square and reflection}
 
 \begin{frame}[c]{One could see further if one stood on the shoulders of giants}
