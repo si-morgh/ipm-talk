@@ -14,34 +14,83 @@
       ([xshift=\slidemargin]current page.north west);
     \node[anchor=north west,text=ipmaccent,font=\footnotesize\bfseries]
       at ([yshift=-5.8mm]cover margin) {IPM Logic Seminar};
-    \node[anchor=north west,align=left,font=\covertitlefont\fontsize{23}{24}\selectfont]
-      at ([yshift=-12.5mm]cover margin)
-      {\inserttitle};
-    \node[anchor=north west,align=left,font=\small]
-      at ([yshift=-33.5mm]cover margin)
-      {\insertauthor\quad\insertinstitute\\Joint work with Grigor Sargsyan};
+    \begin{scope}[every node/.style={
+        anchor=north west,font=\covertitlefont\fontsize{20}{22}\selectfont}]
+      \node at ([yshift=-12.5mm]cover margin) {\covertitlefirst};
+      \node at ([yshift=-20.5mm]cover margin) {\covertitlesecond};
+    \end{scope}
+    \node[anchor=north west,font=\footnotesize]
+      at ([yshift=-29mm]cover margin) {Joint work with Grigor Sargsyan};
+    \node[anchor=north east,font=\small]
+      at ([yshift=-33.5mm,xshift=-\slidemargin]current page.north east)
+      {\insertauthor\quad\insertinstitute};
+    % Project logos from https://sites.google.com/view/finsidsat/info
+    \node[anchor=west] at ([yshift=-44mm]cover margin) {%
+      \raisebox{-.5\height}{\includegraphics[height=6.8mm]{source/cover-logos/eu.jpg}}\hspace{4.5mm}%
+      \raisebox{-.5\height}{\includegraphics[width=32mm]{source/cover-logos/polonez-bis.jpg}}\hspace{4.5mm}%
+      \raisebox{-.5\height}{\includegraphics[width=49mm]{source/cover-logos/ncn.png}}\hspace{4.5mm}%
+      \raisebox{-.5\height}{\includegraphics[height=7.1mm]{source/cover-logos/im-pan.jpg}}\hspace{4.5mm}%
+      \raisebox{-.5\height}{\includegraphics[height=7mm]{source/cover-logos/pan.png}}%
+    };
   \end{tikzpicture}
 \end{frame}
 
 \section{Square and reflection}
 
 \begin{frame}{Jensen's square}
-  A coherent sequence below $\theta$ assigns a club $C_\alpha\subseteq\alpha$
-  to each limit $\alpha<\theta$, with
-  \[
-    \beta\in\acc(C_\alpha)\quad\Longrightarrow\quad C_\beta=C_\alpha\cap\beta .
-  \]
-  A \emph{thread} is a club $D\subseteq\theta$ with $D\cap\alpha=C_\alpha$
-  for every $\alpha\in\acc(D)$.
-
-  Jensen's $\square_\kappa$ asks for a coherent sequence below $\kappa^+$
-  with $\mathrm{ot}(C_\alpha)\leq\kappa$. This bound rules out a thread.
-
-  For $\theta$ of uncountable cofinality, $\square(\theta)$ asks for a
-  coherent sequence below $\theta$ with no thread.
-  \note{Jensen, Theorem 5.2. The order-type bound gives
-    $\square_\kappa\Rightarrow\square(\kappa^+)$: if $D$ were a thread, then
-    a limit point of $D$ after its first $\kappa+\omega$ elements
+  \setbeamercolor{itemize item}{fg=black!57}
+  \setbeamerfont{itemize item}{size=\footnotesize}
+  \setbeamertemplate{itemize item}[circle]
+  \setlength{\leftmargini}{1.2em}
+  \begin{itemize}
+    \setlength{\itemsep}{.54em}
+    \item
+      \begin{minipage}[t]{.52\linewidth}
+        \raggedright
+        Clubs $C_\alpha\subseteq\alpha$ for limit $\alpha<\theta$\\
+        form a \emph{coherent sequence} if
+        \[
+          \beta\in\acc(C_\alpha) \;\Longrightarrow\; C_\alpha\cap\beta=C_\beta.
+        \]
+      \end{minipage}\hfill
+      \begin{minipage}[t]{.46\linewidth}
+        \centering
+        \begin{tikzpicture}[x=1cm,y=1cm,baseline={(0,.47)},font=\small,
+            club label/.style={anchor=east,inner sep=0pt},
+            omitted/.style={fill=white,inner sep=.4pt},
+            endpoint/.style={draw=black!70,fill=white,line width=.65pt}]
+          \draw[black!45,densely dashed] (2.24,-.52)--(2.24,0);
+          \foreach \y/\clubend/\clubindex in {0/4.64/{\omega\cdot2},-.52/2.24/\omega}{
+            \node[club label] at (-.13,\y) {$C_{\clubindex}$};
+            \draw[black!35,line width=.45pt] (0,\y)--(\clubend,\y);
+            \foreach \x in {0,.48,.96}
+              \fill[ipmaccent] (\x,\y) circle[radius=1.6pt];
+            \node[omitted,text=ipmaccent] at (1.62,\y) {$\cdots$};
+          }
+          \foreach \x in {2.24,3.16}
+            \fill[black!80] (\x,0) circle[radius=1.6pt];
+          \node[omitted] at (3.93,0) {$\cdots$};
+          \draw[endpoint] (2.24,-.52) circle[radius=1.6pt];
+          \draw[endpoint] (4.64,0) circle[radius=1.6pt];
+          \foreach \x/\ord in {0/0,.48/2,.96/4,2.24/\omega,3.16/{\omega+2},4.64/{\omega\cdot2}}
+            \node[anchor=south,inner sep=0pt] at (\x,.20) {$\ord$};
+        \end{tikzpicture}\par
+        $C_{\omega\cdot2}\cap\omega=C_\omega$
+      \end{minipage}
+    \item A \emph{thread} is a club $C\subseteq\theta$ with $C\cap\alpha=C_\alpha$
+      for all $\alpha\in\acc(C)$.
+    \item Jensen's $\square_\kappa$ states that there is a coherent sequence below
+      $\kappa^+$ with $\mathrm{ot}(C_\alpha)\leq\kappa$ for every limit $\alpha<\kappa^+$.\\
+      Note that there is no thread through such a sequence.
+    \item For $\theta$ of uncountable cofinality, $\square(\theta)$ means that some
+      coherent sequence below~$\theta$ has no thread.
+  \end{itemize}
+  \note{In the picture $C_\omega=\{2n:n<\omega\}$ and
+    $C_{\omega\cdot2}=C_\omega\cup\{\omega+2n:n<\omega\}$.
+    The upper club contains its limit point $\omega$.
+    Jensen, Theorem 5.2. The order-type bound gives
+    $\square_\kappa\Rightarrow\square(\kappa^+)$: if $C$ were a thread, then
+    a limit point of $C$ after its first $\kappa+\omega$ elements
     would violate the bound. Here $\kappa$ is an infinite cardinal.}
 \end{frame}
 

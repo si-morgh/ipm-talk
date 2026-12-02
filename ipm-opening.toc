@@ -1,0 +1,4 @@
+\beamer@sectionintoc {1}{Square and reflection}{2}{0}{1}
+\beamer@sectionintoc {2}{Forcing axioms}{5}{0}{2}
+\beamer@sectionintoc {3}{Nairian models}{8}{0}{3}
+\beamer@sectionintoc {4}{Dense ideals from the iteration}{11}{0}{4}
