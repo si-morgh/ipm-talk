@@ -319,11 +319,10 @@
     Assume $V=L(\pp{\R})+\Treg+\hpc$.
     Every minimal Nairian model $\nm$ in $V$ has a class forcing extension
     $W\models\zfc+\gch$ in which, for every regular $\kappa\geq\omega_1$,
-    there is a uniform, precipitous, and $|\kappa^\omega|$-dense
-    ideal $\mathcal I_\kappa$ on $\mathcal P_{\omega_1}(\kappa^\omega)$
-    such that every
-    $\mathcal I_\kappa^+$-generic extension of $W$ has an elementary
-    embedding $j:W\to M$ with $M$ transitive and
+    there is a fine, normal, uniform, precipitous, $|\kappa^\omega|$-dense
+    ideal $\mathcal I_\kappa$ on $\mathcal P_{\omega_1}(\kappa^\omega)$.
+    Forcing with $\mathcal I_\kappa^+$ gives an elementary embedding
+    $j:W\to M$ with $M$ transitive and
     \[
       \crit(j)=\omega_1,\qquad j[\kappa^\omega]\in M,\qquad M^\omega\subseteq M.
     \]
@@ -356,9 +355,9 @@
     route/.style={line width=.155pt,line cap=round,opacity=.49},
     keyword/.style={font=\fontsize{10pt}{12pt}\selectfont,
       text=black!95,inner sep=0pt,outer sep=0pt},
-    map key/.style={font=\fontsize{10pt}{12pt}\selectfont,inner sep=0pt},
-    #1]
+    map key/.style={font=\fontsize{10pt}{12pt}\selectfont,inner sep=0pt}]
     \path[use as bounding box] (0,0) rectangle (14.1,7.10);
+    \begin{scope}[#1]
     % Keyword locations. N is the number of records indexing the term.
     \coordinate (k0) at (3.365,4.519);  % lc; N=69
     \coordinate (k1) at (6.351,2.535);  % det; N=54
@@ -1119,6 +1118,13 @@
         \textcolor{mapD}{\textbullet\enspace Determinacy}\qquad
         \textcolor{mapF}{\textbullet\enspace Forcing axioms}};
     }{}
+    \end{scope}
+    \ifstrequal{#2}{bridge}{%
+      % Trace the existing determinacy--forcing axioms edge up to each node's rim.
+      \draw[vermilion,line width=1.6pt,line cap=round,
+            shorten <=4.12pt,shorten >=2.74pt]
+        (k1) .. controls (8.525,2.057) and (8.956,3.066) .. (k4);
+    }{}
   \end{tikzpicture}%
 }
 
@@ -1224,21 +1230,19 @@
   \parbox[c][\paperheight][c]{\paperwidth}{%
     \centering
     \resizebox{\paperwidth}{!}{%
-      \firstkeywordmap[transparency group,opacity=.54]{unlabeled}}%
+      \firstkeywordmap[transparency group,opacity=.54]{bridge}}%
   }%
 }
 \begin{frame}[b]{One could see further if one stood on the shoulders of giants}
   \color{black}
   Blue, Larson, and Sargsyan's recent breakthroughs lie at the
   intersection of forcing axioms and determinacy axioms.
-  \begin{tikzpicture}[remember picture,overlay]
-    \fill[vermilion] (current page.center) circle[radius=5pt];
-  \end{tikzpicture}
   \par\vspace*{6mm}
 \end{frame}
 \endgroup
 
 \begin{frame}[c]{Why do I care?}
+  \pause
   \begin{itemize}
     \item Aesthetics of working with complex concepts from different perspectives
     \item Sophisticated techniques and concepts
@@ -1416,7 +1420,8 @@
       \end{tikzpicture}
     \end{column}
     \begin{column}{.61\textwidth}
-      Every coherent club sequence on $\theta$ has a thread $\textcolor{ipmaccent}{C}$.
+      Under $\mrp$, every coherent club sequence on $\theta$ has a thread
+      $\textcolor{ipmaccent}{C}$.
       \[
         {\color{ipmaccent}C}\cap\alpha=C_\alpha
         \qquad(\alpha\in\lim(C)).
@@ -1444,12 +1449,15 @@
   In both constructions, $\kappa$ becomes $\omega_2$.
 
   \medskip
+  \pause
   \begin{theorem}[\href{\vialeweiss}{Viale\textendash Weiss}]
     If a proper standard iteration of length $\kappa$ forces $\pfa$ and turns
     the inaccessible $\kappa$ into $\omega_2$, then $\kappa$ was supercompact.
   \end{theorem}
+
   \medskip
   What is the consistency strength of full $\mm$?
+
   \note{Foreman--Magidor--Shelah, Theorem 5. The Viale\textendash Weiss result is a quasi-equiconsistency
     for this class of iterations. For an arbitrary standard iteration under
     the same hypotheses, their conclusion is strong compactness.
@@ -1459,18 +1467,15 @@
 \begin{frame}[c]{Two grounds for $\mm(\cont)$}
   Restrict $\mm$ to posets of size at most $\cont=2^{\aleph_0}$.
 
-  \medskip
-  \href{\neemanschimmerling}{Neeman\textendash Schimmerling} force $\mm(\cont)$
-  from a $(\lambda^+,\Sigma^2_1)$-subcompact $\lambda$ with
-  $2^{\lambda^+}=\lambda^{++}$.
+  \begin{theorem}[\href{\neemanschimmerling}{Neeman\textendash Schimmerling}]
+    If $\lambda$ is $(\lambda^+,\Sigma^2_1)$-subcompact and
+    $2^{\lambda^+}=\lambda^{++}$, then $\mm(\cont)$ holds in a forcing extension.
+  \end{theorem}
 
-  \bigskip
-  \href{\woodinmm}{Woodin} starts in $V=L(\mathcal P(\R))$,
-  where $\ad_{\R}$ holds and $\Theta$ is regular.
-  \[
-      V\quad\xrightarrow{\ \Pmax\,*\,\add{\omega_3}{1}\ }\quad
-      V[G][H]\models\zfc+\mm^{++}(\cont).
-  \]
+  \begin{theorem}[\href{\woodinmm}{Woodin}]
+    Assume $V=L(\mathcal P(\R))+\ad_{\R}$ with $\Theta$ regular.
+    Then $\Pmax * \add{\omega_3}{1}$ forces $\zfc+\mm^{++}(\cont)$.
+  \end{theorem}
   \note{$\mm(\cont)$ restricts the posets to size at most the continuum.
     Neeman\textendash Schimmerling, Corollaries 13 and 16, use a semiproper
     iteration of length $\lambda$. For Woodin, see Larson--Sargsyan,
@@ -1481,78 +1486,77 @@
 \section{Nairian models}
 
 \begin{frame}[c]{How far can one thread?}
-  \href{\nairianone}{Blue\textendash Larson\textendash Sargsyan I.}
-  For each $3\leq n<\omega$, a suitable Nairian extension satisfies
-  \[
-    \zfc+\mm^{++}(\cont)+\neg\square(\omega_2)+\cdots+
-       \neg\square(\omega_n).
-  \]
-  \medskip
-  \href{\nairiantwo}{Blue\textendash Larson\textendash Sargsyan II.}
-  A minimal Nairian model has a $\zfc$ extension satisfying
-  \[
-     \neg\square(\gamma)\qquad\text{for every }\gamma
-       \text{ with }\cof{\gamma}>\omega_1.
-  \]
-  \note{For I, see Theorems 2.7 and 2.9. A Woodin limit of Woodin cardinals
+  Todor\v{c}evi\'c proved that $\mm(\cont)$ already implies $\neg\square(\omega_2)$.
+  \smallskip
+  \begin{itemize}
+    \item \href{\nairianone}{Blue\textendash Larson\textendash Sargsyan I.}
+      For each $3\leq n<\omega$, a Nairian extension satisfies
+      \[
+        \zfc+\mm^{++}(\cont)+\neg\square(\omega_2)+\cdots+
+          \neg\square(\omega_n).
+      \]
+    \item \href{\nairiantwo}{Blue\textendash Larson\textendash Sargsyan II.}
+      Over a minimal Nairian model, they force
+      \[
+        \zfc+\mm^{++}(\cont)+
+          \forall\gamma\bigl(\cof{\gamma}>\omega_1\ \Longrightarrow\ \neg\square(\gamma)\bigr).
+      \]
+  \end{itemize}
+  \note{For the starting point at $\omega_2$, see Todor\v{c}evi\'c's
+    theorem as stated in BLS I, Theorem 2.3. For I, see Theorems 2.7 and 2.9. A Woodin limit of Woodin cardinals
     gives the consistency bound. Theorem 2.9 proves the stronger failure
     of countable-width square on each of the indicated finite intervals.
     For II, see Definition 1.1 and Theorem 1.2 in the parent
     $V=L(\mathcal P(\R))+\Treg$. The class iteration following $\Pmax$
-    gives full Choice. Cofinalities are computed in the final model. Taking
-    $\gamma=\kappa^+$ gives the failure of Jensen's square at every
-    uncountable cardinal $\kappa$.}
+    gives full Choice. Section~2 explicitly uses $\mm^{++}(\cont)$ in this
+    extension to get $\neg\square(\omega_2,\omega)$. Cofinalities are computed
+    in the final model. Taking $\gamma=\kappa^+$ gives the failure of Jensen's
+    square at every uncountable cardinal $\kappa$.}
 \end{frame}
 
 \section{Dense ideals from the iteration}
 
 \begin{frame}[c]{Dense ideals on $\omega_1$}
-  \href{\denseideals\#S1}{Woodin}.
-  Over $L(\mathcal P(\R))$, where $\ad_{\R}$ holds and $\Theta$ is regular,
-  two collapses give $\zfc+\ch$ and a normal, $\omega_1$-dense ideal on $\omega_1$.
-  \note{In Woodin's two-collapse theorem, the first forcing enumerates
-    $\R$ in order type $\omega_1$ and the second enumerates the ground
-    subsets of $\R$ in order type $\Theta^V$. See Adolf--Sargsyan--Trang--Wilson--Zeman,
-    Corollary 2.15. Woodin also obtained density of the nonstationary
-    ideal by $\mathbb Q_{\max}$ over $L(\R)\models\ad$.}
-\end{frame}
+  \href{\denseideals\#S1}{Woodin} starts from
+  $V=L(\mathcal P(\R))+\ad_{\R}$ with $\Theta$ regular.
 
-\begin{frame}[c]{Woodin's two collapses}
-  Assume $V=L(\mathcal P(\mathbb R))+\Treg$.
   \begin{center}
-  \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
-                        every node/.style={inner sep=3pt}]
-    \node (v) at (0,0) {$V$};
-    \node (vg) at (4.4,0) {$V[G]$};
-    \node (w) at (9.5,0) {$W$};
-    \draw[->,ipmaccent] (v) -- node[above] {$\col{\omega_1}{\mathbb R}$} (vg);
-    \draw[->,ipmaccent] (vg) --
-      node[above] {$\col{\Theta^V}{\mathcal P(\mathbb R)^V}$} (w);
-  \end{tikzpicture}
+    \begin{tikzpicture}[x=1cm,>=Stealth,every node/.style={inner sep=3pt}]
+      \node (v) at (0,0) {$V$};
+      \node (vg) at (4.4,0) {$V[G_0]$};
+      \node (w) at (10.4,0) {$V[G_0][G_1]$};
+      \draw[->,ipmaccent] (v) --
+        node[above] {$\col{\omega_1}{\R}$}
+        node[below=2pt,font=\small,text=black!75] {well-order the reals} (vg);
+      \draw[->,ipmaccent] (vg) --
+        node[above] {$\col{\Theta^V}{\mathcal P(\R)^V}$}
+        node[below=2pt,font=\small,text=black!75] {enumerate $V$'s sets of reals} (w);
+    \end{tikzpicture}
   \end{center}
-  \medskip
-  First wellorder the reals, then enumerate the ground-model sets of reals.
-  \note{The second collapse is computed in $V[G]$.
-    Woodin's theorem appears in
+
+  In $V[G_0][G_1]$, $\zfc+\ch$ holds and there is a normal precipitous ideal
+  on $\omega_1$ whose quotient has a dense subset of size $\omega_1$.
+  \note{The first collapse well-orders $\R$ in order type $\omega_1$.
+    The second is computed in $V[G_0]$ and enumerates $\mathcal P(\R)^V$
+    in order type $\Theta^V$. The ideal is also uniform.
+    See
     \href{https://doi.org/10.1090/jams/1041}{Adolf--Sargsyan--Trang--Wilson--Zeman,
-    Section 2.3, Corollary 2.15}, and in the introduction to our paper.
-    In $W$, $\zfc+\ch$ holds and the ideal on $\omega_1$ is normal,
-    uniform, precipitous, and $\omega_1$-dense.
-    This is distinct from the separate density question for
-    $\mathcal{NS}_{\omega_1}$.}
+    Section 2.3, Corollary 2.15}, and Theorem 1.1 of our paper.
+    Woodin also obtained density of $\ns_{\omega_1}$ by forcing with
+    $\mathbb Q_{\max}$ over $L(\R)$ under $\ad$.}
 \end{frame}
 
-\begin{frame}[c]{A dense ideal on $\omega_2$}
+\begin{frame}[c]{A dense ideal on $\kappa$}
   \denseidealsauthors.
-  In our extension, $\omega_2$ carries a uniform precipitous ideal $\mathcal I'_{\omega_2}$ with
+  In our extension, every uncountable regular cardinal $\kappa$ carries a
+  uniform, precipitous, $\kappa$-dense ideal $\mathcal I'_\kappa$ with
   \[
-    \mathcal P(\omega_2)/\mathcal I'_{\omega_2}
-      \cong \RO(\col{\omega}{\omega_2}).
+    \mathcal P(\kappa)/\mathcal I'_\kappa
+      \cong \RO(\col{\omega}{\kappa}).
   \]
-  The positive part of this quotient has a dense subset of size $\omega_2$.
   \note{In our theorem the fine, normal ideal lives on
-    $\mathcal P_{\omega_1}(\omega_2^\omega)$.
-    A bijection transports it to $\omega_2$.}
+    $\mathcal P_{\omega_1}(\kappa^\omega)$.
+    A bijection transports it to $\kappa$.}
 \end{frame}
 
 \begin{frame}[c]{Changing the first forcing}
@@ -1562,13 +1566,13 @@
      op/.style={font=\small,inner sep=2pt,fill=white}]
     \node (N) at (0,0) {$\nm$};
     \node (PG) at (4.7,.93) {$\nm[G_{\max}]$};
-    \node [visible on=<2->] (CG) at (4.7,-.93) {$\nm[G_{\rm col}]$};
+    \node [visible on=<2->] (CG) at (4.7,-.93) {$\nm[G]$};
     \node[anchor=west] (SQ) at (8.5,.93) {square failures};
     \node[anchor=south west,font=\footnotesize,text=black!70]
       at (SQ.north west) {Blue--Larson--Sargsyan};
     \node[anchor=west,text=ipmaccent,visible on=<2->] (ID) at (8.5,-.93) {dense ideals from $\omega_1$};
     \node[anchor=south west,font=\footnotesize,text=ipmaccent,visible on=<2->]
-      at (ID.north west) {M.--Sargsyan};
+      at (ID.north west) {\denseidealsauthors};
     \draw[forcing arrow,black!65] (N.east) to[out=22,in=180]
       node[op,above,pos=.55] {$\Pmax$} (PG.west);
     \draw[forcing arrow,black!65] (PG) --
@@ -1579,7 +1583,7 @@
       node[op,above] {force Choice} (ID);
   \end{tikzpicture}
   \end{center}
-  \uncover<2->{In a minimal Nairian model $\nm$, $\omega_1$ is supercompact.
+  \uncover<3->{In a minimal Nairian model $\nm$, $\omega_1$ is supercompact.
     What becomes of its measures after we force Choice?}
   \note{The two rows describe the constructions of BLS II and
     M.--Sargsyan under their respective parent and minimality assumptions.
@@ -1594,20 +1598,31 @@
 \section{The Nairian ground}
 
 \begin{frame}[c]{A ground below $\Theta^V$}
-  Work in $V=L(\mathcal P(\R))$ with $\ad_{\R}$, regular $\Theta$, and $\hpc$.
+  Assume $V=L(\mathcal P(\R))+\Treg+\hpc$. Here $\Treg$ denotes
+  $\zf+\ad_{\R}$ with regular $\Theta$, and $\hpc$ is Hod Pair Capturing.
   Under $\ad_{\R}$, every length-$\omega$ game with real moves is determined.
 
   \medskip
   \begin{columns}[c,onlytextwidth]
     \begin{column}{.50\textwidth}
-      For $\xi\leq\Theta^V$, compute in $V$
-      \[
-        \begin{aligned}
-          I_\xi  &= \bigcup_{\beta<\xi}\beta^\omega,\\[3pt]
-          \nm_\xi &= \hod_{I_\xi}\cap V_\xi .
-        \end{aligned}
-      \]
-      When $\nm_\xi\models\zf$, we call it a \emph{Nairian model}.
+      \only<1>{%
+        For $\xi\leq\Theta^V$, compute in $V$
+        \[
+          \begin{aligned}
+            I_\xi  &= \bigcup_{\beta<\xi}\beta^\omega,\\[3pt]
+            \nm_\xi &= \hod_{I_\xi}\cap V_\xi .
+          \end{aligned}
+        \]
+        When $\nm_\xi\models\zf$, we call it a \emph{Nairian model}.}
+      \only<2->{%
+        A Nairian model $\nm=\nm_\xi$ is \emph{minimal} if
+        \begin{itemize}
+          \item $\Theta^{\nm}$ is a Solovay cardinal in $V$.
+          \item In $\hod^V$, $\xi$ is a limit of Woodin cardinals and of
+            ${<}\delta$-strong cardinals, where $\delta$ is the next Solovay
+            cardinal in $V$ above $\Theta^{\nm}$.
+          \item $\nm_\gamma\nmodels\zf$ for every $\Theta^{\nm}<\gamma<\xi$.
+        \end{itemize}}
     \end{column}
     \begin{column}{.45\textwidth}
       \centering
@@ -1628,9 +1643,8 @@
           \draw[ipmclubblue,line width=.9pt] (-.40,1.14)--(.40,1.14);
           \draw[ipmclubblue!75,densely dotted] (.40,1.14)--(1.33,1.14);
           \node[anchor=west,text=ipmclubblue] at (1.45,1.14) {$\Theta^{\nm}$};
-          \node[anchor=west,font=\small] at (1.45,.75) {Solovay cardinal of $V$};}
+          \node[anchor=west,font=\small] at (1.45,.75) {Solovay cardinal in $V$};}
       \end{tikzpicture}
-      \uncover<2->{\par\small For a minimal $\nm=\nm_\xi$.}
     \end{column}
   \end{columns}
   \note{Here $\hpc$ is Hod Pair Capturing and
@@ -1644,51 +1658,53 @@
 \end{frame}
 
 \begin{frame}[c]{The $\Theta$-sequence inside $\nm$}
-  Fix a minimal $\nm=\nm_\xi$.
-  \medskip
-
-  \begin{minipage}[c]{.39\textwidth}
-    In $\nm$, put
+  \noindent
+  \begin{minipage}[c]{.46\textwidth}
+    Fix a minimal $\nm=\nm_\xi$. Then $\R^{\nm}=\R^V$ and $\Theta^{\nm}<\Theta^V$.
+    Inside $\nm$, put
     \[
-      \Theta_X=\sup\{\alpha:X\twoheadrightarrow\alpha\}.
+      \begin{aligned}
+        \Theta_X         &= \sup\{\alpha : X\twoheadrightarrow\alpha\},\\[9pt]
+        \kappa_0         &= \Theta_{\R}=\Theta^{\nm},\\[4pt]
+        \kappa_{\alpha+1} &= \Theta_{\kappa_\alpha^\omega},\\[4pt]
+        \kappa_\lambda    &= \sup_{\alpha<\lambda}\kappa_\alpha
+          \quad (\lambda\text{ a nonzero limit}).
+      \end{aligned}
     \]
-    Start at $\kappa_0=\Theta^{\nm}$. Take
-    \[
-       \kappa_{\alpha+1}=\Theta_{\kappa_\alpha^\omega}.
-    \]
-    At a nonzero limit $\lambda$, take
-    \(\kappa_\lambda=\sup_{\alpha<\lambda}\kappa_\alpha\).
-  \end{minipage}\hfill
-  \begin{minipage}[c]{.58\textwidth}
+    Each $\kappa_{\alpha+1}$ is regular in $\nm$.
+  \end{minipage}\hfill%
+  \pause
+  \begin{minipage}[c]{.51\textwidth}
     \centering
-    \begin{tikzpicture}[x=1cm,y=.96cm,>=Stealth]
-      \path[use as bounding box] (-1.35,-.43) rectangle (6.32,4.0);
-      \node[anchor=east,inner sep=0pt] at (-.29,3.8) {In $\nm$};
-      \node[visible on=<2->,anchor=west,inner sep=0pt,text=ipmclubblue] at (1.14,3.8) {In $\hod^V$};
-      \draw[black!55,line width=.72pt] (0,0)--(0,1.05) (0,2.1)--(0,3.15);
-      \draw[black!55,densely dotted,line width=.72pt] (0,1.05)--(0,2.1);
+    \begin{tikzpicture}[x=1cm,y=1cm,line cap=round,
+        ordinal label/.style={anchor=east,inner sep=0pt},
+        hod label/.style={anchor=west,inner sep=0pt}]
+      \node[ordinal label] at (-.29,4.03) {In $\nm$};
+      \node[hod label,text=ipmclubblue] at (.96,4.03) {In $\hod^V$};
+      \draw[black!55,line width=.72pt] (0,0)--(0,1.08) (0,2.28)--(0,3.36);
+      \draw[black!55,densely dotted,line width=.72pt] (0,1.08)--(0,2.28);
       \foreach \y/\index/\descr in {
         0/0/{first $\mathord{<}\xi$-strong},
-        1.05/1/{next $\mathord{<}\xi$-strong},
-        2.1/\lambda/{limit of $\mathord{<}\xi$-strongs},
-        3.15/{\lambda+1}/{next $\mathord{<}\xi$-strong}} {
-        \node[anchor=east,inner sep=0pt] at (-.29,\y) {$\kappa_{\index}$};
-        \draw<2->[ipmclubblue!57,line width=.60pt] (0,\y)--(.96,\y);
-        \filldraw[ipmclubblue] (0,\y) circle (1.7pt);
-        \node[visible on=<2->,anchor=west,inner sep=0pt] at (1.14,\y) {\descr};
+        1.08/1/{next $\mathord{<}\xi$-strong},
+        2.28/\lambda/{limit of $\mathord{<}\xi$-strongs},
+        3.36/{\lambda+1}/{next $\mathord{<}\xi$-strong}} {
+        \node[ordinal label] at (-.29,\y) {$\kappa_{\index}$};
+        \draw[ipmclubblue!58,line width=.65pt] (0,\y)--(.77,\y);
+        \fill[ipmclubblue] (0,\y) circle (2pt);
+        \node[hod label] at (.96,\y) {\descr};
       }
-      \draw[ipmclubblue,fill=white,line width=.85pt] (0,2.1) circle (2.55pt);
+      \draw[ipmclubblue,fill=white,line width=.90pt] (0,2.28) circle (2.7pt);
+      \node[hod label,font=\footnotesize,text=black!65] at (.96,-.73)
+        {\alt<2->{\href{\nairiantwo}{Blue, Larson, Sargsyan}}%
+                 {\phantom{Blue, Larson, Sargsyan}}};
     \end{tikzpicture}
   \end{minipage}
-  \smallskip
-
-  \hfill{\small\href{\nairiantwo}{Blue, Larson, Sargsyan}}
   \note{The outer Solovay sequence belongs to $V$. The $\kappa_\alpha$ are
     computed inside the minimal ground. BLS II, Theorem 19.1, identifies
     them with the increasing enumeration of the $\mathord{<}\xi$-strongs of
     $\hod^V$ below $\xi$ and their limits. Here $\lambda$ is a nonzero
     limit ordinal. For the minimality assumption in our paper, let $\delta$ be
-    the next Solovay cardinal of $V$ above $\Theta^{\nm}$. In $\hod^V$, $\xi$ is
+    the next Solovay cardinal in $V$ above $\Theta^{\nm}$. In $\hod^V$, $\xi$ is
     both a limit of Woodin cardinals and a limit of $\mathord{<}\delta$-strong
     cardinals. For $\Theta^{\nm}<\gamma<\xi$, $\nm_\gamma\nmodels\zf$.
     See M.--Sargsyan, Section 1.}
@@ -1722,23 +1738,47 @@
   }
   \node[inner sep=0pt,text=black!57] at (0,2.87) {$\vdots$};
 }
-\newcommand{\nairianfigure}[2]{%
-  \begin{tikzpicture}[nairian diagram,#1]
-    \path[use as bounding box] (-2.03,-.12) rectangle (3.40,4.68);
+\newcommand{\nairianfigure}[3][4.68]{%
+  \begin{tikzpicture}[nairian diagram,#2]
+    \path[use as bounding box] (-2.03,-.12) rectangle (3.40,#1);
     \nairianlevels{0}
-    #2
+    #3
+  \end{tikzpicture}%
+}
+\newcommand{\nairiancontinuation}{%
+  \foreach \dotheight in {4.69,4.84,4.99,5.14}
+    \fill[black!57] (0,\dotheight) circle[radius=.8pt];
+}
+\newcommand{\nairianoverview}[1]{%
+  \begin{tikzpicture}[nairian diagram]
+    \path[use as bounding box] (-2.04,-.10) rectangle (4.72,5.25);
+    \nairianlevels{#1}
+    \nairiancontinuation
   \end{tikzpicture}%
 }
 
 \begin{frame}[c]{The $\Nh$-hierarchy}
-  In $\nm$, put $\mathcal H_X=\{y:\exists f\colon X\twoheadrightarrow\tc{\{y\}}\}$.
-  \medskip
   \begin{columns}[c,onlytextwidth]
     \begin{column}{.57\textwidth}
       \centering
-      \begin{tikzpicture}[nairian diagram]
-        \nairianlevels{1}
-      \end{tikzpicture}
+      \nairianoverview{1}
+    \end{column}
+    \begin{column}{.39\textwidth}
+      In $\nm$, put
+      \[
+        \mathcal H_X=\{y:\exists f\colon X\twoheadrightarrow\tc{\{y\}}\}.
+      \]
+    \end{column}
+  \end{columns}
+  \note{Every power set and every hierarchy level is computed in $\nm$.
+    M.--Sargsyan, Section 2.4.}
+\end{frame}
+
+\begin{frame}[c]{Heights in the $\Nh$-hierarchy}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.57\textwidth}
+      \centering
+      \nairianoverview{0}
     \end{column}
     \begin{column}{.39\textwidth}
       Write $\eta_\beta=\Nh_\beta\cap\ord$. Then
@@ -1751,41 +1791,92 @@
       \]
     \end{column}
   \end{columns}
-  \note{Every power set and every hierarchy level is computed in $\nm$.
-    In general $\eta_\beta=\Nh_\beta\cap\ord$. The identification of
-    $\eta_\beta$ with $\kappa_\beta$ shown here uses
-    $\cof{\omega}^{\nm}=\omega$. After a limit of uncountable cofinality
-    the indexing can shift. M.--Sargsyan, Sections 2.4--2.5.}
+  \note{The finite levels and the levels at $\omega$ and $\omega+1$ have
+    $\eta_\beta=\kappa_\beta$. At positive finite steps after a limit of
+    uncountable cofinality in $\nm$, the indexing shifts by one.
+    M.--Sargsyan, Sections 2.4--2.5.}
+\end{frame}
+
+\begin{frame}[c]{What reflects to the next level?}
+  Let $Y=\Nh_\alpha$ with $\alpha=0$ or a successor, and let $X$ be a maximal
+  cardinality of $Y$.
+
+  Given a transitive $X$-closed structure $U$ with $Y,a\in U$, the Reflection
+  Principle gives a transitive $X$-closed $\bar U$ and an elementary map $\pi$.
+
+  \medskip
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={inner sep=2pt},
+        structure/.style={rounded corners=5pt,line width=.7pt},
+        fixed set/.style={fill=ipmclubblue!10,text=ipmclubblue,rounded corners=2pt,
+          minimum width=2.7cm,minimum height=.48cm},
+        parameter/.style={text=ipmaccent,above=2pt}]
+      \path[structure,draw=ipmclubblue!65,fill=ipmclubblue!4]
+        (-1.6,0) rectangle (1.6,2.28);
+      \path[structure,draw=black!42,fill=black!2]
+        (5.6,0) rectangle (8.8,2.28);
+      \node[text=ipmclubblue] at (0,1.92) {$\bar U$};
+      \node at (7.2,1.92) {$U$};
+      \draw[->,black!72,line width=.8pt] (1.6,1.92) --
+        node[above,font=\small] {$\pi$ elementary} (5.6,1.92);
+
+      \foreach \x/\pointlabel in {0/{\bar a},7.2/{a}} {
+        \fill[ipmaccent] (\x,1.10) circle[radius=2pt];
+        \node[parameter] at (\x,1.10) {$\pointlabel$};
+        \node[fixed set] at (\x,.40) {$Y\cup\{Y\}$};
+      }
+      \draw[->,ipmaccent,line width=.75pt] (.13,1.10) -- (7.07,1.10);
+      \draw[ipmclubblue!75,densely dashed,line width=.65pt] (1.35,.40) --
+        node[above,font=\small,text=ipmclubblue] {fixed pointwise} (5.85,.40);
+      \node[below=5pt,text=ipmclubblue] at (0,0) {$\bar U\in\Nh_{\alpha+1}$};
+    \end{tikzpicture}
+  \end{center}
+  \note{Work in $\nm$. A structure $U$ is $X$-closed if
+    $X\cup\{X\}\cup U^X\subseteq U$. A maximal cardinality of $Y$ is an
+    $X\in Y$ for which every nonempty member of $Y$ is a surjective image
+    of $X$ by a map in $Y$. The elementary map sends $\bar a$ to $a$ and
+    fixes $X\cup Y\cup\{X,Y\}=Y\cup\{Y\}$ pointwise, since $Y$ is transitive
+    and $X\in Y$. See
+    \href{\denseideals\#S2.SS4}{M.--Sargsyan, Section 2.4} and
+    \href{https://arxiv.org/html/2602.13077v1\#S18}{BLS II, Theorem 18.1}.}
 \end{frame}
 
 \begin{frame}[c]{Why can we force Choice?}
   \[
-    \nm\models\NTbase+\ad_{\R}+\dc .
+    \NTbase=\zf+\text{Harmony}+\text{Reflection}.
   \]
   \medskip
-
-  By \emph{Harmony}, each level is built as a continuous union of transitive sets.
-  At level zero and at successor levels, \emph{Reflection} gives a hull
-  of a suitable $T$ and an elementary map
-  \[
-       \bar T\xrightarrow{\ \pi\ } T,\qquad
-       \bar T\in\Nh_{\alpha+1},\qquad \pi\restriction\Nh_\alpha=\id .
-  \]
-  \medskip
-  Blue, Larson, and Sargsyan use these hulls to force $\dc_\kappa$ for
-  successively larger cardinals. Once $\dc_\kappa$ holds for every infinite
-  cardinal $\kappa$, Choice follows.
-  \note{The basic Nairian theory is ZF plus Harmony and Reflection.
-    Harmony asserts that each level is $H$-like. Each level is full and
-    hierarchical. If it has a maximal cardinality, it is also strongly regular.
-    Precisely, if $X$ is a maximal cardinality in $\Nh_\alpha$ and $\alpha$
-    is zero or a successor, then
-    $\operatorname{Refl}(X,\Nh_\alpha,\Nh_{\alpha+1})$ holds. The hull
-    belongs to $\Nh_{\alpha+1}$ and its elementary map fixes the lower
-    level pointwise. In this application each nonzero limit height is singular
+  \begin{columns}[t,onlytextwidth]
+    \begin{column}{.35\textwidth}
+      \textcolor{ipmclubblue}{Harmony}\par\smallskip
+      Each $\Nh_\alpha$ is $H$-like.
+    \end{column}
+    \begin{column}{.60\textwidth}
+      \textcolor{ipmclubblue}{Reflection}\par\smallskip
+      Lifts $\dc_\kappa$ from the level with Choice.
+    \end{column}
+  \end{columns}
+  \bigskip
+  \uncover<2->{%
+    \[
+      \text{Class iteration of collapses}
+        \quad\xrightarrow{\ \text{forces}\ }\quad
+      \dc_\kappa\ \text{for all infinite }\kappa
+        \quad\Longrightarrow\quad\ac .
+    \]}
+  \note{The ground satisfies $\NTbase+\ad_{\R}+\dc$.
+    An $H$-like level is full and hierarchical. If it has a maximal
+    cardinality, it is also strongly regular. Choice and fullness give
+    $\dc_\kappa$ for the sets in the extended level. Reflection lifts it
+    to the ambient extension. Given a $\kappa$-closed relation $T$, reflect
+    it to a small hull. Applying $\pi$ pointwise to a $\kappa$-chain for
+    the reflected relation gives a $\kappa$-chain for $T$
+    (BLS II, Lemmas 7.1 and 7.3).
+    In this application each nonzero limit height is singular
     in $\nm$. After the first collapse, $\Nh_0[G]$ has Choice and is completely
     ordinal-full in $\nm[G]$. These are the remaining hypotheses of the
-    Choice-forcing theorem. See M.--Sargsyan, Theorem 2.32 and Lemmas 2.43 and 5.2.}
+    Choice-forcing theorem of Blue, Larson, and Sargsyan. See M.--Sargsyan,
+    Theorem 2.32 and Lemmas 2.43 and 5.2.}
 \end{frame}
 
 \section{Forcing Choice}
@@ -1794,13 +1885,14 @@
   \begin{columns}[c,onlytextwidth]
     \begin{column}{.43\textwidth}
       \centering
-      \nairianfigure{
+      \nairianfigure[5.25]{
         shell base/.style={alt=<1>{selected shell}{}},
         shell first/.style={alt=<2>{selected shell}{}},
         shell second/.style={alt=<3>{selected shell}{}},
         address base/.style={alt=<1>{active address}{}},
         address first/.style={alt=<2>{active address}{}},
         address second/.style={alt=<3>{active address}{}}}{
+        \nairiancontinuation
         \node[ground forcing,alt=<2->{earlier forcing}{}] at (0,.58) {$\mathbb P$};
         \node<2->[ground forcing,alt=<3>{earlier forcing}{}] at (0,1.27) {$\mathbb A_1$};
         \node<3>[ground forcing] at (0,1.97) {$\mathbb A_2$};
@@ -1809,41 +1901,40 @@
     \begin{column}{.54\textwidth}
       \begin{overlayarea}{\linewidth}{4.65cm}
         \vspace{.36cm}
-        \only<1>{First wellorder the reals.
+        \only<1>{First well-order the reals.
           \[
             \mathbb P=\col{\omega_1}{\R}\in\Nh_0 .
           \]
-          In $W_0=\nm[G]$, we have $\ch$, and $\Nh_0[G]$ satisfies Choice.}
+          Let $G\subseteq\mathbb P$ be $\nm$-generic.
+          Then $W_{<0}=\nm[G]$ satisfies $\ch$, and $\Nh_0[G]$ satisfies Choice.}
         \only<2>{At coordinate $0$, enumerate $\Nh_0$.
           \[
-            W_0 \xrightarrow{\ \textstyle\col{\eta_0}{\Nh_0}\ } W_1 .
+            W_{<0} \xrightarrow{\ \textstyle\col{\eta_0}{\Nh_0}\ } W_{<1} .
           \]
-          The forcing $\mathbb A_1$ from $\nm$ to $W_1$ has a presentation in $\Nh_1$.
-          Now $W_1\models\dc_{\eta_0}$.}
+          The forcing $\mathbb A_1$ from $\nm$ to $W_{<1}$ has a presentation in $\Nh_1$.
+          Now $W_{<1}\models\dc_{\eta_0}$.}
         \only<3>{At coordinate $1$, enumerate $\Nh_1$.
           \[
-            W_1 \xrightarrow{\ \textstyle\col{\eta_1}{\Nh_1}\ } W_2 .
+            W_{<1} \xrightarrow{\ \textstyle\col{\eta_1}{\Nh_1}\ } W_{<2} .
           \]
-          The forcing $\mathbb A_2$ from $\nm$ to $W_2$ has a presentation in $\Nh_2$.
-          Now $W_2\models\dc_{\eta_1}$.}
+          The forcing $\mathbb A_2$ from $\nm$ to $W_{<2}$ has a presentation in $\Nh_2$.
+          Now $W_{<2}\models\dc_{\eta_1}$.}
       \end{overlayarea}
     \end{column}
   \end{columns}
   \medskip
   \begin{overlayarea}{\linewidth}{1.2cm}
-    \only<1>{Conditions in $\col{\rho}{X}$ are sequences of length $<\rho$
-      with entries in $X$. The order is end extension.}
-    \only<2>{Over $\nm[G]$, $\Qac$ is a full-support class iteration. Write
-      $W_\beta=\nm[G][H\restriction\beta]$.}
+    \only<2>{Let $H$ be generic over $\nm[G]$ for the full-support class iteration $\Qac$.
+      Write $W_{<\beta}=\nm[G][H\restriction\beta]$.}
     \only<3>{If $\beta$ is $0$, $1$, or a successor of a successor,
-      $\Qac(\beta)=\col{\eta_\beta}{\Nh_\beta}^{W_\beta}$.}
+      $\Qac(\beta)=\col{\eta_\beta}{\Nh_\beta}^{W_{<\beta}}$.}
   \end{overlayarea}
   \note{The highlighted symbols within the ground levels are presentations
     of the forcing used so far. The displayed iterand on the right is formed
     in the current extension and targets the indicated ground set.
     At $0$, $1$, and every successor of a successor,
-    $\Qac(\beta)=\col{\eta_\beta}{\Nh_\beta}^{W_\beta}$. In
-    $W_{\beta+1}$, the corresponding extension of $\Nh_{\beta+1}$
+    $\Qac(\beta)=\col{\eta_\beta}{\Nh_\beta}^{W_{<\beta}}$. In
+    $W_{<\beta+1}$, the corresponding extension of $\Nh_{\beta+1}$
     satisfies Choice. M.--Sargsyan, Sections 2.4 and 5, Step 1.}
 \end{frame}
 
@@ -1851,11 +1942,12 @@
   \begin{columns}[c,onlytextwidth]
     \begin{column}{.43\textwidth}
       \centering
-      \nairianfigure{
+      \nairianfigure[5.25]{
         shell limit/.style={alt=<1>{selected shell}{}},
         shell postlimit/.style={alt=<3>{selected shell}{}},
         address limit/.style={alt=<1>{active address}{}},
         address postlimit/.style={alt=<3>{active address}{}}}{
+        \nairiancontinuation
         \node<2->[ground forcing,alt=<3>{earlier forcing}{}]
           at (0,3.98) {$\mathcal P(\Nh_\omega)^{\nm}$};
       }
@@ -1867,13 +1959,13 @@
           \[
             \Nh_\delta=\bigcup_{\beta<\delta}\Nh_\beta .
           \]
-          Coordinate $\delta$ is trivial, so $W_{\delta+1}=W_\delta$.}
+          Coordinate $\delta$ is trivial, so $W_{<\delta+1}=W_{<\delta}$.}
         \only<2->{Coordinate $\delta+1$ has two factors. Put
-          $\upsilon=(\eta_\delta^+)^{W_\delta}$.
+          $\upsilon=(\eta_\delta^+)^{W_{<\delta}}$.
           \[
             \begin{aligned}
-              W_\delta&\xrightarrow{\ \textstyle\col{\upsilon}{\mathcal P(\Nh_\delta)^{\nm}}\ } U \\
-              \uncover<3>{U}&\uncover<3>{\xrightarrow{\ \textstyle\col{\eta_{\delta+1}}{\Nh_{\delta+1}}\ }W_{\delta+2}.}
+              W_{<\delta}&\xrightarrow{\ \textstyle\col{\upsilon}{\mathcal P(\Nh_\delta)^{\nm}}\ } U \\
+              \uncover<3>{U}&\uncover<3>{\xrightarrow{\ \textstyle\col{\eta_{\delta+1}}{\Nh_{\delta+1}}\ }W_{<\delta+2}.}
             \end{aligned}
           \]}
       \end{overlayarea}
@@ -1914,68 +2006,84 @@
     parent. Theorem 7.2 gives $T_{\mathrm{IS}}+\gch$ in this extension.
     For the unprimed ideal on countable subsets, the generic ultrapower
     $j:W\to M$ satisfies $\crit(j)=\omega_1^W$, $j[\kappa]\in M$,
-    and $M^\omega\subseteq M$ in the generic extension. GCH gives
-    $|\mathcal P_{\omega_1}(\kappa^\omega)|=\kappa$. A bijection transports
+    and $M^\omega\subseteq M$ in the generic extension. In $W$, regularity
+    and GCH give $|\kappa^\omega|=|\mathcal P_{\omega_1}(\kappa^\omega)|=\kappa$.
+    The image under $j$ of a bijection $\kappa\to\kappa^\omega$ in $W$
+    maps $j[\kappa]$ bijectively onto $j[\kappa^\omega]$.
+    A bijection from the ideal's domain onto $\kappa$ transports
     this ideal to the uniform precipitous ideal on $\kappa$ in the display.
     See the abstract and Sections 5 and 7 of M.--Sargsyan.}
 \end{frame}
 
 \begin{frame}[c]{Where does the ideal for $\kappa$ appear?}
-  Fix a regular $\kappa\geq\omega_1$ in $W$. Take the first $\kappa_{\alpha+1}>\kappa$,
-  with $\kappa_{-1}=\omega$. In $\nm$, put $X_\infty=\kappa_\alpha^\omega$ and
-  $Z=\mathcal P_{\omega_1}(X_\infty)$.
+  Fix an uncountable regular $\kappa$ in $W$ and take the first
+  $\kappa_{\alpha+1}>\kappa$, with $\kappa_{-1}=\omega$.
+  \[
+    X_\infty=(\kappa_\alpha^\omega)^{\nm}, \qquad
+    Z=\mathcal P_{\omega_1}(X_\infty)^{\nm}.
+  \]
+  \uncover<2->{For this $\kappa$, well-order $X_\infty$ and enumerate its
+    $\nm$-subsets, as in Woodin's proof.}
 
   \begin{center}
-  \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={inner sep=2pt}]
-    \draw[black!55,line width=.7pt] (0,0)--(7.5,0);
-    \draw[->,black!55,densely dashed,line width=.7pt] (7.5,0)--(11.9,0);
-    \foreach \x/\stage in {0/{\nm},3.45/{W_1^\kappa},11.45/{W}}{
-      \fill[black!65] (\x,0) circle[radius=1.65pt];
-      \node[above=3pt] at (\x,0) {$\stage$};
-    }
-    \fill[ipmaccent!14] (7.5,0) circle[radius=5.1pt];
-    \fill[ipmaccent] (7.5,0) circle[radius=2.2pt];
-    \node[above=3pt,text=ipmaccent] at (7.5,0) {$W_2^\kappa$};
-    \node[above=1pt,font=\small,text=black!65] at (1.72,0) {$\mathbb A$};
-    \node[above=1pt,font=\small,text=black!65] at (5.48,0) {$\mathbb B$};
-    \node[above=1pt,font=\small,text=black!65] at (9.5,0) {tail};
-    \node[below=5pt] at (0,0) {$\mu$ on $Z$};
-    \node[below=5pt] at (3.45,0) {$|X_\infty|=\kappa$};
-    \node[below=5pt,text=ipmaccent] at (7.5,0) {$\mathcal I$ on $Z$};
-    \node[below=5pt,text=ipmaccent] at (11.45,0) {$\mathcal I$ on $Z$};
-    \draw[->,ipmaccent!80,line width=.65pt] (8.18,-.43)--(10.73,-.43);
-    \node[below=17pt,font=\small] at (7.5,0)
+  \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={inner sep=2pt},
+      stage arrow/.style={->,black!55,line width=.7pt,shorten <=4pt,shorten >=4pt},
+      forcing label/.style={above=2pt,font=\small,text=black!65}]
+    \path[use as bounding box] (-.82,-1.05) rectangle (12.52,.88);
+    \coordinate (ground) at (0,0);
+    \coordinate (first) at (3.55,0);
+    \coordinate (ideal) at (7.75,0);
+    \coordinate (final) at (11.7,0);
+    \draw<2->[stage arrow] (ground) -- node[forcing label] {$\mathbb A$} (first);
+    \draw<3->[stage arrow] (first) -- node[forcing label] {$\mathbb B$} (ideal);
+    \draw<4->[stage arrow,ipmaccent!75,densely dashed]
+      (ideal) -- node[forcing label] {tail} (final);
+
+    \fill[black!65] (ground) circle[radius=1.65pt];
+    \node[above=4pt] at (ground) {$\nm$};
+    \node[below=4pt] at (ground) {$\mu$ on $Z$};
+    \fill<2->[black!65] (first) circle[radius=1.65pt];
+    \node<2->[above=4pt] at (first) {$W_1=\nm[G_{\mathbb A}]$};
+    \node<2->[below=4pt] at (first) {$|X_\infty|=\kappa$};
+    \fill<3->[ipmaccent!14] (ideal) circle[radius=4.5pt];
+    \fill<3->[ipmaccent] (ideal) circle[radius=2.1pt];
+    \node<3->[above=4pt,text=ipmaccent] at (ideal) {$W_2=W_1[G_{\mathbb B}]$};
+    \node<3->[below=4pt,text=ipmaccent] at (ideal) {$\mathcal I$ on $Z$};
+    \node<3->[below=17pt,font=\small,text=black!70] at (ideal)
       {$\Theta_{X_\infty}^{\nm}\twoheadrightarrow\mathcal P(X_\infty)^{\nm}$};
+    \fill<4->[black!65] (final) circle[radius=1.65pt];
+    \node<4->[above=4pt] at (final) {$W$};
+    \node<4->[below=4pt,text=ipmaccent] at (final) {$\mathcal I$ on $Z$};
   \end{tikzpicture}
   \end{center}
-  For $\kappa\geq\omega_2$, choose $\beta$ with $\eta_\beta\leq\kappa<\eta_{\beta+1}$.
-  Then $W_2^{\kappa}=W_{\beta+2}$.
-  \[
-    \begin{array}{c@{\qquad}ccc}
-      \kappa & \omega_1^W & \omega_2^W & \aleph_{\omega+1}^W\\[2pt]
-      X_\infty & \R & (\kappa_0^\omega)^{\nm} & (\kappa_\omega^\omega)^{\nm}\\[2pt]
-      W_2^{\kappa} & W_1 & W_2 & W_{\omega+2}
-    \end{array}
-  \]
+  \uncover<4->{%
+    \[
+      \begin{array}{r@{\qquad}ccc}
+        \kappa & \omega_1^W & \omega_2^W & \aleph_{\omega+1}^W\\[3pt]
+        X_\infty & \R & (\kappa_0^\omega)^{\nm} & (\kappa_\omega^\omega)^{\nm}\\[3pt]
+        {\color{ipmaccent}W_2} & W_{<1} & W_{<2} & W_{<\omega+2}
+      \end{array}
+    \]}
   \note{This is the choice of initial segment in Section 5, Step 3.
-    The superscript distinguishes the chosen pair of stages from the global iteration.
-    Here $W_1^{\kappa}=\nm[G_{\mathbb A}]$ and $W_2^{\kappa}=W_1^{\kappa}[G_{\mathbb B}]$ are
-    the two models denoted by $W_1,W_2$ in the proof of Lemma 5.10.
-    The global $W_\gamma$ denotes $\nm[G][H\restriction\gamma]$.
+    The forcings $\mathbb A$ and $\mathbb B$ are chosen for the fixed $\kappa$
+    as in the proof of Lemma 5.10. Write $W_{<\gamma}=\nm[G][H\restriction\gamma]$
+    for the extension before coordinate $\gamma$.
     Let $\alpha=\alpha(\kappa)$ be least in $\{-1\}\cup\ord$ with
     $\kappa<\kappa_{\alpha+1}$. In $\nm$, $\Theta_{X_\infty}=\kappa_{\alpha+1}$,
     and $\omega_1$ is supercompact, providing a measure $\mu$ on $Z$.
-    For $\kappa=\omega_1$, $\alpha=\beta=-1$ and $X_\infty=\R$. The initial
+    For $\kappa=\omega_1$, $\alpha=\beta=-1$ and $X_\infty=\omega^\omega=\R$ in $\nm$. The initial
     collapse wellorders the reals and coordinate 0 completes the construction.
-    For higher regulars the unique $\beta$ is determined by
+    For higher regulars choose the unique $\beta$ with
+    $\eta_\beta\leq\kappa<\eta_{\beta+1}$. Then $W_2=W_{<\beta+2}$.
+    Equivalently,
     $\kappa=\eta_\beta$ for $\beta=0$ or successor, and
     $\kappa=(\eta_\beta^+)^W$ for $\beta$ a nonzero limit.
     The forcing $\mathbb A$ includes the first factor of coordinate $\beta+1$
     and $\mathbb B$ is its second factor. The first factor is trivial except
     immediately above a nonzero limit. For $\kappa=\aleph_{\omega+1}^W$
     the two factors at coordinate $\omega+1$ supply the two enumerations.
-    In $W_1^{\kappa}$, $\dc_\kappa$ holds. The enumeration in $W_2^{\kappa}$ has all its
-    proper initial segments in $W_1^{\kappa}$. These are the inputs to the lift.}
+    In $W_1$, $\dc_\kappa$ holds. The enumeration in $W_2$ has all its
+    proper initial segments in $W_1$. These are the inputs to the lift.}
 \end{frame}
 
 \begin{frame}[c]{The first regular cardinal after a limit}
@@ -2000,72 +2108,76 @@
 
     \draw[ipmaccent!55,densely dotted,line width=.6pt] (2.14,1.32)--(3.75,1.32);
     \fill[ipmclubblue] (3.75,1.32) circle[radius=1.8pt];
-    \node[stage,text=ipmclubblue] at (4.08,1.32) {$W_1^\kappa$};
+    \node[stage,text=ipmclubblue] at (4.08,1.32) {$W_1$};
     \node[result] at (4.08,.88) {$|X_\infty|=\kappa$};
     \begin{scope}[visible on=<2->]
       \draw[black!40,densely dotted,line width=.6pt] (1.50,2.64)--(3.75,2.64);
       \draw[->,black!55,line width=.65pt] (3.75,1.46)--(3.75,2.46);
       \fill[ipmaccent!14] (3.75,2.64) circle[radius=5.1pt];
       \fill[ipmaccent] (3.75,2.64) circle[radius=2.2pt];
-      \node[stage,text=ipmaccent] at (4.08,2.64) {$W_2^\kappa=W_{\omega+2}$};
+      \node[stage,text=ipmaccent] at (4.08,2.64) {$W_2=W_{<\omega+2}$};
       \node[result] at (4.08,2.20)
         {$\kappa_{\omega+1}\twoheadrightarrow\mathcal P(X_\infty)^{\nm}$};
     \end{scope}
   \end{tikzpicture}
   \end{center}
 
-  \uncover<2->{After both factors, $\mathcal I$ on $Z$ belongs to $W_{\omega+2}$.}
+  \uncover<2->{After both factors, $\mathcal I$ on $Z$ belongs to $W_{<\omega+2}$.}
   \note{See M.--Sargsyan, Section 5, Steps 2 and 3. Here $\alpha=\beta=\omega$,
     so $\eta_\omega=\kappa_\omega$ and $\eta_{\omega+1}=\kappa_{\omega+1}$.
     In $W$, these heights are $\aleph_\omega$ and $\aleph_{\omega+2}$.
     The limit height is singular, and its successor $\kappa$ is the only
     regular cardinal between them. The iterand at $\omega$ is trivial,
-    so $W_\omega=W_{\omega+1}$. The first factor at $\omega+1$ enumerates
-    $\mathcal P(\Nh_\omega)^{\nm}$. In $W_1^\kappa$ the extension of
+    so $W_{<\omega}=W_{<\omega+1}$. The first factor at $\omega+1$ enumerates
+    $\mathcal P(\Nh_\omega)^{\nm}$. In $W_1$ the extension of
     $\Nh_{\omega+1}$ has Choice and largest cardinal $\kappa$, so it has an
     injection from $X_\infty$ into $\kappa$. The ground surjection
     $X_\infty\twoheadrightarrow\kappa$ gives the lower bound.
-    Thus $|X_\infty|=\kappa$ in $W_1^\kappa$.
+    Thus $|X_\infty|=\kappa$ in $W_1$.
     The second factor enumerates $\Nh_{\omega+1}$,
     which contains the ground subsets of $X_\infty$. This gives the
     enumeration needed to lift the embedding in the collapse extension
-    of $W_2^\kappa$. The ideal itself belongs to $W_2^\kappa$.}
+    of $W_2$. The ideal itself belongs to $W_2$.}
 \end{frame}
 
 \begin{frame}[c]{Why does the intermediate stage suffice?}
-  Fix a bijection $b:\kappa\to Z$ in $W_2^\kappa$. Take any $F:Z\to\ord$ in $W$.
+  Fix a bijection $b:\kappa\to Z$ in $W_2$. Take any $F:Z\to\ord$ in $W$.
   \begin{center}
     \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={inner sep=3pt},
         passage/.style={->,line width=.75pt}]
-      \node[text=ipmaccent] at (0,2.05) {$W_2^\kappa$};
+      \node[text=ipmaccent] at (0,2.05) {$W_2$};
       \node at (8,2.05) {$W$};
       \draw[black!20] (-1.9,1.74)--(1.9,1.74) (6.1,1.74)--(9.9,1.74);
-      \node (decoded) at (0,1.23) {$F=H\circ b^{-1}$};
       \node (given) at (8,1.23) {$F:Z\to\ord$};
-      \node (coded) at (8,0) {$H=F\circ b$};
-      \node[text=ipmaccent] (ground) at (0,0) {$H:\kappa\to\ord$};
-      \draw[passage,ipmclubblue] (given)--(coded);
-      \draw[passage,ipmaccent] (coded)--node[midway,above,font=\small]
-        {no new $\kappa$-sequences of ordinals} (ground);
-      \draw[passage,ipmaccent] (ground)--(decoded);
+      \begin{scope}[visible on=<2->]
+        \node (decoded) at (0,1.23) {$F=c\circ b^{-1}$};
+        \node (coded) at (8,0) {$c=F\circ b$};
+        \node[text=ipmaccent] (ground) at (0,0) {$c:\kappa\to\ord$};
+        \draw[passage,ipmclubblue] (given)--(coded);
+        \draw[passage,ipmaccent] (coded)--node[midway,above,font=\small]
+          {no new $\kappa$-sequences of ordinals} (ground);
+        \draw[passage,ipmaccent] (ground)--(decoded);
+      \end{scope}
     \end{tikzpicture}
   \end{center}
-  The subsets of $Z$ and the ordinal representatives are the same in both models.
+  \pause[3]
+  Both models have the same subsets of $Z$ and ordinal-valued functions on $Z$.
   Thus $\mathcal I$ is still $\kappa$-dense and precipitous in $W$.
 
   \smallskip
+  \pause
   In $W$, a bijection $X_\infty\longleftrightarrow\kappa^\omega$ carries
   $\mathcal I$ on $Z$ to $\mathcal I_\kappa$ on $\mathcal P_{\omega_1}(\kappa^\omega)$.
-  \note{In $W_2^{\kappa}$ we have $\dc_{\kappa_{\alpha+1}}$ and the tail is
-    ${<}(\kappa_{\alpha+1}^{+})^{W_2^{\kappa}}$-closed. This gives the claimed
+  \note{In $W_2$ we have $\dc_{\kappa_{\alpha+1}}$ and the tail is
+    ${<}(\kappa_{\alpha+1}^{+})^{W_2}$-closed. This gives the claimed
     preservation of ordinal sequences. Enumerate $Z$ in $\kappa$ steps
-    to see that $W$ and $W_2^{\kappa}$ have the same subsets and ordinal-valued
+    to see that $W$ and $W_2$ have the same subsets and ordinal-valued
     functions on $Z$. The same positive sets still form the same quotient,
     and ordinal covering ensures that every generic ultrapower ordinal class
     is represented over $\nm$. Computing its order via $\mu$ proves
     well-foundedness. The full generic embedding is the ultrapower of $W$.
     In $W$, both $X_\infty$ and $\kappa^\omega$ have cardinality $\kappa$.
-    A bijection $b$ between them induces $z\mapsto b[z]$ on countable subsets.
+    A bijection $t:X_\infty\to\kappa^\omega$ induces $z\mapsto t[z]$ on countable subsets.
     Transport along this induced bijection preserves fineness and normality.
     Transporting the whole domain onto $\kappa$ then gives $\mathcal I'_\kappa$.
     See Section 5, proof of Lemma 5.10.}
@@ -2075,8 +2187,8 @@
 
 \begin{frame}[c]{From $\mu$ to the generic ultrafilter $\mu/g$}
   In $\nm$, fix a supercompactness measure $\mu$ on $Z$.
-  To build $\mathcal I$ in $W_2^\kappa$, we use $\mu$ to obtain an embedding we can lift.
-  Put $D=(X_\infty^\omega)^{\nm}$ and let $g\subseteq\col{\omega}{X_\infty}$ be $\nm$-generic.
+  To build $\mathcal I$ in $W_2$, we use $\mu$ to obtain an embedding we can lift.
+  Put $D=(X_\infty^\omega)^{\nm}$.
 
   \smallskip
   \begin{columns}[c,onlytextwidth]
@@ -2123,7 +2235,8 @@
       \]
     \end{column}
   \end{columns}
-  \uncover<2->{For ground sets $A\subseteq D$, the ultrafilter is given by
+  \uncover<2->{Let $g\subseteq\col{\omega}{X_\infty}$ be $\nm$-generic.
+    For ground sets $A\subseteq D$, define $\mu/g$ by
     \[
       A\in\mu/g\quad\Longleftrightarrow\quad
       A\text{ is weakly comeager below some }p\in g .
@@ -2183,8 +2296,10 @@
 \end{frame}
 
 \begin{frame}[c]{Choosing a witness for \L o\'s's theorem}
-  Suppose $R\subseteq D\times a$ is a relation in $\nm$ and
-  $\dom{R}\in\mu/g$.
+  For this measure, our inner model analysis proves \emph{$\mu$-uniformization} in $\nm$.
+
+  If $R\subseteq D\times a$ has weakly comeager domain below $p$, it has a partial
+  selector $h\subseteq R$ with weakly comeager domain below some $q\leq p$.
   \smallskip
   \begin{columns}[c,onlytextwidth]
     \begin{column}{.44\textwidth}
@@ -2217,9 +2332,9 @@
       \[
         R_f=\{y\in a:(f,y)\in R\}.
       \]
-      \uncover<2->{\emph{$\mu$-uniformization} gives a selector $h\in\nm$ with
+      \uncover<2->{If $\dom{R}\in\mu/g$, genericity gives
         \[
-          h\subseteq R,\qquad \dom{h}\in\mu/g.
+          q\in g,\qquad \dom{h}\in\mu/g.
         \]
         Its ultrapower class supplies the witness.}
     \end{column}
@@ -2233,8 +2348,8 @@
     Choosing one in $g$ gives the displayed conclusion. Extend $h$ by
     $\emptyset$ to all of $D$ before taking its class. The inner model
     analysis supplies this uniformization for the supports we use.
-    See Proposition 3.20, Section 6.1 for $X_\infty=\R$, and Corollary 6.8
-    for the ordinal-indexed supports.}
+    See Definition 3.8 and Proposition 3.20, Section 6.1 for $X_\infty=\R$,
+    and Corollary 6.8 for the ordinal-indexed supports.}
 \end{frame}
 
 \begin{frame}[c]{The image of $\omega_1^{\nm}$}
@@ -2275,15 +2390,15 @@
 \section{From the embedding to the ideal}
 
 \begin{frame}[c]{Which embedding do we lift?}
-  Over $W_2^{\kappa}$, force with $\mathbb C=\col{\omega}{X_\infty}$. The generic $g$
-  and $G_{\mathbb A}$ together code an $\nm$-generic $g^*\subseteq\mathbb C$.
+  Let $K\subseteq\mathbb C=\col{\omega}{X_\infty}$ be $W_2$-generic.
+  Together, $G_{\mathbb A}$ and $K$ code an $\nm$-generic $g^*\subseteq\mathbb C$.
 
   \begin{center}
   \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
       every node/.style={inner sep=3pt},map/.style={->,line width=.8pt}]
     \node (N) at (0,0) {$\nm$};
     \node (M) at (5.9,0) {$M_{g^*}$};
-    \node (U) at (0,1.56) {$W_1^{\kappa}=\nm[G_{\mathbb A}]$};
+    \node (U) at (0,1.56) {$W_1=\nm[G_{\mathbb A}]$};
     \draw[map,black!52] (N) -- (U);
     \draw[map,ipmclubblue] (N) -- node[below] {$i=i_{\mu/g^*}$} (M);
     \begin{scope}[visible on=<2->]
@@ -2294,27 +2409,27 @@
     \end{scope}
   \end{tikzpicture}
   \end{center}
-  \uncover<2->{The enumeration of $\mathcal P(X_\infty)^{\nm}$ in $W_2^{\kappa}$ lets us meet
+  \uncover<2->{The enumeration of $\mathcal P(X_\infty)^{\nm}$ in $W_2$ lets us meet
     the target's dense sets.}
-  \note{Proposition 4.2. The diagram is constructed in $W_2^{\kappa}[g]$.
+  \note{Proposition 4.2. The diagram is constructed in $W_2[K]$.
     Because $\nm$ has a surjection from $X_\infty$ onto $\mathbb A$, absorption
-    gives $\nm[g^*]=\nm[G_{\mathbb A}][g]$. The first stage wellorders
-    $X_\infty$ and supplies $\dc_{\kappa}$. In $W_2^{\kappa}$ there is an enumeration
+    gives $\nm[g^*]=\nm[G_{\mathbb A}][K]$. The first stage wellorders
+    $X_\infty$ and supplies $\dc_{\kappa}$. In $W_2$ there is an enumeration
     of the ground subsets of $X_\infty$ of length $\Theta_{X_\infty}^{\nm}$, with every
-    proper initial segment in $W_1^{\kappa}$. It yields an enumeration of the dense
+    proper initial segment in $W_1$. It yields an enumeration of the dense
     sets for $i(\mathbb A)$ in the target. Countable closure gives a master
     condition and lower bounds along the construction of $G_{\mathbb A}^*$.
     The lifting criterion gives the top arrow.}
 \end{frame}
 
 \begin{frame}[c]{The range gives the seed}
-  Let $e=\bigcup g^*$, and let $r(f)=\rang{f}$ for $f\in (X_\infty^\omega)^{\nm}$.
+  Let $e=\bigcup g^*$. Recall the range map $r:D\to Z$, $r(f)=\rang{f}$.
   \begin{center}
   \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
       every node/.style={inner sep=2pt},
       image arrow/.style={->,ipmclubblue,line width=.7pt}]
     \node[anchor=east] at (-1.10,1.30) {$e$};
-    \node[anchor=east] at (-1.10,0) {$[\id]_{\mu/g^*}$};
+    \node[anchor=east] at (-1.10,0) {$[\id_D]_{\mu/g^*}$};
     \path[draw=ipmaccent!65,fill=ipmaccent!5,rounded corners=10pt]
       (-.94,-.35) rectangle (7.00,.35);
     \foreach \x/\k in {0/0,2/1,5.08/n}{
@@ -2333,137 +2448,65 @@
   \[
        {\color{ipmaccent}s}=[r]_{\mu/g^*}=i^*[X_\infty].
   \]
-  \note{Lemma 4.7. Here $\id$ is the identity on the ground set
-    $(X_\infty^\omega)^{\nm}$. For each $n$, the stem $e\restriction(n+1)$ decides
-    the $n$th coordinate, so $[\id]_{\mu/g^*}(n)=i^*(e(n))$.
+  \note{Lemma 4.7. Here $\id_D$ is the identity on $D=(X_\infty^\omega)^{\nm}$. For each $n$, the stem $e\restriction(n+1)$ decides
+    the $n$th coordinate, so $[\id_D]_{\mu/g^*}(n)=i^*(e(n))$.
     Since $e$ enumerates $X_\infty$, the range of this class is exactly the
     pointwise image. The object $s$ belongs to the target of the lift.}
 \end{frame}
 
-\begin{frame}[c]{The ideal is already in $W_2^{\kappa}$}
-  Every $A\subseteq Z$ in $W_2^\kappa$ already belongs to $W_1^\kappa$, the domain of $i^*$. Put
+\begin{frame}[c]{The ideal is already in $W_2$}
+  Every $A\subseteq Z$ in $W_2$ lies in the domain $W_1$ of $i^*$. Put
   \[
      \Phi(A)=\bigl\|\,{\color{ipmaccent}\dot s}\in\dot i^*(\check A)\,\bigr\|_{\RO(\mathbb C)},
      \qquad \mathcal I=\ker\Phi .
   \]
-  \begin{center}
-  \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+  {\centering
+  \begin{tikzpicture}[x=1cm,y=.80cm,>=Stealth,
       every node/.style={inner sep=3pt},map/.style={->,line width=.8pt}]
     \node (P) at (0,1.14) {$\mathcal P(Z)$};
     \node (B) at (6.2,1.14) {$\RO(\mathbb C)$};
     \node (Q) at (3.1,-.38) {$\mathcal P(Z)/\mathcal I$};
     \draw[map,black!62] (P) -- node[above] {$\Phi$} (B);
     \draw[map,black!62] (P.south east) -- node[below left] {$A\mapsto[A]_{\mathcal I}$} (Q.north west);
-    \draw[map,ipmaccent] (Q.north east) -- node[below right] {$\Phi^*$} (B.south west);
+    \draw[map,ipmaccent] (Q.north east) -- node[below right,align=left]
+      {$\Phi^*$\\[-1pt]\footnotesize complete embedding} (B.south west);
   \end{tikzpicture}
-  \end{center}
-  For $A\subseteq Z$ in $\nm$, $\Phi(A)=1$ if $A\in\mu$ and $\Phi(A)=0$ otherwise.
-  \note{All three algebras and both maps in this diagram belong to $W_2^{\kappa}$.
+  \par}
+  \smallskip
+  \begin{overprint}
+    \onslide<1>
+    On the subsets of $Z$ in $\nm$, the dual filter of $\mathcal I$ agrees with $\mu$.
+    The complete embedding $\Phi^*$ gives the quotient a dense set of size at most $\kappa$.
+    \onslide<2>
+    Let $j:W\to M$ be the ideal-generic ultrapower embedding.
+    Its seed $j[X_\infty]$ is countable. Since $|X_\infty|=\kappa$ in $W$,
+    the $\kappa$-dense quotient collapses $\kappa$ to $\omega$. Thus in $W$
+    \[
+      \mathcal P(\kappa)/\mathcal I'_\kappa\cong\RO(\col{\omega}{\kappa}).
+    \]
+  \end{overprint}
+  \note{All three algebras and both maps in this diagram belong to $W_2$.
     The dots abbreviate the collapse names for the seed and the lifted map
     on the relevant sets. The equality of power sets is Remark 4.1.
     For $A\in\mathcal P(Z)^{\nm}$, the range comparison gives
     $r^{-1}(A)\in\mu/g^*$ exactly when $A\in\mu$. Since $s=[r]_{\mu/g^*}$,
-    this decides the seed test for every such $A$.
+    $\Phi(A)=1$ if $A\in\mu$ and $\Phi(A)=0$ otherwise.
     A set belongs to $\mathcal I$ exactly when the collapse forces that its
-    image misses the seed. The homomorphism induced on the quotient is
-    injective. See the construction following Lemma 4.7.}
+    image misses the seed. Corollary 4.13 gives the complete embedding
+    $\Phi^*$ and $\kappa$-density. In $W$, fineness and normality give
+    joins of size at most $\kappa$ by diagonal unions. Density bounds
+    antichains by $\kappa$, so the quotient is complete.
+    For the ultrapower $j$ by the ideal-generic ultrafilter, the identity
+    class $j[X_\infty]$ belongs to $j(Z)$ and is countable in the target.
+    As $|X_\infty|=\kappa$ in $W$, this makes $\kappa$ countable.
+    Since smaller forcing would preserve the regular cardinal $\kappa$,
+    a dense suborder has size $\kappa$. Its completion is
+    $\RO(\col{\omega}{\kappa})$ by Jech, \emph{Set Theory}, Lemma 26.7.
+    Transport the ideal to $\kappa$.}
 \end{frame}
-
-\begin{frame}[c]{Diagonal unions at the seed}
-  For a family $\langle A_x:x\in X_\infty\rangle$ in $W_2^{\kappa}$, let
-  \[
-    A=\nabla_{x\in X_\infty} A_x=\{z\in Z:\exists x\in z\ (z\in A_x)\}.
-  \]
-  \begin{columns}[c,onlytextwidth]
-    \begin{column}{.47\textwidth}
-      \centering
-      \begin{tikzpicture}[x=1cm,y=1cm,every node/.style={inner sep=2pt,font=\small}]
-        \path[fill=ipmclubblue!4,draw=ipmclubblue!62,line width=.7pt]
-          (4.38,0) ellipse[x radius=1.06,y radius=.65];
-        \node[above,text=ipmclubblue] at (4.38,.69) {$i^*(A_x)$};
-        \draw[black!43,densely dotted] (.34,.58) -- (4.02,0) -- (.34,-.58);
-        \path[fill=ipmaccent!5,draw=ipmaccent!70,line width=.75pt]
-          (0,0) ellipse[x radius=1.13,y radius=.63];
-        \node[above,text=ipmaccent] at (0,.69) {$s=i^*[X_\infty]$};
-        \foreach \x/\y in {-.61/.28,-.50/-.25,.52/.30,.55/-.27}{
-          \fill[ipmaccent!62] (\x,\y) circle[radius=1.35pt];}
-        \fill[ipmaccent] (-.49,.02) circle[radius=2.05pt];
-        \node[anchor=west,text=ipmaccent] at (-.42,.02) {$i^*(x)$};
-        \fill[ipmaccent] (4.02,0) circle[radius=2.3pt];
-        \node[anchor=west,text=ipmaccent] at (4.12,0) {$s$};
-        \foreach \x/\y in {4.42/.34,4.76/-.22}{
-          \fill[ipmclubblue!60] (\x,\y) circle[radius=1.35pt];}
-      \end{tikzpicture}
-    \end{column}
-    \begin{column}{.52\textwidth}
-      At the seed, every witness is some $i^*(x)$.
-      \[
-        s\in i^*(A)\iff \exists x\in X_\infty\; s\in i^*(A_x).
-      \]
-    \end{column}
-  \end{columns}
-  \smallskip
-  \uncover<2->{
-    {\color{ipmaccent}\href{https://arxiv.org/html/2611.28226v1\#S4}{Lemma 4.8.}}
-    $\Phi^*$ is $\lambda$-complete, where $\lambda=|X_\infty|^{W_1^{\kappa}}=\kappa$.
-    \[
-      \Phi^*\bigl([A]_{\mathcal I}\bigr)
-       =\bigvee_{x\in X_\infty}\Phi^*\bigl([A_x]_{\mathcal I}\bigr).
-    \]
-    Diagonal unions of null sets are null, so $\mathcal I$ is normal.}
-  \note{Section 4 writes $\lambda=|X_\infty|^{W_1^{\kappa}}$, which equals the chosen
-    regular $\kappa$ when applying the lemma to the iteration. The entire
-    $X_\infty$-indexed family is coded by a subset of $X_\infty\times Z$,
-    which has size $\kappa$ in $W_1^{\kappa}$. By $\dc_\kappa$ there and
-    the $<\kappa^+$-closure of $\mathbb B$, this code already belongs
-    to $W_1^{\kappa}$. Thus $i^*$ applies to the family itself (Remark 4.1). Taking Boolean values
-    of the displayed equivalence gives the diagonal-join formula. The
-    left side is the image of the class of the diagonal union, which is the
-    join of the classes in the quotient. This realizes the quotient for the
-    chosen $\kappa$ inside the collapse algebra in $W_2^{\kappa}$.
-    The tail preservation described at the outset carries the ideal to $W$.}
-\end{frame}
-
 
 \appendix
 \section{Appendix}
-
-\begin{frame}[c]{What reflects to the next level?}
-  Let $Y=\Nh_\alpha$, where $\alpha$ is zero or a successor, and let $X$
-  be a maximal cardinality of $Y$. For a transitive $X$-closed structure $U$
-  with $Y,a\in U$, reflection gives a transitive $X$-closed hull $\bar U\in\Nh_{\alpha+1}$.
-  \begin{center}
-  \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={inner sep=2pt}]
-    \path[fill=ipmclubblue!5,draw=ipmclubblue!65,line width=.7pt]
-      (0,0) ellipse[x radius=1.38,y radius=.77];
-    \path[fill=black!2,draw=black!48,line width=.7pt]
-      (6.2,0) ellipse[x radius=1.51,y radius=.92];
-    \node[anchor=south,text=ipmclubblue] (hull) at (0,1.03)
-      {$\bar U$};
-    \node[anchor=south] (target) at (6.2,1.03) {$U$};
-    \draw[->,black!75,line width=.8pt] (hull.east) --
-      node[above] {$\pi$ elementary} (target.west);
-    \foreach \x/\pointlabel in {0/{\bar a},6.2/{a}}{
-      \fill[ipmaccent] (\x,.23) circle[radius=2.1pt];
-      \node[above,text=ipmaccent] at (\x,.25) {$\pointlabel$};
-      \fill[black!65] (\x,-.29) circle[radius=1.8pt];
-      \node[below] at (\x,-.31) {$b$};
-    }
-    \draw[->,ipmaccent,line width=.75pt] (.16,.23) -- (6.04,.23);
-    \draw[->,black!53,line width=.65pt] (.16,-.29) -- (6.04,-.29);
-  \end{tikzpicture}
-  \end{center}
-  $\pi(\bar a)=a$, and $\pi(b)=b$ for every $b\in X\cup Y\cup\{X,Y\}$.
-  \note{An $X$-closed structure $U$ contains $X\cup\{X\}\cup U^X$.
-    A maximal cardinality of $Y$ is an $X\in Y$ for which every nonempty
-    member of $Y$ is a surjective image of $X$ by a map in $Y$.
-    Basic Nairian theory adds Harmony and Reflection to ZF.
-    Harmony says that each level is full and hierarchical. If it has a
-    maximal cardinality, it is also strongly regular. See
-    \href{https://arxiv.org/html/2611.28226v1\#S2.SS4}{M.--Sargsyan, Section 2.4}.
-    The BLS hod analysis supplies closed hulls via comparison of iterates,
-    as in \href{https://arxiv.org/html/2602.13077v1\#S18}{BLS II, Theorem 18.1}.}
-\end{frame}
 
 \begin{frame}[c]{The heights after a limit}
   Let $\delta$ be a nonzero limit ordinal. Fix $0<n<\omega$ and set
@@ -2488,9 +2531,9 @@
 \end{frame}
 
 \begin{frame}[c]{The $\omega_2$ coordinate}
-  In $\nm$, $\omega_1$ is supercompact. Fix a supercompactness measure $\mu$ on
+  In $\nm$, $\omega_1$ is supercompact. Fix a supercompactness measure $\mu$ there on $Z$, where
   \[
-     Z=\mathcal P_{\omega_1}(S)^{\nm},\qquad S=(\kappa_0^\omega)^{\nm} .
+     X_\infty=(\kappa_0^\omega)^{\nm},\qquad Z=\mathcal P_{\omega_1}(X_\infty)^{\nm}.
   \]
   \begin{center}
   \begin{tikzpicture}[x=1cm,y=.9cm,>=Stealth]
@@ -2503,8 +2546,8 @@
       \node[anchor=east] at (-.60,\y) {$\k$};
       \node[anchor=west] at (.55,\y) {$\omega_{\w}$};
     }
-    \node<1>[anchor=west] at (2.45,1.10) {$W_1$ has a bijection $S\longleftrightarrow\kappa_0$};
-    \node<1>[anchor=west] at (2.45,2.15) {$W_2$ enumerates $\mathcal P(S)^{\nm}$};
+    \node<1>[anchor=west] at (2.45,1.10) {$W_{<1}$ has a bijection $X_\infty\longleftrightarrow\kappa_0$};
+    \node<1>[anchor=west] at (2.45,2.15) {$W_{<2}$ enumerates $\mathcal P(X_\infty)^{\nm}$};
     \draw<2>[->,ipmaccent,line width=1.05pt] (1.45,.05)
       .. controls (2.73,.14) and (2.73,2.06) .. (1.45,2.15);
     \node<2>[anchor=west,text=ipmaccent] at (2.63,1.10)
@@ -2516,15 +2559,15 @@
     \only<2>{The quotient by an $\omega_2^W$-dense ideal on $Z$ adds $j$ with
       $\crit(j)=\omega_1^W$ and $j(\omega_1^W)=\omega_3^W$.}
   \end{overlayarea}
-  \note{The ground measure exists by BLS II, Theorem 1.3. In $W_1$, the first
-    ordinary coordinate yields a well-ordering of $S$ of order type $\kappa_0$.
-    The second coordinate enumerates all the ground subsets of $S$.
-    The ideal is constructed already in $W_2$ and survives the tail. The
+  \note{The ground measure exists by BLS II, Theorem 1.3. In $W_{<1}$, the first
+    ordinary coordinate yields a well-ordering of $X_\infty$ of order type $\kappa_0$.
+    The second coordinate enumerates all the ground subsets of $X_\infty$.
+    The ideal is constructed already in $W_{<2}$ and survives the tail. The
     cardinals on the right are those of $W$. In the quotient extension,
     $M$ is closed under countable sequences. The image of $\omega_1$ is
-    $\kappa_1=\Theta_S^{\nm}$, first computed from the ground measure.
+    $\kappa_1=\Theta_{X_\infty}^{\nm}$, first computed from the ground measure.
     The range comparison gives agreement on ordinals (Lemma 3.17).
-    With $\mu$-uniformization and the regularity of $\Theta_S$,
+    With $\mu$-uniformization and the regularity of $\Theta_{X_\infty}$,
     Theorem 3.22 computes the image, as in Theorem 7.1.}
 \end{frame}
 
