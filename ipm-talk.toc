@@ -1,0 +1,10 @@
+\beamer@sectionintoc {1}{Square and reflection}{11}{0}{1}
+\beamer@sectionintoc {2}{Forcing axioms}{16}{0}{2}
+\beamer@sectionintoc {3}{Nairian models}{18}{0}{3}
+\beamer@sectionintoc {4}{Dense ideals from the iteration}{19}{0}{4}
+\beamer@sectionintoc {5}{The Nairian ground}{23}{0}{5}
+\beamer@sectionintoc {6}{Forcing Choice}{29}{0}{6}
+\beamer@sectionintoc {7}{The generic ultrapower}{37}{0}{7}
+\beamer@sectionintoc {8}{Lifting the embedding}{43}{0}{8}
+\beamer@sectionintoc {9}{All uncountable regular cardinals}{50}{0}{9}
+\beamer@sectionintoc {10}{Appendix}{52}{1}{10}

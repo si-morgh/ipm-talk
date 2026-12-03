@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.25)  2 DEC 2026 22:28
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.25)  3 DEC 2026 07:41
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -966,8 +966,7 @@ Package: ocgbase 2024/09/15 v0.24 support package for ocgx2.sty
 \@anim@@resizeflags=\count403
 )
 \slidemargin=\skip70
-
-No file ipm-talk.aux.
+ (./ipm-talk.aux)
 \openout1 = `ipm-talk.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 282.
@@ -990,6 +989,7 @@ LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 282.
 LaTeX Font Info:    ... okay on input line 282.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 282.
 LaTeX Font Info:    ... okay on input line 282.
+
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
 *geometry* verbose mode - [ preamble ] result:
@@ -1025,13 +1025,11 @@ LaTeX Font Info:    ... okay on input line 282.
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 Package hyperref Info: Link coloring OFF on input line 282.
+(./ipm-talk.out) (./ipm-talk.out)
 \@outlinefile=\write5
 \openout5 = `ipm-talk.out'.
 
-
-Package hyperref Warning: Rerun to get /PageLabels entry.
-
-(/usr/local/texlive/2026/texmf-dist/tex/latex/translator/translator-basic-dictionary-English.dict
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/translator/translator-basic-dictionary-English.dict
 Dictionary: translator-basic-dictionary, Language: English 
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/translator/translator-bibliography-dictionary-English.dict
 Dictionary: translator-bibliography-dictionary, Language: English 
@@ -1302,28 +1300,156 @@ LaTeX Font Info:    Font shape `TU/Concrete-Math.otf(3)/m/n' will be
 
 ] [9
 
-])
-! Incomplete \ifx; all text was ignored after line 4144.
-<inserted text> 
-                \fi 
-<*> ...rahmanmohammadpour/Github/ipm-talk/ipm-talk
-                                                  
-The file ended while I was skipping conditional text.
-This kind of error happens when you say `\if...' and forget
-the matching `\fi'. I've inserted a `\fi'; this might work.
+] [10
 
-! Emergency stop.
-<*> ...rahmanmohammadpour/Github/ipm-talk/ipm-talk
-                                                  
-*** (job aborted, no legal \end found)
+] [11
 
- 
+] [12
+
+] [13
+
+] [14
+
+] [15
+
+]
+LaTeX Font Info:    Font shape `TU/Concrete-Math.otf(2)/m/n' will be
+(Font)              scaled to size 12.00128pt on input line 4280.
+LaTeX Font Info:    Font shape `TU/Concrete-Math.otf(2)/m/n' will be
+(Font)              scaled to size 8.00085pt on input line 4280.
+LaTeX Font Info:    Font shape `TU/Concrete-Math.otf(3)/m/n' will be
+(Font)              scaled to size 11.99872pt on input line 4280.
+LaTeX Font Info:    Font shape `TU/Concrete-Math.otf(3)/m/n' will be
+(Font)              scaled to size 7.99915pt on input line 4280.
+ [16
+
+] [17
+
+] [18
+
+] [19
+
+] [20
+
+] [21
+
+] [22
+
+] [23
+
+] [24
+
+] [25
+
+] [26
+
+] [27
+
+] [28
+
+] [29
+
+] [30
+
+] [31
+
+] [32
+
+] [33
+
+] [34
+
+] [35
+
+] [36
+
+] [37
+
+] [38
+
+] [39
+
+] [40
+
+] [41
+
+] [42
+
+] [43
+
+] [44
+
+] [45
+
+] [46
+
+] [47
+
+] [48
+
+] [49
+
+] [50
+
+] [51
+
+] [52
+
+] [53
+
+] [54
+
+] [55
+
+] [56
+
+] [57
+
+] [58
+
+] [59
+
+] [60
+
+]
+\tf@nav=\write6
+\openout6 = `ipm-talk.nav'.
+
+\tf@toc=\write7
+\openout7 = `ipm-talk.toc'.
+
+\tf@snm=\write8
+\openout8 = `ipm-talk.snm'.
+
+ [61] (./ipm-talk.aux)
+ ***********
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-16>
+ ***********
+
+
+LaTeX Font Warning: Size substitutions with differences
+(Font)              up to 1.98875pt have occurred.
+
+
+LaTeX Warning: Temporary extra page added at the end. Rerun to get it removed.
+
+
+Package rerunfilecheck Warning: File `ipm-talk.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `ipm-talk.out':
+(rerunfilecheck)             Before: D41D8CD98F00B204E9800998ECF8427E;0
+(rerunfilecheck)             After:  27D02C4E91CEB1A6D49E08350060C432;1556.
+ ) 
 Here is how much of TeX's memory you used:
- 36039 strings out of 467558
- 743516 string characters out of 5415897
- 2348892 words of memory out of 5000000
- 64741 multiletter control sequences out of 15000+600000
- 640004 words of font info for 144 fonts, out of 8000000 for 9000
+ 36480 strings out of 467558
+ 752978 string characters out of 5415897
+ 2348492 words of memory out of 5000000
+ 65145 multiletter control sequences out of 15000+600000
+ 646014 words of font info for 188 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 128i,15n,123p,480b,966s stack positions out of 10000i,1000n,20000p,200000b,200000s
-Output written on ipm-talk.pdf (9 pages).
+ 128i,24n,123p,480b,1323s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+Output written on ipm-talk.pdf (61 pages).
