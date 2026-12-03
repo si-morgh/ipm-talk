@@ -1,11 +1,11 @@
 # Fdb version 4
-["xdvipdfmx"] 1796292073.17142 "ipm-talk.xdv" "ipm-talk.pdf" "ipm-talk" 1796292074.06872 0
-  "ipm-talk.xdv" 1796292072.98837 1893604 4752de2b5e3d9702eb4074a5fbd44e57 "xelatex"
+["xdvipdfmx"] 1796292498.71699 "ipm-talk.xdv" "ipm-talk.pdf" "ipm-talk" 1796292500.20522 0
+  "ipm-talk.xdv" 1796292498.57331 1893608 696ebb2f61550386908c787b7e610067 "xelatex"
   (generated)
   "ipm-talk.pdf"
   (rewritten before read)
-["xelatex"] 1796292057.45044 "/Users/rahmanmohammadpour/Github/ipm-talk/ipm-talk.tex" "ipm-talk.xdv" "ipm-talk" 1796292074.06563 0
-  "/Users/rahmanmohammadpour/Github/ipm-talk/ipm-talk.tex" 1796291956.1884 280005 29e852f40906abebc03ac9af200fbe5e ""
+["xelatex"] 1796292482.15257 "/Users/rahmanmohammadpour/Github/ipm-talk/ipm-talk.tex" "ipm-talk.xdv" "ipm-talk" 1796292500.20205 0
+  "/Users/rahmanmohammadpour/Github/ipm-talk/ipm-talk.tex" 1796292289.29407 280007 d9819490080dbeb2e53c7689918288bc ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -222,10 +222,10 @@
   "/usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf" 1782667392 43815 bcd8835056a2dfac260166a1c9541261 ""
   "/usr/local/texlive/2026/texmf-var/web2c/xetex/xelatex.fmt" 1795623504 6015996 0dca8ab6005147175478d12f62bf05e8 ""
   "/usr/local/texlive/2026/texmf.cnf" 1795623451.63048 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "ipm-talk.aux" 1796292072.98435 11202 2898362914fc77f7574c05017f741cdf "xelatex"
-  "ipm-talk.nav" 1796292072.98691 5776 47d680edaa7ca959d9ddf7f0b4ed3264 "xelatex"
-  "ipm-talk.out" 1796292072.9865 1671 57d176f85088cf10a11584879463964c "xelatex"
-  "ipm-talk.tex" 1796291956.1884 280005 29e852f40906abebc03ac9af200fbe5e ""
+  "ipm-talk.aux" 1796292498.56934 11202 2898362914fc77f7574c05017f741cdf "xelatex"
+  "ipm-talk.nav" 1796292498.57186 5776 47d680edaa7ca959d9ddf7f0b4ed3264 "xelatex"
+  "ipm-talk.out" 1796292498.57142 1671 57d176f85088cf10a11584879463964c "xelatex"
+  "ipm-talk.tex" 1796292289.29407 280007 d9819490080dbeb2e53c7689918288bc ""
   "output/pdf/zbmath-keyword-frequency-animation.pdf" 1796229936.37615 999933 293d4630fabfd2f70e45298449df256d ""
   "output/pdf/zbmath-keyword-frequency-network.pdf" 1796228080.02409 33278 d2b7e86248ec81835330acba44855611 ""
   "output/pdf/zbmath-keyword-frequency-rings.pdf" 1796228080.02435 8560 6247870e112d980b4ba0c0d258757187 ""
