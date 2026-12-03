@@ -316,7 +316,7 @@
   \setbeamercolor{block body}{fg=black,bg=ipmaccent!5!white}
   \vspace*{-2mm}
   \begin{block}{Theorem (\denseidealsauthors)}
-    Assume $V=L(\pp{\R})\models\Treg+\hpc$.
+    Assume $V=L(\pp{\R})+\Treg+\hpc$.
     Every minimal Nairian model $\nm$ in $V$ has a class forcing extension
     $W\models\zfc+\gch$ in which, for every regular $\kappa\geq\omega_1$,
     there is a uniform, precipitous, and $|\kappa^\omega|$-dense
@@ -1160,8 +1160,9 @@
     The sample comprises 299 distinct records carrying at least two of
     MSC 03E55, 03E57 and 03E60 on 2 December 2026. Of these, 224 have
     indexed keywords. Each keyword contributes at most once per record.
-    Ring boundaries fall at missing counts and minimize the sum of squared
-    deviations from the four class means. On each ring, keywords of each
+    The four rings group keywords by frequency. Their boundaries fall in gaps
+    between observed counts. The frequencies jump from 13 to 16, from 24 to 29,
+    and from 30 to 54. On each ring, keywords of each
     color are evenly spaced in their sector. The innermost dots are large
     cardinals (69 records) and determinacy (54).
     Data from \href{https://api.zbmath.org/docs}{zbMATH Open},
@@ -1390,11 +1391,47 @@
     \mrp \quad \textcolor{black!65}{\Rightarrow} \quad
     \textcolor{ipmaccent}{\neg\square(\theta)}
   \]
-  Every coherent club sequence on $\theta$ has a thread.
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.35\textwidth}
+      \centering
+      \begin{tikzpicture}[x=1.16cm,y=.96cm,
+          every node/.style={inner sep=2pt},line cap=round]
+        \foreach \h/\ordlabel in {1.15/\alpha,2.38/\beta,3.55/\theta}{
+          \draw[black!38,densely dashed,line width=.35pt] (-.25,\h)--(2.42,\h);
+          \node[left] at (-.29,\h) {$\ordlabel$};
+        }
+        \foreach \x/\top/\col/\name in
+            {0/1.15/ipmclubblue/C_\alpha,1.08/2.38/ipmclubblue/C_\beta,2.16/3.55/ipmaccent/C}{
+          \draw[\col!48,line width=.5pt] (\x,.03)--(\x,\top);
+          \node[below,text=\col] at (\x,-.06) {$\name$};
+          \foreach \h in {.08,.47,.77,.96,1.07}
+            \fill[\col] (\x,\h) circle[radius=1.3pt];
+        }
+        \foreach \x/\col in {1.08/ipmclubblue,2.16/ipmaccent}{
+          \foreach \h in {1.15,1.49,1.84,2.09,2.25,2.33}
+            \fill[\col] (\x,\h) circle[radius=1.3pt];
+        }
+        \foreach \h in {2.38,2.77,3.07,3.29,3.43,3.50}
+          \fill[ipmaccent] (2.16,\h) circle[radius=1.3pt];
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{.61\textwidth}
+      Every coherent club sequence on $\theta$ has a thread $\textcolor{ipmaccent}{C}$.
+      \[
+        {\color{ipmaccent}C}\cap\alpha=C_\alpha
+        \qquad(\alpha\in\lim(C)).
+      \]
+      At $\theta=\kappa^+$ this also gives $\neg\square_\kappa$.
+    \end{column}
+  \end{columns}
   \note{\href{https://doi.org/10.1090/conm/031/763902}{Todor\v{c}evi\'c}
     obtained the PFA consequence. \href{https://pi.math.cornell.edu/~justin/Ftp/MRP.pdf}{Moore}
     factors it through mapping reflection. A thread is a club $C\subseteq\theta$ satisfying
-    $C\cap\alpha=C_\alpha$ at every limit point $\alpha$ of $C$.}
+    $C\cap\alpha=C_\alpha$ at every limit point $\alpha$ of $C$.
+    In the sketch, $\alpha$ and $\beta$ are two such limit points.
+    Read across each dashed level to see the same initial segment.
+    Jensen's order-type bound makes a $\square_\kappa$ sequence on $\kappa^+$
+    threadless, so $\square_\kappa$ implies $\square(\kappa^+)$.}
 \end{frame}
 
 \section{Forcing axioms}
@@ -1413,7 +1450,7 @@
   \end{theorem}
   \medskip
   What is the consistency strength of full $\mm$?
-  \note{FMSH, Theorem 5. The Viale\textendash Weiss result is a quasi-equiconsistency
+  \note{Foreman--Magidor--Shelah, Theorem 5. The Viale\textendash Weiss result is a quasi-equiconsistency
     for this class of iterations. For an arbitrary standard iteration under
     the same hypotheses, their conclusion is strong compactness.
     See Definition 5.1 and Corollaries 6.6 and 6.11.}
@@ -1452,15 +1489,16 @@
   \]
   \medskip
   \href{\nairiantwo}{Blue\textendash Larson\textendash Sargsyan II.}
-  One $\zfc$ extension of a minimal Nairian model satisfies
+  A minimal Nairian model has a $\zfc$ extension satisfying
   \[
      \neg\square(\gamma)\qquad\text{for every }\gamma
        \text{ with }\cof{\gamma}>\omega_1.
   \]
   \note{For I, see Theorems 2.7 and 2.9. A Woodin limit of Woodin cardinals
-    gives the consistency bound. Each finite interval allows its own ground.
+    gives the consistency bound. Theorem 2.9 proves the stronger failure
+    of countable-width square on each of the indicated finite intervals.
     For II, see Definition 1.1 and Theorem 1.2 in the parent
-    $V=L(\mathcal P(\R))\models\Treg$. The class iteration following $\Pmax$
+    $V=L(\mathcal P(\R))+\Treg$. The class iteration following $\Pmax$
     gives full Choice. Cofinalities are computed in the final model. Taking
     $\gamma=\kappa^+$ gives the failure of Jensen's square at every
     uncountable cardinal $\kappa$.}
@@ -1469,7 +1507,7 @@
 \section{Dense ideals from the iteration}
 
 \begin{frame}[c]{Dense ideals on $\omega_1$}
-  \href{https://arxiv.org/html/2111.06220v2\#S2}{Woodin}.
+  \href{\denseideals\#S1}{Woodin}.
   Over $L(\mathcal P(\R))$, where $\ad_{\R}$ holds and $\Theta$ is regular,
   two collapses give $\zfc+\ch$ and a normal, $\omega_1$-dense ideal on $\omega_1$.
   \note{In Woodin's two-collapse theorem, the first forcing enumerates
@@ -1480,7 +1518,7 @@
 \end{frame}
 
 \begin{frame}[c]{Woodin's two collapses}
-  Let $V=L(\mathcal P(\mathbb R))\models\Treg$.
+  Assume $V=L(\mathcal P(\mathbb R))+\Treg$.
   \begin{center}
   \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
                         every node/.style={inner sep=3pt}]
@@ -1493,25 +1531,25 @@
   \end{tikzpicture}
   \end{center}
   \medskip
-  In $W$, $\zfc+\ch$ holds and $\omega_1$ carries a normal, uniform,
-  precipitous, $\omega_1$-dense ideal.
+  First wellorder the reals, then enumerate the ground-model sets of reals.
   \note{The second collapse is computed in $V[G]$.
     Woodin's theorem appears in
-    \href{https://arxiv.org/html/2111.06220v2\#S2}{Adolf--Sargsyan--Trang--Wilson--Zeman,
+    \href{https://doi.org/10.1090/jams/1041}{Adolf--Sargsyan--Trang--Wilson--Zeman,
     Section 2.3, Corollary 2.15}, and in the introduction to our paper.
-    The ideal is normal on $\omega_1$ itself.
+    In $W$, $\zfc+\ch$ holds and the ideal on $\omega_1$ is normal,
+    uniform, precipitous, and $\omega_1$-dense.
     This is distinct from the separate density question for
     $\mathcal{NS}_{\omega_1}$.}
 \end{frame}
 
 \begin{frame}[c]{A dense ideal on $\omega_2$}
   \denseidealsauthors.
-  In our extension, there is a uniform, precipitous, $\omega_2$-dense ideal
-  $\mathcal I'_{\omega_2}$ on $\omega_2$ with
+  In our extension, $\omega_2$ carries a uniform precipitous ideal $\mathcal I'_{\omega_2}$ with
   \[
     \mathcal P(\omega_2)/\mathcal I'_{\omega_2}
       \cong \RO(\col{\omega}{\omega_2}).
   \]
+  The positive part of this quotient has a dense subset of size $\omega_2$.
   \note{In our theorem the fine, normal ideal lives on
     $\mathcal P_{\omega_1}(\omega_2^\omega)$.
     A bijection transports it to $\omega_2$.}
@@ -1526,7 +1564,11 @@
     \node (PG) at (4.7,.93) {$\nm[G_{\max}]$};
     \node [visible on=<2->] (CG) at (4.7,-.93) {$\nm[G_{\rm col}]$};
     \node[anchor=west] (SQ) at (8.5,.93) {square failures};
-    \node[anchor=west,text=ipmaccent,visible on=<2->] (ID) at (8.5,-.93) {dense ideals};
+    \node[anchor=south west,font=\footnotesize,text=black!70]
+      at (SQ.north west) {Blue--Larson--Sargsyan};
+    \node[anchor=west,text=ipmaccent,visible on=<2->] (ID) at (8.5,-.93) {dense ideals from $\omega_1$};
+    \node[anchor=south west,font=\footnotesize,text=ipmaccent,visible on=<2->]
+      at (ID.north west) {M.--Sargsyan};
     \draw[forcing arrow,black!65] (N.east) to[out=22,in=180]
       node[op,above,pos=.55] {$\Pmax$} (PG.west);
     \draw[forcing arrow,black!65] (PG) --
@@ -1537,12 +1579,15 @@
       node[op,above] {force Choice} (ID);
   \end{tikzpicture}
   \end{center}
-  \uncover<2->{What happens to the measures witnessing the supercompactness of $\omega_1$?}
+  \uncover<2->{In a minimal Nairian model $\nm$, $\omega_1$ is supercompact.
+    What becomes of its measures after we force Choice?}
   \note{The two rows describe the constructions of BLS II and
     M.--Sargsyan under their respective parent and minimality assumptions.
     Each row uses the Choice iteration computed in its own first extension.
     Our lower row gives $\zfc+\gch$ and dense ideals on every uncountable
-    regular cardinal. We will follow one measure through the first coordinates.}
+    regular cardinal. Under the hypotheses of our theorem, Remark 7.4 also gives
+    these ideals at every regular $\kappa\geq\omega_2$ in the $\Pmax$ construction.
+    For a fixed $\kappa$, we follow its measure to the stage that produces the ideal.}
 \end{frame}
 
 
@@ -1566,19 +1611,26 @@
     \end{column}
     \begin{column}{.45\textwidth}
       \centering
-      \uncover<2->{%
-        \begin{tikzpicture}[x=1cm,y=1cm,line cap=round,
-            every node/.style={anchor=west,inner sep=0pt}]
-          \node at (-.15,3.54) {For a minimal $\nm=\nm_\xi$};
-          \draw[black!48,line width=.65pt] (0,0)--(0,2.85);
-          \draw[black!55] (-.11,0)--(.11,0);
-          \node at (.30,0) {$0$};
-          \draw[ipmclubblue,line width=1pt] (-.15,1.30)--(.18,1.30);
-          \node[text=ipmclubblue] at (.30,1.30) {$\Theta^{\nm}$};
-          \node[font=\small] at (.30,.91) {Solovay cardinal of $V$};
-          \draw[ipmaccent,line width=1pt] (-.15,2.85)--(.18,2.85);
-          \node[text=ipmaccent] at (.30,2.85) {$\xi=\nm\cap\ord\leq\Theta^V$};
-        \end{tikzpicture}}
+      \begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+          every node/.style={inner sep=0pt}]
+        \path[use as bounding box] (-1.30,-.10) rectangle (4.72,3.91);
+        \fill[ipmaccent!10] (0,0)--(-.94,2.68)--(.94,2.68)--cycle;
+        \draw[black!55,line width=.65pt]
+          (-1.14,3.25)--(0,0)--(1.14,3.25);
+        \draw[black!48,densely dotted]
+          (-1.14,3.25)--(-1.28,3.65) (1.14,3.25)--(1.28,3.65);
+        \node at (0,3.62) {$\hod_{I_\xi}$};
+        \draw[ipmaccent,line width=1pt] (-.94,2.68)--(.94,2.68);
+        \draw[ipmaccent!65,densely dotted] (.94,2.68)--(1.33,2.68);
+        \node[anchor=west,text=ipmaccent] at (1.45,2.68) {$\xi\leq\Theta^V$};
+        \node[text=ipmaccent] at (0,1.99) {$\nm_\xi$};
+        \only<2->{%
+          \draw[ipmclubblue,line width=.9pt] (-.40,1.14)--(.40,1.14);
+          \draw[ipmclubblue!75,densely dotted] (.40,1.14)--(1.33,1.14);
+          \node[anchor=west,text=ipmclubblue] at (1.45,1.14) {$\Theta^{\nm}$};
+          \node[anchor=west,font=\small] at (1.45,.75) {Solovay cardinal of $V$};}
+      \end{tikzpicture}
+      \uncover<2->{\par\small For a minimal $\nm=\nm_\xi$.}
     \end{column}
   \end{columns}
   \note{Here $\hpc$ is Hod Pair Capturing and
@@ -1604,25 +1656,28 @@
     \[
        \kappa_{\alpha+1}=\Theta_{\kappa_\alpha^\omega}.
     \]
-    At a limit $\lambda$, take
+    At a nonzero limit $\lambda$, take
     \(\kappa_\lambda=\sup_{\alpha<\lambda}\kappa_\alpha\).
   \end{minipage}\hfill
   \begin{minipage}[c]{.58\textwidth}
     \centering
     \begin{tikzpicture}[x=1cm,y=.96cm,>=Stealth]
       \path[use as bounding box] (-1.35,-.43) rectangle (6.32,4.0);
-      \node[visible on=<2->,anchor=west,inner sep=0pt,text=ipmclubblue] at (.67,3.8) {In $\hod^V$};
-      \draw[black!44,line width=.6pt] (0,0)--(0,1.05) (0,2.1)--(0,3.15);
-      \draw[black!44,densely dotted,line width=.6pt] (0,1.05)--(0,2.1);
+      \node[anchor=east,inner sep=0pt] at (-.29,3.8) {In $\nm$};
+      \node[visible on=<2->,anchor=west,inner sep=0pt,text=ipmclubblue] at (1.14,3.8) {In $\hod^V$};
+      \draw[black!55,line width=.72pt] (0,0)--(0,1.05) (0,2.1)--(0,3.15);
+      \draw[black!55,densely dotted,line width=.72pt] (0,1.05)--(0,2.1);
       \foreach \y/\index/\descr in {
         0/0/{first $\mathord{<}\xi$-strong},
         1.05/1/{next $\mathord{<}\xi$-strong},
         2.1/\lambda/{limit of $\mathord{<}\xi$-strongs},
         3.15/{\lambda+1}/{next $\mathord{<}\xi$-strong}} {
-        \draw[ipmclubblue,line width=.78pt] (-.17,\y)--(.47,\y);
         \node[anchor=east,inner sep=0pt] at (-.29,\y) {$\kappa_{\index}$};
-        \node[visible on=<2->,anchor=west,inner sep=0pt] at (.67,\y) {\descr};
+        \draw<2->[ipmclubblue!57,line width=.60pt] (0,\y)--(.96,\y);
+        \filldraw[ipmclubblue] (0,\y) circle (1.7pt);
+        \node[visible on=<2->,anchor=west,inner sep=0pt] at (1.14,\y) {\descr};
       }
+      \draw[ipmclubblue,fill=white,line width=.85pt] (0,2.1) circle (2.55pt);
     \end{tikzpicture}
   \end{minipage}
   \smallskip
@@ -1632,7 +1687,11 @@
     computed inside the minimal ground. BLS II, Theorem 19.1, identifies
     them with the increasing enumeration of the $\mathord{<}\xi$-strongs of
     $\hod^V$ below $\xi$ and their limits. Here $\lambda$ is a nonzero
-    limit ordinal. The full minimality requirements appear in the appendix.}
+    limit ordinal. For the minimality assumption in our paper, let $\delta$ be
+    the next Solovay cardinal of $V$ above $\Theta^{\nm}$. In $\hod^V$, $\xi$ is
+    both a limit of Woodin cardinals and a limit of $\mathord{<}\delta$-strong
+    cardinals. For $\Theta^{\nm}<\gamma<\xi$, $\nm_\gamma\nmodels\zf$.
+    See M.--Sargsyan, Section 1.}
 \end{frame}
 
 % Fix the ground levels in place while the forcing moves up the picture.
@@ -1642,7 +1701,9 @@
   selected shell/.style={draw=ipmaccent,fill=ipmaccent!12,line width=1.05pt},
   shell guide/.style={black!38,densely dotted,line width=.44pt},
   shell address/.style={inner sep=0pt,anchor=west},
-  ground forcing/.style={text=ipmaccent,inner sep=0pt,font=\small}
+  ground forcing/.style={text=ipmaccent,inner sep=0pt,font=\small},
+  earlier forcing/.style={text=black!57},
+  active address/.style={text=ipmaccent}
 }
 \newcommand{\nairianlevels}[1]{%
   \foreach \level/\levelindex/\widthatlevel/\heightatlevel/\rise/\definition in {
@@ -1656,7 +1717,7 @@
       arc[start angle=180,end angle=0,x radius=\widthatlevel cm,y radius=\rise cm]
       -- cycle;
     \draw[shell guide] (\widthatlevel,\heightatlevel)--(2.28,\heightatlevel);
-    \node[shell address] at (2.40,\heightatlevel)
+    \node[shell address,address \level/.try] at (2.40,\heightatlevel)
       {$\Nh_{\levelindex}\ifnum#1=1 \,=\,\definition\fi$};
   }
   \node[inner sep=0pt,text=black!57] at (0,2.87) {$\vdots$};
@@ -1711,8 +1772,9 @@
        \bar T\in\Nh_{\alpha+1},\qquad \pi\restriction\Nh_\alpha=\id .
   \]
   \medskip
-  Blue, Larson, and Sargsyan use these hulls to force successively stronger
-  instances of Dependent Choice.
+  Blue, Larson, and Sargsyan use these hulls to force $\dc_\kappa$ for
+  successively larger cardinals. Once $\dc_\kappa$ holds for every infinite
+  cardinal $\kappa$, Choice follows.
   \note{The basic Nairian theory is ZF plus Harmony and Reflection.
     Harmony asserts that each level is $H$-like. Each level is full and
     hierarchical. If it has a maximal cardinality, it is also strongly regular.
@@ -1720,7 +1782,10 @@
     is zero or a successor, then
     $\operatorname{Refl}(X,\Nh_\alpha,\Nh_{\alpha+1})$ holds. The hull
     belongs to $\Nh_{\alpha+1}$ and its elementary map fixes the lower
-    level pointwise. See BLS II, Section 7.}
+    level pointwise. In this application each nonzero limit height is singular
+    in $\nm$. After the first collapse, $\Nh_0[G]$ has Choice and is completely
+    ordinal-full in $\nm[G]$. These are the remaining hypotheses of the
+    Choice-forcing theorem. See M.--Sargsyan, Theorem 2.32 and Lemmas 2.43 and 5.2.}
 \end{frame}
 
 \section{Forcing Choice}
@@ -1732,9 +1797,12 @@
       \nairianfigure{
         shell base/.style={alt=<1>{selected shell}{}},
         shell first/.style={alt=<2>{selected shell}{}},
-        shell second/.style={alt=<3>{selected shell}{}}}{
-        \node<1->[ground forcing] at (0,.58) {$\mathbb P$};
-        \node<2->[ground forcing] at (0,1.27) {$\mathbb A_1$};
+        shell second/.style={alt=<3>{selected shell}{}},
+        address base/.style={alt=<1>{active address}{}},
+        address first/.style={alt=<2>{active address}{}},
+        address second/.style={alt=<3>{active address}{}}}{
+        \node[ground forcing,alt=<2->{earlier forcing}{}] at (0,.58) {$\mathbb P$};
+        \node<2->[ground forcing,alt=<3>{earlier forcing}{}] at (0,1.27) {$\mathbb A_1$};
         \node<3>[ground forcing] at (0,1.97) {$\mathbb A_2$};
       }
     \end{column}
@@ -1785,8 +1853,11 @@
       \centering
       \nairianfigure{
         shell limit/.style={alt=<1>{selected shell}{}},
-        shell postlimit/.style={alt=<2->{selected shell}{}}}{
-        \node<2->[ground forcing] at (0,4.02) {$\mathcal P(\Nh_\omega)^{\nm}$};
+        shell postlimit/.style={alt=<3>{selected shell}{}},
+        address limit/.style={alt=<1>{active address}{}},
+        address postlimit/.style={alt=<3>{active address}{}}}{
+        \node<2->[ground forcing,alt=<3>{earlier forcing}{}]
+          at (0,3.98) {$\mathcal P(\Nh_\omega)^{\nm}$};
       }
     \end{column}
     \begin{column}{.54\textwidth}
@@ -1826,7 +1897,7 @@
 \section{Dense ideals in the Choice extension}
 
 \begin{frame}[c]{Dense ideals in the Choice extension}
-  Assume $V=L(\mathcal P(\R))\models\Treg+\hpc$, and let $\nm$ be a minimal Nairian model in $V$.
+  Assume $V=L(\mathcal P(\R))+\Treg+\hpc$, and let $\nm$ be a minimal Nairian model in $V$.
 
   \begin{theorem}[\denseidealsauthors]
     In $W=\nm[G][H]\models\zfc+\gch$, for every uncountable regular $\kappa$,
@@ -1842,7 +1913,7 @@
   \note{The hypotheses include $\ad_{\R}$ and regularity of $\Theta$ in the
     parent. Theorem 7.2 gives $T_{\mathrm{IS}}+\gch$ in this extension.
     For the unprimed ideal on countable subsets, the generic ultrapower
-    $j:W\to M$ satisfies $\crit(j)=\omega_1$, $j[\kappa]\in M$,
+    $j:W\to M$ satisfies $\crit(j)=\omega_1^W$, $j[\kappa]\in M$,
     and $M^\omega\subseteq M$ in the generic extension. GCH gives
     $|\mathcal P_{\omega_1}(\kappa^\omega)|=\kappa$. A bijection transports
     this ideal to the uniform precipitous ideal on $\kappa$ in the display.
@@ -1850,24 +1921,31 @@
 \end{frame}
 
 \begin{frame}[c]{Where does the ideal for $\kappa$ appear?}
-  Fix a regular $\kappa\geq\omega_1$ in $W$. Take the first $\kappa_{\alpha+1}>\kappa$.
-  In $\nm$, put $X_\infty=\kappa_\alpha^\omega$ and $Z=\mathcal P_{\omega_1}(X_\infty)$.
+  Fix a regular $\kappa\geq\omega_1$ in $W$. Take the first $\kappa_{\alpha+1}>\kappa$,
+  with $\kappa_{-1}=\omega$. In $\nm$, put $X_\infty=\kappa_\alpha^\omega$ and
+  $Z=\mathcal P_{\omega_1}(X_\infty)$.
 
   \begin{center}
-  \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={inner sep=2pt},
-        extension/.style={->,black!60,line width=.7pt}]
-    \node (N) at (0,0) {$\nm$};
-    \node (U1) at (3.4,0) {$W_1^{\kappa}$};
-    \node[text=ipmaccent] (U2) at (7.4,0) {$W_2^{\kappa}$};
-    \node (W) at (11.4,0) {$W$};
-    \draw[extension] (N) -- node[above] {$\mathbb A$} (U1);
-    \draw[extension] (U1) -- node[above] {$\mathbb B$} (U2);
-    \draw[extension,densely dashed] (U2) -- node[above] {tail} (W);
-    \node[anchor=north,yshift=-4pt] at (N.south) {$\mu$ on $Z$};
-    \node[anchor=north,yshift=-4pt] at (U1.south) {$|X_\infty|=\kappa$};
-    \node[anchor=north,yshift=-4pt] (enumeration) at (U2.south)
+  \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={inner sep=2pt}]
+    \draw[black!55,line width=.7pt] (0,0)--(7.5,0);
+    \draw[->,black!55,densely dashed,line width=.7pt] (7.5,0)--(11.9,0);
+    \foreach \x/\stage in {0/{\nm},3.45/{W_1^\kappa},11.45/{W}}{
+      \fill[black!65] (\x,0) circle[radius=1.65pt];
+      \node[above=3pt] at (\x,0) {$\stage$};
+    }
+    \fill[ipmaccent!14] (7.5,0) circle[radius=5.1pt];
+    \fill[ipmaccent] (7.5,0) circle[radius=2.2pt];
+    \node[above=3pt,text=ipmaccent] at (7.5,0) {$W_2^\kappa$};
+    \node[above=1pt,font=\small,text=black!65] at (1.72,0) {$\mathbb A$};
+    \node[above=1pt,font=\small,text=black!65] at (5.48,0) {$\mathbb B$};
+    \node[above=1pt,font=\small,text=black!65] at (9.5,0) {tail};
+    \node[below=5pt] at (0,0) {$\mu$ on $Z$};
+    \node[below=5pt] at (3.45,0) {$|X_\infty|=\kappa$};
+    \node[below=5pt,text=ipmaccent] at (7.5,0) {$\mathcal I$ on $Z$};
+    \node[below=5pt,text=ipmaccent] at (11.45,0) {$\mathcal I$ on $Z$};
+    \draw[->,ipmaccent!80,line width=.65pt] (8.18,-.43)--(10.73,-.43);
+    \node[below=17pt,font=\small] at (7.5,0)
       {$\Theta_{X_\infty}^{\nm}\twoheadrightarrow\mathcal P(X_\infty)^{\nm}$};
-    \node[text=ipmaccent,anchor=north,yshift=-3pt] at (enumeration.south) {$\mathcal I_\kappa$ on $Z$};
   \end{tikzpicture}
   \end{center}
   For $\kappa\geq\omega_2$, choose $\beta$ with $\eta_\beta\leq\kappa<\eta_{\beta+1}$.
@@ -1904,35 +1982,39 @@
   At the first limit, take $X_\infty=(\kappa_\omega^\omega)^{\nm}$.
 
   \begin{center}
-  \begin{tikzpicture}[cardinal ladder,
-      factor/.style={anchor=west,inner sep=0pt,font=\small,text=ipmclubblue},
-      column heading/.style={inner sep=0pt,font=\small,text=black!65}]
-    \node[column heading,anchor=east] at (-.28,3.38) {$\Theta$-sequence in $\nm$};
-    \node[column heading,anchor=west] at (.29,3.38) {Cardinals in $W$};
-    \node[column heading,anchor=west] at (3.54,3.38) {Coordinate $\omega+1$};
+  \begin{tikzpicture}[cardinal ladder,>=Stealth,
+      column heading/.style={inner sep=0pt,font=\small,text=black!65},
+      stage/.style={anchor=west,inner sep=0pt}, result/.style={anchor=west,inner sep=0pt,font=\small}]
+    \node[column heading,anchor=east] at (-.30,3.38) {$\Theta$-sequence in $\nm$};
+    \node[column heading,anchor=west] at (.30,3.38) {Cardinals in $W$};
+    \node[column heading,anchor=west] at (4.08,3.38) {Coordinate $\omega+1$};
 
-    \draw[cardinal spine] (0,-.12)--(0,2.52);
-    \draw[cardinal tick] (-.15,0)--(.15,0) (-.15,2.40)--(.15,2.40);
-    \draw[active cardinal tick] (-.15,1.20)--(.15,1.20);
-    \node[cardinal label] at (-.28,0) {$\kappa_\omega$};
-    \node[cardinal label] at (-.28,2.40) {$\kappa_{\omega+1}$};
-    \node[cardinal row] at (.29,0) {$\aleph_\omega^W$ \enspace{\small(singular)}};
-    \node[cardinal row,text=ipmaccent] at (.29,1.20) {$\aleph_{\omega+1}^W=\kappa$};
-    \node[cardinal row] at (.29,2.40) {$\aleph_{\omega+2}^W$};
+    \draw[cardinal spine] (0,-.09)--(0,2.78);
+    \draw[cardinal tick] (-.17,0)--(.17,0) (-.17,2.64)--(.17,2.64);
+    \draw[active cardinal tick] (-.17,1.32)--(.17,1.32);
+    \node[cardinal label] at (-.30,0) {$\kappa_\omega$};
+    \node[cardinal label] at (-.30,2.64) {$\kappa_{\omega+1}$};
+    \node[cardinal row] at (.30,0) {$\aleph_\omega^W$ \enspace{\small(singular)}};
+    \node[cardinal row,text=ipmaccent] at (.30,1.32) {$\aleph_{\omega+1}^W=\kappa$};
+    \node[cardinal row] at (.30,2.64) {$\aleph_{\omega+2}^W$};
 
-    \draw[ipmaccent!65,line width=.6pt] (2.27,1.20)--(3.22,1.20);
-    \node[factor] at (3.54,1.61) {First factor wellorders the support};
-    \node[cardinal row] at (3.54,1.20) {$|X_\infty|=\kappa$ in $W_1^\kappa$};
+    \draw[ipmaccent!55,densely dotted,line width=.6pt] (2.14,1.32)--(3.75,1.32);
+    \fill[ipmclubblue] (3.75,1.32) circle[radius=1.8pt];
+    \node[stage,text=ipmclubblue] at (4.08,1.32) {$W_1^\kappa$};
+    \node[result] at (4.08,.88) {$|X_\infty|=\kappa$};
     \begin{scope}[visible on=<2->]
-      \draw[black!42,line width=.6pt] (2.27,2.40)--(3.22,2.40);
-      \node[factor] at (3.54,2.81) {Second factor enumerates its ground subsets};
-      \node[cardinal row] at (3.54,2.40)
-        {$\kappa_{\omega+1}\twoheadrightarrow\mathcal P(X_\infty)^{\nm}$ in $W_2^\kappa$};
+      \draw[black!40,densely dotted,line width=.6pt] (1.50,2.64)--(3.75,2.64);
+      \draw[->,black!55,line width=.65pt] (3.75,1.46)--(3.75,2.46);
+      \fill[ipmaccent!14] (3.75,2.64) circle[radius=5.1pt];
+      \fill[ipmaccent] (3.75,2.64) circle[radius=2.2pt];
+      \node[stage,text=ipmaccent] at (4.08,2.64) {$W_2^\kappa=W_{\omega+2}$};
+      \node[result] at (4.08,2.20)
+        {$\kappa_{\omega+1}\twoheadrightarrow\mathcal P(X_\infty)^{\nm}$};
     \end{scope}
   \end{tikzpicture}
   \end{center}
 
-  \uncover<2->{We construct $\mathcal I_\kappa$ in $W_2^\kappa=W_{\omega+2}$.}
+  \uncover<2->{After both factors, $\mathcal I$ on $Z$ belongs to $W_{\omega+2}$.}
   \note{See M.--Sargsyan, Section 5, Steps 2 and 3. Here $\alpha=\beta=\omega$,
     so $\eta_\omega=\kappa_\omega$ and $\eta_{\omega+1}=\kappa_{\omega+1}$.
     In $W$, these heights are $\aleph_\omega$ and $\aleph_{\omega+2}$.
@@ -1951,27 +2033,29 @@
 \end{frame}
 
 \begin{frame}[c]{Why does the intermediate stage suffice?}
-  The tail from $W_2^{\kappa}$ to $W$ adds no $\kappa$-sequences of ordinals.
-  \begin{columns}[c,onlytextwidth]
-    \begin{column}{.43\textwidth}
-      \centering
-      \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={inner sep=3pt}]
-        \node (k) at (0,0) {$\kappa$};
-        \node (z) at (0,1.65) {$Z$};
-        \node (o) at (3.3,1.65) {$\ord$};
-        \draw[->,black!65,thick] (k) -- node[left] {$b$} (z);
-        \draw[->,ipmclubblue,thick] (z) -- node[above] {$F$} (o);
-        \draw[->,ipmaccent,thick] (k) -- node[below right] {$F\circ b$} (o);
-      \end{tikzpicture}
-    \end{column}
-    \begin{column}{.52\textwidth}
-      Choose a bijection $b:\kappa\to Z$ in $W_2^{\kappa}$.
-      For any $F:Z\to\ord$ in $W$, the code $F\circ b$ already belongs to $W_2^{\kappa}$.
-    \end{column}
-  \end{columns}
-  \medskip
-  Thus $\mathcal P(Z)^{W_2^{\kappa}}=\mathcal P(Z)^W$. The dense family still works,
-  and the same ordinal representatives witness precipitousness.
+  Fix a bijection $b:\kappa\to Z$ in $W_2^\kappa$. Take any $F:Z\to\ord$ in $W$.
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={inner sep=3pt},
+        passage/.style={->,line width=.75pt}]
+      \node[text=ipmaccent] at (0,2.05) {$W_2^\kappa$};
+      \node at (8,2.05) {$W$};
+      \draw[black!20] (-1.9,1.74)--(1.9,1.74) (6.1,1.74)--(9.9,1.74);
+      \node (decoded) at (0,1.23) {$F=H\circ b^{-1}$};
+      \node (given) at (8,1.23) {$F:Z\to\ord$};
+      \node (coded) at (8,0) {$H=F\circ b$};
+      \node[text=ipmaccent] (ground) at (0,0) {$H:\kappa\to\ord$};
+      \draw[passage,ipmclubblue] (given)--(coded);
+      \draw[passage,ipmaccent] (coded)--node[midway,above,font=\small]
+        {no new $\kappa$-sequences of ordinals} (ground);
+      \draw[passage,ipmaccent] (ground)--(decoded);
+    \end{tikzpicture}
+  \end{center}
+  The subsets of $Z$ and the ordinal representatives are the same in both models.
+  Thus $\mathcal I$ is still $\kappa$-dense and precipitous in $W$.
+
+  \smallskip
+  In $W$, a bijection $X_\infty\longleftrightarrow\kappa^\omega$ carries
+  $\mathcal I$ on $Z$ to $\mathcal I_\kappa$ on $\mathcal P_{\omega_1}(\kappa^\omega)$.
   \note{In $W_2^{\kappa}$ we have $\dc_{\kappa_{\alpha+1}}$ and the tail is
     ${<}(\kappa_{\alpha+1}^{+})^{W_2^{\kappa}}$-closed. This gives the claimed
     preservation of ordinal sequences. Enumerate $Z$ in $\kappa$ steps
@@ -1979,36 +2063,55 @@
     functions on $Z$. The same positive sets still form the same quotient,
     and ordinal covering ensures that every generic ultrapower ordinal class
     is represented over $\nm$. Computing its order via $\mu$ proves
-    well-foundedness. The full generic embedding in the theorem is the
-    ultrapower of $W$. See Section 5, proof of Lemma 5.10.}
+    well-foundedness. The full generic embedding is the ultrapower of $W$.
+    In $W$, both $X_\infty$ and $\kappa^\omega$ have cardinality $\kappa$.
+    A bijection $b$ between them induces $z\mapsto b[z]$ on countable subsets.
+    Transport along this induced bijection preserves fineness and normality.
+    Transporting the whole domain onto $\kappa$ then gives $\mathcal I'_\kappa$.
+    See Section 5, proof of Lemma 5.10.}
 \end{frame}
 
 \section{Generic elementary embeddings}
 
 \begin{frame}[c]{From $\mu$ to the generic ultrafilter $\mu/g$}
-  In $\nm$, $\omega_1$ is supercompact. Fix a supercompactness measure $\mu$ on $Z$
-  and put $D=(X_\infty^\omega)^{\nm}$. Let $g\subseteq\col{\omega}{X_\infty}$ be $\nm$-generic.
+  In $\nm$, fix a supercompactness measure $\mu$ on $Z$.
+  To build $\mathcal I$ in $W_2^\kappa$, we use $\mu$ to obtain an embedding we can lift.
+  Put $D=(X_\infty^\omega)^{\nm}$ and let $g\subseteq\col{\omega}{X_\infty}$ be $\nm$-generic.
 
   \smallskip
   \begin{columns}[c,onlytextwidth]
     \begin{column}{.43\textwidth}
       \centering
       \begin{tikzpicture}[x=1cm,y=1cm,line cap=round,
-          every node/.style={inner sep=2pt,font=\small}]
-        \path[use as bounding box] (-.35,-1.03) rectangle (4.72,1.35);
-        \fill[ipmclubblue!7] (0,0)--(4.4,-.92)--(4.4,1.15)--cycle;
-        \draw[black!38] (4.4,-.92)--(0,0)--(4.4,1.15);
-        \draw[ipmclubblue,densely dotted,thick] (0,0)--(1.6,.01);
-        \fill[ipmclubblue] (0,0) circle[radius=1.5pt] (1.6,.01) circle[radius=1.5pt];
-        \node[left] at (0,0) {$p$};
-        \node[below] at (1.6,.01) {$q$};
-        \node[above,text=ipmclubblue] at (4.10,.99) {$\mathcal N_p^\sigma$};
+          every node/.style={inner sep=2pt,font=\small},
+          branch/.style={draw=black!33,line width=.6pt}]
+        \path[use as bounding box] (-.40,-1.04) rectangle (4.86,1.29);
+        \coordinate (p) at (0,0);
+        \coordinate (q) at (1.68,-.10);
+        \coordinate (qa) at (3.00,.24);
+        \fill[ipmclubblue!5] (p) .. controls (1.40,.58) and (3.20,1.07) .. (4.65,1.07)
+          -- (4.65,-.99) .. controls (3.20,-.99) and (1.40,-.58) .. (p);
+        \draw[branch] (p) .. controls (.78,.02) and (1.02,.58) .. (1.68,.58)
+          .. controls (2.53,.58) and (3.41,.94) .. (4.65,.94);
+        \draw[branch] (1.68,.58) .. controls (2.60,.58) and (3.32,.56) .. (4.65,.56);
+        \draw[branch] (p) .. controls (.92,-.06) and (1.57,-.72) .. (2.53,-.72)
+          .. controls (3.38,-.72) and (3.85,-.90) .. (4.65,-.90);
+        \draw[branch] (2.53,-.72) .. controls (3.32,-.72) and (4.01,-.59) .. (4.65,-.59);
+        \draw[branch] (q) .. controls (2.63,-.10) and (3.16,-.31) .. (4.65,-.31);
+        \draw[ipmclubblue,line width=1pt] (p) .. controls (.66,0) and (1.03,-.10) .. (q);
+        \fill[ipmclubblue] (p) circle[radius=1.6pt] (q) circle[radius=1.6pt];
+        \node[left] at (p) {$p$};
+        \node[below] at (q) {$q$};
+        \node[above,text=ipmclubblue] at (4.12,.96) {$\mathcal N_p^\sigma$};
         \begin{scope}[visible on=<2->]
-          \fill[ipmaccent!17] (2.91,.37)--(4.4,.15)--(4.4,.75)--cycle;
-          \draw[ipmaccent!77] (4.4,.15)--(2.91,.37)--(4.4,.75);
-          \draw[ipmaccent,thick] (1.6,.01)--(2.91,.37);
-          \fill[ipmaccent] (2.91,.37) circle[radius=1.5pt];
-          \node[above,text=ipmaccent] at (2.91,.37) {$q^\frown\langle a\rangle$};
+          \fill[ipmaccent!14] (qa) .. controls (3.70,.24) and (3.94,.39) .. (4.65,.39)
+            -- (4.65,-.04) .. controls (3.94,-.04) and (3.70,.24) .. (qa);
+          \draw[ipmaccent!72,line width=.65pt]
+            (4.65,.39) .. controls (3.94,.39) and (3.70,.24) .. (qa)
+            .. controls (3.70,.24) and (3.94,-.04) .. (4.65,-.04);
+          \draw[ipmaccent,line width=1.05pt] (q) .. controls (2.30,-.10) and (2.46,.24) .. (qa);
+          \fill[ipmaccent] (qa) circle[radius=1.65pt];
+          \node[above,fill=white,inner sep=1pt,text=ipmaccent] at (3,.28) {$q^\frown\langle a\rangle$};
         \end{scope}
       \end{tikzpicture}
     \end{column}
@@ -2038,22 +2141,31 @@
 
 \begin{frame}[c]{The range map compares the ultrapowers}
   For each countably infinite $\sigma\in Z$, comeagerly many
-  $f\in\sigma^\omega$ enumerate $\sigma$. Thus $r(f)=\rang{f}$ sends $\mu/g$ to $\mu$.
+  $f\in\sigma^\omega$ enumerate $\sigma$.
 
   \begin{center}
-  \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={inner sep=3pt},
-       arr/.style={->,line width=.8pt}]
-    \node (d) at (0,1.24) {$(D,\mu/g)$};
-    \node (z) at (7.2,1.24) {$(Z,\mu)$};
-    \node (o) at (3.6,-.26) {$\ord^{\nm}$};
-    \draw[arr,ipmclubblue] (d) -- node[above] {$r$} (z);
-    \node<2->[font=\small,text=black!65] at (3.6,.68) {modulo $\mu/g$};
-    \draw[arr] (d) -- node[below left] {$h$} (o);
-    \draw[arr,ipmaccent,visible on=<2->] (z) -- node[below right] {$F$} (o);
+  \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,
+       every node/.style={inner sep=2pt},
+       strand/.style={draw=ipmclubblue!75,line width=.75pt}]
+    \node[text=ipmclubblue] at (0,1.06) {$(D,\mu/g)$};
+    \node[text=ipmclubblue] at (6.28,1.06) {$(Z,\mu)$};
+    \node (first) at (0,.39) {$\langle a_0,a_1,a_2,a_3,\ldots\rangle$};
+    \node (second) at (0,-.17) {$\langle a_1,a_0,a_2,a_3,\ldots\rangle$};
+    \node (third) at (0,-.73) {$\langle a_0,a_0,a_1,a_2,\ldots\rangle$};
+    \node (support) at (6.28,-.17) {$\sigma=\{a_0,a_1,a_2,\ldots\}$};
+    \coordinate (join) at (3.12,-.17);
+    \draw[strand] (first.east) .. controls +(1.05,0) and +(-.72,0) .. (join);
+    \draw[strand] (second.east) -- (join);
+    \draw[strand] (third.east) .. controls +(1.05,0) and +(-.72,0) .. (join);
+    \draw[->,ipmclubblue,line width=.9pt] (join) --
+      node[above] {$r=\rangOp$} (support.west);
   \end{tikzpicture}
   \end{center}
-  \uncover<2->{Every ground $h:D\to\ord$ agrees modulo $\mu/g$ with some
-    $F\circ r$, $F\in\nm$. The ordinal ultrapowers are isomorphic, giving well-foundedness and
+  For ground $B\subseteq Z$, \quad $B\in\mu \iff r^{-1}(B)\in\mu/g$.
+
+  \smallskip
+  \uncover<2->{Every ground $h:D\to\ord$ agrees modulo $\mu/g$ with
+    $F\circ r$ for some ground $F:Z\to\ord$. The ordinal ultrapowers are isomorphic, giving well-foundedness and
     \[
        i_{\mu/g}\restriction\ord^{\nm}=i_\mu\restriction\ord^{\nm}.
     \]}
@@ -2072,7 +2184,7 @@
 
 \begin{frame}[c]{Choosing a witness for \L o\'s's theorem}
   Suppose $R\subseteq D\times a$ is a relation in $\nm$ and
-  $\dom{R}\in\mu/g$. Each fiber $R_f$ consists of possible witnesses.
+  $\dom{R}\in\mu/g$.
   \smallskip
   \begin{columns}[c,onlytextwidth]
     \begin{column}{.44\textwidth}
@@ -2080,22 +2192,31 @@
       \begin{tikzpicture}[x=1cm,y=1cm,line cap=round,
             every node/.style={inner sep=2pt,font=\small}]
         \path[use as bounding box] (-.26,-.59) rectangle (4.72,2.50);
-        \draw[black!45] (0,0)--(4.56,0);
+        \draw[black!48,line width=.55pt] (0,0)--(4.64,0);
+        \node[right] at (4.64,0) {$D$};
         \foreach \x/\ya/\yb/\yc in {.48/.60/1.26/2.02,1.49/.76/1.50/2.18,
           2.56/.53/1.12/1.84,3.72/.70/1.36/2.16}{
           \draw[black!35,densely dotted] (\x,0)--(\x,\yc);
-          \foreach \y in {\ya,\yb,\yc}{\fill[ipmclubblue!70] (\x,\y) circle[radius=1.9pt];}
+          \draw[black!52,fill=white,line width=.55pt] (\x,0) circle[radius=1.9pt];
+          \foreach \y in {\ya,\yb,\yc}{\fill[ipmclubblue!72] (\x,\y) circle[radius=2.1pt];}
         }
-        \node[below] at (1.49,0) {$f$};
+        \node[below] at (1.49,-.04) {$f$};
         \node[above,text=ipmclubblue] at (1.49,2.18) {$R_f$};
         \begin{scope}[visible on=<2->]
           \foreach \x/\y in {1.49/.76,2.56/1.84,3.72/1.36}{
-            \draw[ipmaccent,line width=1pt] (\x,\y) circle[radius=3.9pt];}
-          \node[right,text=ipmaccent] at (1.60,.76) {$h(f)$};
+            \draw[ipmaccent!75,line width=.8pt] (\x,0)--(\x,\y);
+            \fill[ipmaccent] (\x,0) circle[radius=2.2pt];
+            \draw[ipmaccent,fill=white,line width=.9pt] (\x,\y) circle[radius=3.5pt];
+            \fill[ipmaccent] (\x,\y) circle[radius=1.9pt];}
+          \node[right,text=ipmaccent,inner sep=1pt,fill=white] at (1.61,.76) {$h(f)$};
         \end{scope}
       \end{tikzpicture}
     \end{column}
     \begin{column}{.52\textwidth}
+      The possible witnesses for $f$ form the fiber
+      \[
+        R_f=\{y\in a:(f,y)\in R\}.
+      \]
       \uncover<2->{\emph{$\mu$-uniformization} gives a selector $h\in\nm$ with
         \[
           h\subseteq R,\qquad \dom{h}\in\mu/g.
@@ -2112,7 +2233,8 @@
     Choosing one in $g$ gives the displayed conclusion. Extend $h$ by
     $\emptyset$ to all of $D$ before taking its class. The inner model
     analysis supplies this uniformization for the supports we use.
-    See Proposition 3.20 and Corollary 6.8.}
+    See Proposition 3.20, Section 6.1 for $X_\infty=\R$, and Corollary 6.8
+    for the ordinal-indexed supports.}
 \end{frame}
 
 \begin{frame}[c]{The image of $\omega_1^{\nm}$}
@@ -2134,7 +2256,7 @@
       node[below right] {$i_{\mu/g}$} (5.77,1.88);
   \end{tikzpicture}
   \end{center}
-  The regularity of $\Theta_{X_\infty}$ in $\nm$ and agreement on ordinals give
+  Since $\Theta_{X_\infty}$ is regular in $\nm$, the collapse and the range comparison give
   \[
     i_\mu(\omega_1^{\nm})=i_{\mu/g}(\omega_1^{\nm})
        =\Theta_{X_\infty}^{\nm}={\color{ipmaccent}\kappa_{\alpha+1}}.
@@ -2189,17 +2311,25 @@
   Let $e=\bigcup g^*$, and let $r(f)=\rang{f}$ for $f\in (X_\infty^\omega)^{\nm}$.
   \begin{center}
   \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
-      every node/.style={inner sep=3pt},map/.style={->,line width=.8pt}]
-    \node (w) at (0,0) {$\omega$};
-    \node (support) at (3.4,0) {$X_\infty$};
-    \node[text=ipmaccent] (seed) at (7.2,0) {$i^*[X_\infty]$};
-    \draw[map,ipmclubblue] (w) -- node[above] {$e$} (support);
-    \draw[map,ipmaccent] (support) -- node[above] {$i^*\restriction X_\infty$} (seed);
-    \draw[map,black!65] (w.south) .. controls +(0,-1.02) and +(0,-1.02) ..
-      node[midway,below] {$[\id]_{\mu/g^*}$} (seed.south);
+      every node/.style={inner sep=2pt},
+      image arrow/.style={->,ipmclubblue,line width=.7pt}]
+    \node[anchor=east] at (-1.10,1.30) {$e$};
+    \node[anchor=east] at (-1.10,0) {$[\id]_{\mu/g^*}$};
+    \path[draw=ipmaccent!65,fill=ipmaccent!5,rounded corners=10pt]
+      (-.94,-.35) rectangle (7.00,.35);
+    \foreach \x/\k in {0/0,2/1,5.08/n}{
+      \node (src\k) at (\x,1.30) {$e(\k)$};
+      \node[text=ipmaccent] (img\k) at (\x,0) {$i^*(e(\k))$};
+      \draw[image arrow] (src\k) -- (img\k);
+    }
+    \foreach \x in {3.55,6.56}{
+      \node at (\x,1.30) {$\cdots$};
+      \node[text=ipmaccent] at (\x,0) {$\cdots$};
+    }
+    \node[anchor=west,text=ipmclubblue] at (5.18,.67) {$i^*$};
   \end{tikzpicture}
   \end{center}
-  Taking the range gives the countable set
+  Taking the range of the second row gives
   \[
        {\color{ipmaccent}s}=[r]_{\mu/g^*}=i^*[X_\infty].
   \]
@@ -2211,10 +2341,10 @@
 \end{frame}
 
 \begin{frame}[c]{The ideal is already in $W_2^{\kappa}$}
-  For $A\subseteq Z$, take the Boolean value of the seed test,
+  Every $A\subseteq Z$ in $W_2^\kappa$ already belongs to $W_1^\kappa$, the domain of $i^*$. Put
   \[
      \Phi(A)=\bigl\|\,{\color{ipmaccent}\dot s}\in\dot i^*(\check A)\,\bigr\|_{\RO(\mathbb C)},
-     \qquad \mathcal I=\ker\Phi=\mathcal I_\kappa .
+     \qquad \mathcal I=\ker\Phi .
   \]
   \begin{center}
   \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
@@ -2227,10 +2357,13 @@
     \draw[map,ipmaccent] (Q.north east) -- node[below right] {$\Phi^*$} (B.south west);
   \end{tikzpicture}
   \end{center}
-  The lift has domain $W_1^{\kappa}$, and $\mathcal P(Z)^{W_1^{\kappa}}=\mathcal P(Z)^{W_2^{\kappa}}$.
+  For $A\subseteq Z$ in $\nm$, $\Phi(A)=1$ if $A\in\mu$ and $\Phi(A)=0$ otherwise.
   \note{All three algebras and both maps in this diagram belong to $W_2^{\kappa}$.
     The dots abbreviate the collapse names for the seed and the lifted map
     on the relevant sets. The equality of power sets is Remark 4.1.
+    For $A\in\mathcal P(Z)^{\nm}$, the range comparison gives
+    $r^{-1}(A)\in\mu/g^*$ exactly when $A\in\mu$. Since $s=[r]_{\mu/g^*}$,
+    this decides the seed test for every such $A$.
     A set belongs to $\mathcal I$ exactly when the collapse forces that its
     image misses the seed. The homomorphism induced on the quotient is
     injective. See the construction following Lemma 4.7.}
@@ -2242,21 +2375,27 @@
     A=\nabla_{x\in X_\infty} A_x=\{z\in Z:\exists x\in z\ (z\in A_x)\}.
   \]
   \begin{columns}[c,onlytextwidth]
-    \begin{column}{.36\textwidth}
+    \begin{column}{.47\textwidth}
       \centering
       \begin{tikzpicture}[x=1cm,y=1cm,every node/.style={inner sep=2pt,font=\small}]
-        \path[fill=ipmclubblue!5,draw=ipmclubblue!55,line width=.7pt]
-          (-1.88,.08) .. controls (-1.98,.93) and (-.68,1.08) .. (.24,1.01)
-          .. controls (1.45,.99) and (1.83,.56) .. (1.77,.04)
-          .. controls (1.62,-.80) and (-1.80,-.81) .. cycle;
-        \foreach \x/\y in {-1.25/.28,-.85/-.20,-.61/.60,.51/.57,1.09/-.12}{
-          \fill[ipmclubblue!65] (\x,\y) circle[radius=1.6pt];}
-        \fill[ipmaccent] (-.10,-.04) circle[radius=2.1pt];
-        \node[right,text=ipmaccent] at (-.05,.05) {$i^*(x)$};
-        \node[above,text=ipmclubblue] at (0,1.03) {$s=i^*[X_\infty]$};
+        \path[fill=ipmclubblue!4,draw=ipmclubblue!62,line width=.7pt]
+          (4.38,0) ellipse[x radius=1.06,y radius=.65];
+        \node[above,text=ipmclubblue] at (4.38,.69) {$i^*(A_x)$};
+        \draw[black!43,densely dotted] (.34,.58) -- (4.02,0) -- (.34,-.58);
+        \path[fill=ipmaccent!5,draw=ipmaccent!70,line width=.75pt]
+          (0,0) ellipse[x radius=1.13,y radius=.63];
+        \node[above,text=ipmaccent] at (0,.69) {$s=i^*[X_\infty]$};
+        \foreach \x/\y in {-.61/.28,-.50/-.25,.52/.30,.55/-.27}{
+          \fill[ipmaccent!62] (\x,\y) circle[radius=1.35pt];}
+        \fill[ipmaccent] (-.49,.02) circle[radius=2.05pt];
+        \node[anchor=west,text=ipmaccent] at (-.42,.02) {$i^*(x)$};
+        \fill[ipmaccent] (4.02,0) circle[radius=2.3pt];
+        \node[anchor=west,text=ipmaccent] at (4.12,0) {$s$};
+        \foreach \x/\y in {4.42/.34,4.76/-.22}{
+          \fill[ipmclubblue!60] (\x,\y) circle[radius=1.35pt];}
       \end{tikzpicture}
     \end{column}
-    \begin{column}{.60\textwidth}
+    \begin{column}{.52\textwidth}
       At the seed, every witness is some $i^*(x)$.
       \[
         s\in i^*(A)\iff \exists x\in X_\infty\; s\in i^*(A_x).
@@ -2270,11 +2409,14 @@
     \[
       \Phi^*\bigl([A]_{\mathcal I}\bigr)
        =\bigvee_{x\in X_\infty}\Phi^*\bigl([A_x]_{\mathcal I}\bigr).
-    \]}
+    \]
+    Diagonal unions of null sets are null, so $\mathcal I$ is normal.}
   \note{Section 4 writes $\lambda=|X_\infty|^{W_1^{\kappa}}$, which equals the chosen
     regular $\kappa$ when applying the lemma to the iteration. The entire
-    $X_\infty$-indexed family belongs to $W_1^{\kappa}$ by the closure from Remark 4.1.
-    This allows us to apply $i^*$ to the family itself. Taking Boolean values
+    $X_\infty$-indexed family is coded by a subset of $X_\infty\times Z$,
+    which has size $\kappa$ in $W_1^{\kappa}$. By $\dc_\kappa$ there and
+    the $<\kappa^+$-closure of $\mathbb B$, this code already belongs
+    to $W_1^{\kappa}$. Thus $i^*$ applies to the family itself (Remark 4.1). Taking Boolean values
     of the displayed equivalence gives the diagonal-join formula. The
     left side is the image of the class of the diagonal union, which is the
     join of the classes in the quotient. This realizes the quotient for the
@@ -2289,13 +2431,29 @@
 \begin{frame}[c]{What reflects to the next level?}
   Let $Y=\Nh_\alpha$, where $\alpha$ is zero or a successor, and let $X$
   be a maximal cardinality of $Y$. For a transitive $X$-closed structure $U$
-  with $Y,a\in U$, reflection gives
-  \[
-    \bar U\in\Nh_{\alpha+1},\qquad
-    \pi:\bar U\longrightarrow U\ \text{ elementary},\qquad a\in\rang{\pi}.
-  \]
-  The hull $\bar U$ is transitive and $X$-closed.
-  The map fixes $X\cup Y\cup\{X,Y\}$ pointwise.
+  with $Y,a\in U$, reflection gives a transitive $X$-closed hull $\bar U\in\Nh_{\alpha+1}$.
+  \begin{center}
+  \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={inner sep=2pt}]
+    \path[fill=ipmclubblue!5,draw=ipmclubblue!65,line width=.7pt]
+      (0,0) ellipse[x radius=1.38,y radius=.77];
+    \path[fill=black!2,draw=black!48,line width=.7pt]
+      (6.2,0) ellipse[x radius=1.51,y radius=.92];
+    \node[anchor=south,text=ipmclubblue] (hull) at (0,1.03)
+      {$\bar U$};
+    \node[anchor=south] (target) at (6.2,1.03) {$U$};
+    \draw[->,black!75,line width=.8pt] (hull.east) --
+      node[above] {$\pi$ elementary} (target.west);
+    \foreach \x/\pointlabel in {0/{\bar a},6.2/{a}}{
+      \fill[ipmaccent] (\x,.23) circle[radius=2.1pt];
+      \node[above,text=ipmaccent] at (\x,.25) {$\pointlabel$};
+      \fill[black!65] (\x,-.29) circle[radius=1.8pt];
+      \node[below] at (\x,-.31) {$b$};
+    }
+    \draw[->,ipmaccent,line width=.75pt] (.16,.23) -- (6.04,.23);
+    \draw[->,black!53,line width=.65pt] (.16,-.29) -- (6.04,-.29);
+  \end{tikzpicture}
+  \end{center}
+  $\pi(\bar a)=a$, and $\pi(b)=b$ for every $b\in X\cup Y\cup\{X,Y\}$.
   \note{An $X$-closed structure $U$ contains $X\cup\{X\}\cup U^X$.
     A maximal cardinality of $Y$ is an $X\in Y$ for which every nonempty
     member of $Y$ is a surjective image of $X$ by a map in $Y$.
@@ -2365,7 +2523,9 @@
     cardinals on the right are those of $W$. In the quotient extension,
     $M$ is closed under countable sequences. The image of $\omega_1$ is
     $\kappa_1=\Theta_S^{\nm}$, first computed from the ground measure.
-    The range comparison in Section 3.2 computes this image.}
+    The range comparison gives agreement on ordinals (Lemma 3.17).
+    With $\mu$-uniformization and the regularity of $\Theta_S$,
+    Theorem 3.22 computes the image, as in Theorem 7.1.}
 \end{frame}
 
 \begin{frame}[plain,c]
