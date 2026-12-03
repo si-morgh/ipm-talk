@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.25)  3 DEC 2026 09:23
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.25)  3 DEC 2026 09:32
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1276,4 +1276,165 @@ File: output/pdf/zbmath-keyword-frequency-animation.pdf Graphic file (type pdf)
 File: output/pdf/zbmath-keyword-frequency-animation.pdf Graphic file (type pdf)
 <use output/pdf/zbmath-keyword-frequency-animation.pdf, page 47>
  <a0,fr46>
-File: output/pdf/
+File: output/pdf/zbmath-keyword-frequency-animation.pdf Graphic file (type pdf)
+<use output/pdf/zbmath-keyword-frequency-animation.pdf, page 48>
+ <a0,fr47>
+File: output/pdf/zbmath-keyword-frequency-animation.pdf Graphic file (type pdf)
+<use output/pdf/zbmath-keyword-frequency-animation.pdf, page 49>
+ <a0,fr48>
+LaTeX Font Info:    Font shape `TU/Concrete-Math.otf(2)/m/n' will be
+(Font)              scaled to size 9.00096pt on input line 1218.
+LaTeX Font Info:    Font shape `TU/Concrete-Math.otf(2)/m/n' will be
+(Font)              scaled to size 6.00064pt on input line 1218.
+LaTeX Font Info:    Font shape `TU/Concrete-Math.otf(3)/m/n' will be
+(Font)              scaled to size 8.99904pt on input line 1218.
+LaTeX Font Info:    Font shape `TU/Concrete-Math.otf(3)/m/n' will be
+(Font)              scaled to size 5.99936pt on input line 1218.
+ [5
+
+] [6
+
+] [7
+
+] [8
+
+] [9
+
+] [10
+
+] [11
+
+] [12
+
+]
+LaTeX Font Info:    Font shape `TU/Concrete-Math.otf(2)/m/n' will be
+(Font)              scaled to size 12.00128pt on input line 1457.
+LaTeX Font Info:    Font shape `TU/Concrete-Math.otf(2)/m/n' will be
+(Font)              scaled to size 8.00085pt on input line 1457.
+LaTeX Font Info:    Font shape `TU/Concrete-Math.otf(3)/m/n' will be
+(Font)              scaled to size 11.99872pt on input line 1457.
+LaTeX Font Info:    Font shape `TU/Concrete-Math.otf(3)/m/n' will be
+(Font)              scaled to size 7.99915pt on input line 1457.
+ [13
+
+] [14
+
+] [15
+
+] [16
+
+] [17
+
+] [18
+
+] [19
+
+] [20
+
+] [21
+
+] [22
+
+] [23
+
+] [24
+
+] [25
+
+] [26
+
+] [27
+
+] [28
+
+] [29
+
+] [30
+
+] [31
+
+] [32
+
+] [33
+
+] [34
+
+] [35
+
+] [36
+
+] [37
+
+] [38
+
+] [39
+
+] [40
+
+] [41
+
+] [42
+
+] [43
+
+] [44
+
+] [45
+
+] [46
+
+] [47
+
+] [48
+
+] [49
+
+] [50
+
+] [51
+
+] [52
+
+] [53
+
+] [54
+
+] [55
+
+] [56
+
+] [57
+
+]
+\tf@nav=\write6
+\openout6 = `ipm-talk.nav'.
+
+\tf@toc=\write7
+\openout7 = `ipm-talk.toc'.
+
+\tf@snm=\write8
+\openout8 = `ipm-talk.snm'.
+
+ (./ipm-talk.aux)
+ ***********
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-16>
+ ***********
+
+
+LaTeX Font Warning: Size substitutions with differences
+(Font)              up to 0.45pt have occurred.
+
+Package rerunfilecheck Info: File `ipm-talk.out' has not changed.
+(rerunfilecheck)             Checksum: 57D176F85088CF10A11584879463964C;1671.
+ ) 
+Here is how much of TeX's memory you used:
+ 36642 strings out of 467558
+ 755469 string characters out of 5415897
+ 2380420 words of memory out of 5000000
+ 65323 multiletter control sequences out of 15000+600000
+ 642114 words of font info for 160 fonts, out of 8000000 for 9000
+ 1348 hyphenation exceptions out of 8191
+ 128i,24n,123p,480b,1323s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+Output written on ipm-talk.pdf (57 pages).
